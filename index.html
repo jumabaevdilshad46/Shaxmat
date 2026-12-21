@@ -1874,6 +1874,9 @@
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     let playerName = "O'yinchi";
     let startRoomFromLink = null;
+    let startGameIdFromLink = null;
+    let tgUidFromLink = null;
+    let pendingTelegramGameId = null;
 
     function syncViewportLayout() {
       const root = document.documentElement;
@@ -1925,6 +1928,18 @@
 
     try {
       const usp = new URLSearchParams(window.location.search);
+      const qGame = usp.get("game");
+      if (qGame && /^[a-zA-Z0-9_-]{4,32}$/.test(qGame)) {
+        startGameIdFromLink = qGame;
+      }
+      const qUid = usp.get("uid");
+      if (qUid && /^[0-9]{3,20}$/.test(qUid)) {
+        tgUidFromLink = qUid;
+      }
+      const qUname = usp.get("uname");
+      if (qUname && qUname.trim()) {
+        playerName = qUname.trim().slice(0, 32);
+      }
       const qRoom = usp.get("room") || usp.get("tgWebAppStartParam") || (window.location.hash || "").replace(/^#/, "");
       if (qRoom) {
         const m = String(qRoom).match(/(?:room_)?(\d{4,6}(?:_\d)?)/i);
@@ -3196,7 +3211,7 @@
     let pzSeconds = 0;
     let pzTimerInt = null;
 
-    const myClientId = "u_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36).slice(-4);
+    const myClientId = tgUidFromLink ? ("tg_" + tgUidFromLink) : (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id ? ("tg_" + tg.initDataUnsafe.user.id) : ("c_" + Math.random().toString(36).slice(2, 10)));
     let onlineRole = null;
     let onlineRoomCode = null;
     let onlineBrokerIdx = 0;
@@ -4929,178 +4944,192 @@
     }
 
     // =========================================================================
-    // 13. Online Remote Multiplayer (Zero-Dependency MQTT over WSS + Auto-Sync)
-    //     Works reliably over Mobile LTE/4G/5G & survives iOS backgrounding!
+    // 13. Online Remote Multiplayer (Firebase Realtime Database + SSE Instant Sync)
+    //     100% reliable on iOS Safari, Android Chrome, LTE/4G/5G & Telegram Game Cards!
     // =========================================================================
-    const MQTT_BROKERS = [
-      "wss://broker.emqx.io:8084/mqtt",
-      "wss://broker.hivemq.com:8884/mqtt"
-    ];
+    const FIREBASE_DB = "https://shaxmat-ai-default-rtdb.firebaseio.com";
+    let fbEventSource = null;
+    let fbPollTimer = null;
+    let onlineNotFoundTimer = null;
+    let onlineLastMeta = null;
+    let lastProcessedEvTs = 0;
+    let fbRoomCache = {};
 
-    class MiniMqttClient {
-      constructor() {
-        this.ws = null;
-        this.connected = false;
-        this.pingTimer = null;
-        this.pktId = 1;
-        this.enc = new TextEncoder();
-        this.dec = new TextDecoder();
-        this.onConnect = null;
-        this.onMessage = null;
-        this.onError = null;
-        this.onClose = null;
+    function fbUrl(room, sub = "") {
+      const cleanRoom = encodeURIComponent(String(room || ""));
+      return `${FIREBASE_DB}/rooms/${cleanRoom}${sub ? "/" + sub : ""}.json`;
+    }
+
+    async function fbGet(room, sub = "") {
+      const res = await fetch(fbUrl(room, sub), { cache: "no-store" });
+      if (!res.ok) throw new Error("Firebase GET " + res.status);
+      return res.json();
+    }
+
+    async function fbPut(room, sub, data) {
+      const res = await fetch(fbUrl(room, sub), {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Firebase PUT " + res.status);
+      return res.json();
+    }
+
+    async function fbDelete(room, sub = "") {
+      try {
+        await fetch(fbUrl(room, sub), { method: "DELETE" });
+      } catch (e) {}
+    }
+
+    function fbClearState() {
+      if (onlineRoomCode) fbDelete(onlineRoomCode, "state");
+    }
+
+    function stopFbListeners() {
+      if (fbEventSource) {
+        try { fbEventSource.close(); } catch (e) {}
+        fbEventSource = null;
       }
+      clearInterval(fbPollTimer);
+      fbPollTimer = null;
+    }
 
-      _encLen(len) {
-        const out = [];
-        do {
-          let b = len % 128;
-          len = Math.floor(len / 128);
-          if (len > 0) b |= 128;
-          out.push(b);
-        } while (len > 0);
-        return out;
-      }
+    function applyRoomSnapshot(snap) {
+      if (!snap || typeof snap !== "object" || !onlineRoomCode) return;
+      fbRoomCache = snap;
 
-      _encStr(str) {
-        const bytes = this.enc.encode(str);
-        const out = new Uint8Array(2 + bytes.length);
-        out[0] = (bytes.length >> 8) & 0xff;
-        out[1] = bytes.length & 0xff;
-        out.set(bytes, 2);
-        return out;
-      }
+      // 1) Meta (Host info)
+      if (snap.meta && typeof snap.meta === "object") {
+        const data = snap.meta;
+        if (onlineRole === "guest" && data.hostId && data.hostId !== myClientId) {
+          clearTimeout(onlineNotFoundTimer);
+          onlineOppName = data.hostName || "Do'stingiz";
+          onlineOppElo = Number.isFinite(data.hostElo) ? data.hostElo : 1000;
+          onlineMyColor = opp(data.hostColor || "w");
+          onlineCfg.timeMin = Number.isFinite(data.timeMin) ? data.timeMin : 5;
+          onlineCfg.timeInc = Number.isFinite(data.timeInc) ? data.timeInc : 0;
+          onlineCfg.rated = data.rated !== false;
 
-      _buildPacket(headerByte, bodyChunks) {
-        let total = 0;
-        for (const c of bodyChunks) total += c.length;
-        const rem = this._encLen(total);
-        const pkt = new Uint8Array(1 + rem.length + total);
-        pkt[0] = headerByte;
-        pkt.set(rem, 1);
-        let off = 1 + rem.length;
-        for (const c of bodyChunks) { pkt.set(c, off); off += c.length; }
-        return pkt;
-      }
-
-      connect(url, clientId) {
-        this.close();
-        try {
-          this.ws = new WebSocket(url, ["mqtt"]);
-          this.ws.binaryType = "arraybuffer";
-        } catch (e) {
-          if (this.onError) this.onError(e);
-          return;
-        }
-
-        const wsRef = this.ws;
-        wsRef.onopen = () => {
-          if (this.ws !== wsRef) return;
-          // MQTT 3.1.1 CONNECT: Clean Session, KeepAlive = 45s
-          const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x2d]);
-          const cid = this._encStr(clientId);
-          wsRef.send(this._buildPacket(0x10, [vh, cid]));
-        };
-
-        wsRef.onmessage = (ev) => {
-          if (this.ws !== wsRef) return;
-          const buf = new Uint8Array(ev.data);
-          let off = 0;
-          while (off < buf.length) {
-            const first = buf[off++];
-            const type = first >> 4;
-            let mult = 1, remLen = 0, b = 0;
-            do {
-              if (off >= buf.length) return;
-              b = buf[off++];
-              remLen += (b & 127) * mult;
-              mult *= 128;
-            } while ((b & 128) !== 0);
-
-            const end = off + remLen;
-            if (end > buf.length) return;
-
-            if (type === 2) {
-              // CONNACK
-              const rc = buf[off + 1];
-              if (rc === 0) {
-                this.connected = true;
-                clearInterval(this.pingTimer);
-                this.pingTimer = setInterval(() => {
-                  if (this.ws && this.ws.readyState === 1) {
-                    try { this.ws.send(new Uint8Array([0xc0, 0x00])); } catch (e) {}
-                  }
-                }, 20000);
-                if (this.onConnect) this.onConnect();
-              } else if (this.onError) {
-                this.onError(new Error("CONNACK " + rc));
-              }
-            } else if (type === 3) {
-              // PUBLISH
-              const qos = (first >> 1) & 0x03;
-              const tLen = (buf[off] << 8) | buf[off + 1];
-              const topic = this.dec.decode(buf.subarray(off + 2, off + 2 + tLen));
-              let pStart = off + 2 + tLen;
-              if (qos > 0) pStart += 2;
-              const payload = this.dec.decode(buf.subarray(pStart, end));
-              if (this.onMessage) this.onMessage(topic, payload);
-            }
-            off = end;
+          if (!snap.join || snap.join.guestId !== myClientId) {
+            fbPut(onlineRoomCode, "join", {
+              guestId: myClientId,
+              guestName: playerName,
+              guestElo: stats.elo,
+              ts: Date.now()
+            }).catch(() => {});
           }
-        };
-
-        wsRef.onerror = (err) => {
-          if (this.ws !== wsRef) return;
-          if (this.onError) this.onError(err);
-        };
-
-        wsRef.onclose = () => {
-          if (this.ws !== wsRef) return;
-          this.connected = false;
-          clearInterval(this.pingTimer);
-          this.pingTimer = null;
-          if (this.onClose) this.onClose();
-        };
+          if (!onlineMatchStarted) startOnlineMatch();
+        }
       }
 
-      subscribe(topicFilter) {
-        if (!this.ws || this.ws.readyState !== 1) return;
-        const pid = this.pktId = (this.pktId % 65000) + 1;
-        const vh = new Uint8Array([(pid >> 8) & 0xff, pid & 0xff]);
-        const tf = this._encStr(topicFilter);
-        const qos = new Uint8Array([0x00]);
-        this.ws.send(this._buildPacket(0x82, [vh, tf, qos]));
+      // 2) Join (Guest info)
+      if (snap.join && typeof snap.join === "object") {
+        const data = snap.join;
+        if (onlineRole === "host" && data.guestId && data.guestId !== myClientId) {
+          onlineOppName = data.guestName || "Do'stingiz";
+          onlineOppElo = Number.isFinite(data.guestElo) ? data.guestElo : 1000;
+          if (!onlineMatchStarted) startOnlineMatch();
+          else {
+            updateOnlineBar("🟢", `Onlayn: ${onlineOppName}`, `#${onlineRoomCode}`);
+            updatePlayerBars();
+          }
+        }
       }
 
-      publish(topic, payloadStr, retain = false) {
-        if (!this.ws || this.ws.readyState !== 1) return false;
-        const tBytes = this._encStr(topic);
-        const pBytes = this.enc.encode(payloadStr);
-        const hdr = retain ? 0x31 : 0x30;
-        this.ws.send(this._buildPacket(hdr, [tBytes, pBytes]));
-        return true;
+      // 3) State (Full move list auto-sync — survives backgrounding & reloads!)
+      if (snap.state && typeof snap.state === "object" && Array.isArray(snap.state.moves)) {
+        const data = snap.state;
+        if (onlineMatchStarted && data.moves.length > game.history.length) {
+          let applied = 0;
+          for (let i = game.history.length; i < data.moves.length; i++) {
+            const u = data.moves[i];
+            const f = u.slice(0, 2), t = u.slice(2, 4), p = u.slice(4) || null;
+            if (game.makeMove(f, t, p)) applied++;
+          }
+          if (applied > 0) {
+            onlineSeq = Math.max(onlineSeq, data.seq || data.moves.length);
+            if (Number.isFinite(data.wTime)) wTime = data.wTime;
+            if (Number.isFinite(data.bTime)) bTime = data.bTime;
+            const lastRec = game.history[game.history.length - 1];
+            if (lastRec) playMoveSound(lastRec);
+            clearSelection();
+            renderBoard(); updateMoveList(); updatePlayerBars(); updateActionButtons();
+            if (!checkGameEnd() && game.turn === onlineMyColor) {
+              setCoach({
+                mood: lastRec && lastRec.isCheck ? "warn" : "info",
+                pill: lastRec && lastRec.isCheck ? "Shoh!" : "Sizning navbatingiz",
+                pillCls: lastRec && lastRec.isCheck ? "warn" : "",
+                title: "Onlayn partiya",
+                text: lastRec && lastRec.isCheck ? "Shohingiz xavf ostida — himoyalaning!" : `${onlineOppName} yurish qildi. Endi sizning navbatingiz!`
+              });
+              tryExecutePreMove();
+            }
+          }
+        }
       }
 
-      close() {
-        clearInterval(this.pingTimer);
-        this.pingTimer = null;
-        this.connected = false;
-        if (this.ws) {
-          const old = this.ws;
-          this.ws = null;
-          try { old.onopen = old.onmessage = old.onerror = old.onclose = null; old.close(); } catch (e) {}
+      // 4) Events (resign, draw, rematch, react)
+      if (snap.ev && typeof snap.ev === "object") {
+        const ev = snap.ev;
+        if (ev.fromId && ev.fromId !== myClientId && ev.ts && ev.ts > lastProcessedEvTs) {
+          lastProcessedEvTs = ev.ts;
+          handleOnlineMessage(ev);
         }
       }
     }
 
-    const mqttClient = new MiniMqttClient();
-    let onlineConnectTimeout = null;
-    let onlineReconnectTimer = null;
-    let onlineNotFoundTimer = null;
-    let onlineLastMeta = null;
+    function startFbRoomListener(roomCode) {
+      stopFbListeners();
+      fbRoomCache = {};
 
-    function roomTopic(sub) {
-      return `shaxmat_ai_uz/v3/${onlineRoomCode}/${sub}`;
+      // Initial snapshot fetch
+      fbGet(roomCode).then(snap => {
+        if (snap && onlineRoomCode === roomCode) applyRoomSnapshot(snap);
+      }).catch(() => {});
+
+      // Real-time Server-Sent Events (SSE) stream from Firebase
+      if (typeof EventSource !== "undefined") {
+        try {
+          const es = new EventSource(fbUrl(roomCode));
+          fbEventSource = es;
+
+          es.addEventListener("put", (e) => {
+            if (onlineRoomCode !== roomCode) return;
+            try {
+              const msg = JSON.parse(e.data);
+              if (msg.path === "/") {
+                applyRoomSnapshot(msg.data || {});
+              } else {
+                const key = msg.path.replace(/^\//, "").split("/")[0];
+                if (key) {
+                  fbRoomCache[key] = msg.data;
+                  applyRoomSnapshot({ ...fbRoomCache });
+                }
+              }
+            } catch (err) {}
+          });
+
+          es.addEventListener("patch", (e) => {
+            if (onlineRoomCode !== roomCode) return;
+            try {
+              const msg = JSON.parse(e.data);
+              if (msg.path === "/" && msg.data && typeof msg.data === "object") {
+                Object.assign(fbRoomCache, msg.data);
+                applyRoomSnapshot({ ...fbRoomCache });
+              }
+            } catch (err) {}
+          });
+        } catch (err) {}
+      }
+
+      // Lightweight 2s safety poll (handles iOS Safari background resume seamlessly)
+      fbPollTimer = setInterval(() => {
+        if (!onlineRoomCode || onlineRoomCode !== roomCode || document.hidden) return;
+        fbGet(roomCode).then(snap => {
+          if (snap && onlineRoomCode === roomCode) applyRoomSnapshot(snap);
+        }).catch(() => {});
+      }, 2000);
     }
 
     function showOnlineOverlay(viewName) {
@@ -5117,20 +5146,19 @@
     }
 
     function cleanupOnline(silent = false) {
-      clearTimeout(onlineConnectTimeout);
-      clearTimeout(onlineReconnectTimer);
       clearTimeout(onlineNotFoundTimer);
-      // Clear retained room meta if host cancels before match
-      if (onlineRole === "host" && onlineRoomCode && mqttClient.connected && !onlineConnected) {
-        try { mqttClient.publish(roomTopic("meta"), "", true); } catch (e) {}
+      stopFbListeners();
+      if (onlineRole === "host" && onlineRoomCode && !onlineConnected) {
+        fbDelete(onlineRoomCode, "meta");
       }
-      mqttClient.close();
       onlineConnected = false;
       onlineMatchStarted = false;
       onlineRole = null;
       onlineRoomCode = null;
       onlineLastMeta = null;
       onlineSeq = 0;
+      lastProcessedEvTs = 0;
+      fbRoomCache = {};
       document.getElementById("onlineDot").classList.remove("show");
       updateOnlineBar("🟡", "Onlayn o'yin", "👥 Yangi");
       if (appMode === "online") showOnlineOverlay("setup");
@@ -5147,244 +5175,143 @@
     }
 
     function sendOnline(payload) {
-      if (!onlineRoomCode || !mqttClient.connected) return;
-      mqttClient.publish(roomTopic("ev"), JSON.stringify({ ...payload, fromId: myClientId, ts: Date.now() }), false);
+      if (!onlineRoomCode) return;
+      const ev = { ...payload, fromId: myClientId, ts: Date.now() };
+      fbPut(onlineRoomCode, "ev", ev).catch(() => {});
     }
 
     function publishOnlineMove(fromSq, toSq, promo) {
       if (!onlineRoomCode) return;
       onlineSeq++;
-      const movesUci = game.history.map(h => h.uci);
-      const statePayload = JSON.stringify({
+      const stateObj = {
+        fromId: myClientId,
         seq: onlineSeq,
-        moves: movesUci,
-        wTime,
-        bTime,
-        lastBy: myClientId,
+        moves: game.history.map(h => h.uci),
+        wTime, bTime,
         ts: Date.now()
-      });
-      mqttClient.publish(roomTopic("state"), statePayload, true);
-      sendOnline({ type: "move", from: fromSq, to: toSq, promo, wTime, bTime, seq: onlineSeq });
+      };
+      fbPut(onlineRoomCode, "state", stateObj).catch(() => {});
     }
 
-    function connectOnlineBroker(bIdx, onReady) {
-      clearTimeout(onlineConnectTimeout);
-      onlineBrokerIdx = bIdx % MQTT_BROKERS.length;
-      const url = MQTT_BROKERS[onlineBrokerIdx];
-
-      mqttClient.onConnect = () => {
-        clearTimeout(onlineConnectTimeout);
-        mqttClient.subscribe(roomTopic("#"));
-        if (onReady) onReady();
-      };
-
-      mqttClient.onMessage = (topic, payload) => {
-        if (!payload || !onlineRoomCode) return;
-        let data = null;
-        try { data = JSON.parse(payload); } catch (e) { return; }
-        if (!data) return;
-        handleMqttTopic(topic, data);
-      };
-
-      mqttClient.onError = () => {
-        clearTimeout(onlineConnectTimeout);
-        if (!mqttClient.connected && bIdx + 1 < MQTT_BROKERS.length) {
-          connectOnlineBroker(bIdx + 1, onReady);
-        } else if (!onlineConnected) {
-          document.getElementById("waitingStatusText").textContent = "🔴 Internet aloqasini tekshiring";
-          showToast("Serverga ulanib bo'lmadi — internetni tekshiring");
-        }
-      };
-
-      mqttClient.onClose = () => {
-        if (!onlineRoomCode) return;
-        // Silently reconnect when returning from background or brief LTE drop!
-        clearTimeout(onlineReconnectTimer);
-        onlineReconnectTimer = setTimeout(() => {
-          if (onlineRoomCode && !mqttClient.connected && !document.hidden) {
-            connectOnlineBroker(onlineBrokerIdx, () => {
-              if (onlineRole === "host" && onlineLastMeta) {
-                mqttClient.publish(roomTopic("meta"), JSON.stringify(onlineLastMeta), true);
-              }
-            });
-          }
-        }, 1200);
-      };
-
-      onlineConnectTimeout = setTimeout(() => {
-        if (!mqttClient.connected && bIdx + 1 < MQTT_BROKERS.length) {
-          connectOnlineBroker(bIdx + 1, onReady);
-        }
-      }, 3600);
-
-      mqttClient.connect(url, "shx_" + myClientId + "_" + Math.floor(Math.random() * 999));
-    }
-
-    // Reconnect instantly when iOS/Android user comes back from Telegram Share sheet!
     function handleOnlineWakeup() {
       if (!onlineRoomCode || document.hidden) return;
-      if (!mqttClient.connected) {
-        connectOnlineBroker(onlineBrokerIdx, () => {
-          if (onlineRole === "host" && onlineLastMeta && !onlineConnected) {
-            mqttClient.publish(roomTopic("meta"), JSON.stringify(onlineLastMeta), true);
-          }
-        });
-      }
+      fbGet(onlineRoomCode).then(snap => {
+        if (snap && onlineRoomCode) applyRoomSnapshot(snap);
+      }).catch(() => {});
     }
     document.addEventListener("visibilitychange", handleOnlineWakeup);
     window.addEventListener("focus", handleOnlineWakeup);
     window.addEventListener("online", handleOnlineWakeup);
 
+    // Seamless 1-Click Entry from Telegram GAME card (?game=ROOM_ID)
+    async function enterTelegramGameRoom(gameId) {
+      appMode = "online";
+      syncModeUI();
+      renderBoard();
+      updateOnlineBar("🟡", "O'yin yuklanmoqda…", `#${gameId}`);
+      showOnlineOverlay("wait");
+      document.getElementById("waitingRoomCode").textContent = gameId;
+      document.getElementById("gfWaitTitle").textContent = "O'yin xonasiga ulanilmoqda…";
+      document.getElementById("gfWaitSub").textContent = "Iltimos, bir soniya kuting";
+
+      try {
+        const snap = await fbGet(gameId);
+        if (snap && snap.meta && snap.meta.hostId) {
+          // Room already created!
+          if (snap.meta.hostId === myClientId) {
+            // Resume as Host
+            onlineRole = "host";
+            onlineRoomCode = gameId;
+            onlineMyColor = snap.meta.hostColor || "w";
+            onlineCfg.timeMin = Number.isFinite(snap.meta.timeMin) ? snap.meta.timeMin : 5;
+            onlineCfg.timeInc = Number.isFinite(snap.meta.timeInc) ? snap.meta.timeInc : 0;
+            onlineCfg.rated = snap.meta.rated !== false;
+            onlineLastMeta = snap.meta;
+            document.getElementById("gfWaitTitle").textContent = `${onlineMyColor === "w" ? "⬜ Oqlar" : "⬛ Qoralar"} · ${onlineCfg.timeMin > 0 ? onlineCfg.timeMin + " daq" : "Vaqtsiz"}`;
+            document.getElementById("gfWaitSub").textContent = "Raqib kirishi kutilmoqda…";
+            updateOnlineBar("🟡", `Xona #${gameId} kutilmoqda…`, `#${gameId}`);
+            startFbRoomListener(gameId);
+          } else {
+            // Auto-join as Guest (0 clicks!)
+            joinOnlineRoom(gameId);
+          }
+        } else {
+          // First player to open this Telegram GAME card: let them pick Time & Color!
+          pendingTelegramGameId = gameId;
+          showOnlineOverlay("setup");
+          updateOnlineBar("🟡", "Vaqt va rangni tanlang", `#${gameId}`);
+        }
+      } catch (e) {
+        pendingTelegramGameId = gameId;
+        showOnlineOverlay("setup");
+        updateOnlineBar("🟡", "Vaqt va rangni tanlang", `#${gameId}`);
+      }
+    }
+
     function createOnlineRoomWithColor(chosenColor) {
+      const fixedGameId = pendingTelegramGameId;
       cleanupOnline(true);
+      pendingTelegramGameId = null;
       onlineCfg.color = chosenColor;
-      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const code = fixedGameId || String(Math.floor(1000 + Math.random() * 9000));
       onlineRole = "host";
       onlineRoomCode = code;
       onlineMyColor = chosenColor;
+      lastProcessedEvTs = Date.now();
 
       document.getElementById("waitingRoomCode").textContent = code;
       document.getElementById("gfWaitTitle").textContent = `${chosenColor === "w" ? "⬜ Oqlar" : "⬛ Qoralar"} · ${onlineCfg.timeMin > 0 ? onlineCfg.timeMin + " daq" : "Vaqtsiz"}`;
-      document.getElementById("waitingStatusText").textContent = "🟡 Xona ochilmoqda…";
+      document.getElementById("gfWaitSub").textContent = fixedGameId
+        ? "Xona tayyor! Do'stingiz 'O'yinga kirish' tugmasini bosishi bilan boshlanadi."
+        : "Serverga ulanilmoqda…";
       showOnlineOverlay("wait");
-      updateOnlineBar("🟡", `Xona #${code} kutilmoqda…`, `Kod: ${code}`);
+      updateOnlineBar("🟡", `Xona #${code} kutilmoqda…`, `#${code}`);
 
-      connectOnlineBroker(0, () => {
-        const meta = {
-          hostId: myClientId,
-          hostName: playerName,
-          hostElo: stats.elo,
-          hostColor: chosenColor,
-          timeMin: onlineCfg.timeMin,
-          timeInc: onlineCfg.timeInc,
-          rated: onlineCfg.rated !== false,
-          ts: Date.now()
-        };
-        onlineLastMeta = meta;
-        // Clear any stale join/state for this 4-digit code first, then retain fresh meta
-        mqttClient.publish(roomTopic("join"), "", true);
-        mqttClient.publish(roomTopic("state"), "", true);
-        mqttClient.publish(roomTopic("meta"), JSON.stringify(meta), true);
-        document.getElementById("waitingStatusText").textContent = "🟢 Tayyor! Do'stga yuboring — ulanishi bilan boshlanadi";
-        haptic("notify", "success");
+      const meta = {
+        hostId: myClientId,
+        hostName: playerName,
+        hostElo: stats.elo,
+        hostColor: chosenColor,
+        timeMin: onlineCfg.timeMin,
+        timeInc: onlineCfg.timeInc,
+        rated: onlineCfg.rated !== false,
+        ts: Date.now()
+      };
+      onlineLastMeta = meta;
+
+      fbPut(code, "", { meta }).then(() => {
+        document.getElementById("gfWaitSub").textContent = fixedGameId
+          ? "Xona tayyor! Do'stingiz chatdagi 'O'yinga kirish' tugmasini bossa bas."
+          : "Xona tayyor! Do'stga yuboring — ular kirishi bilan boshlanadi.";
+        startFbRoomListener(code);
+      }).catch(() => {
+        document.getElementById("gfWaitSub").textContent = "Server bilan aloqa xatosi. Qayta urining.";
       });
     }
 
     function joinOnlineRoom(rawCode) {
-      const cleaned = String(rawCode || "").trim();
-      const m = cleaned.match(/(\d{4,6})(?:_(\d))?/);
-      if (!m) { showToast("4 raqamli xona kodini kiriting"); return; }
-      const code = m[1];
-      const bIdx = m[2] ? Number(m[2]) : 0;
-
+      const cleaned = String(rawCode || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      if (cleaned.length < 4) { showToast("Xona kodini to'g'ri kiriting"); return; }
       cleanupOnline(true);
       onlineRole = "guest";
-      onlineRoomCode = code;
-      document.getElementById("waitingRoomCode").textContent = code;
-      document.getElementById("gfWaitTitle").textContent = `Xona #${code}`;
-      document.getElementById("waitingStatusText").textContent = "🟡 Xonaga ulanilmoqda…";
+      onlineRoomCode = cleaned;
+      lastProcessedEvTs = Date.now() - 500;
+      document.getElementById("waitingRoomCode").textContent = cleaned;
+      document.getElementById("gfWaitTitle").textContent = `Xona #${cleaned}`;
+      document.getElementById("gfWaitSub").textContent = "O'yinga ulanilmoqda…";
       showOnlineOverlay("wait");
-      updateOnlineBar("🟡", `#${code} xonasiga ulanilmoqda…`, `Kod: ${code}`);
+      updateOnlineBar("🟡", `#${cleaned} xonasiga ulanilmoqda…`, `#${cleaned}`);
 
-      connectOnlineBroker(bIdx, () => {
-        // Wait for retained meta from host; if not found on primary broker, try backup broker!
-        clearTimeout(onlineNotFoundTimer);
-        onlineNotFoundTimer = setTimeout(() => {
-          if (!onlineMatchStarted && onlineRole === "guest") {
-            if (bIdx === 0 && !m[2] && MQTT_BROKERS.length > 1) {
-              connectOnlineBroker(1, () => {
-                onlineNotFoundTimer = setTimeout(() => {
-                  if (!onlineMatchStarted && onlineRole === "guest") {
-                    document.getElementById("waitingStatusText").textContent = "🔴 Xona topilmadi yoki yopilgan";
-                    showToast("Xona topilmadi — kodni tekshiring");
-                  }
-                }, 4000);
-              });
-            } else {
-              document.getElementById("waitingStatusText").textContent = "🔴 Xona topilmadi yoki yopilgan";
-              showToast("Xona topilmadi — do'stingizdan yangi taklif so'rang");
-            }
-          }
-        }, 4200);
-      });
-    }
+      startFbRoomListener(cleaned);
 
-    function handleMqttTopic(topic, data) {
-      if (topic.endsWith("/meta")) {
-        if (onlineRole === "guest" && data.hostId && data.hostId !== myClientId) {
-          clearTimeout(onlineNotFoundTimer);
-          onlineOppName = data.hostName || "Do'stingiz";
-          onlineOppElo = Number.isFinite(data.hostElo) ? data.hostElo : 1000;
-          onlineMyColor = opp(data.hostColor || "w");
-          onlineCfg.timeMin = Number.isFinite(data.timeMin) ? data.timeMin : 5;
-          onlineCfg.timeInc = Number.isFinite(data.timeInc) ? data.timeInc : 0;
-          onlineCfg.rated = data.rated !== false;
-
-          // Announce our join (retained so even if host was briefly in Telegram chat, they get it immediately!)
-          mqttClient.publish(roomTopic("join"), JSON.stringify({
-            guestId: myClientId,
-            guestName: playerName,
-            guestElo: stats.elo,
-            ts: Date.now()
-          }), true);
-
-          if (!onlineMatchStarted) startOnlineMatch();
+      clearTimeout(onlineNotFoundTimer);
+      onlineNotFoundTimer = setTimeout(() => {
+        if (!onlineMatchStarted && onlineRole === "guest") {
+          showToast("Xona topilmadi — do'stingiz avval rang tanlab xona ochsin");
+          cleanupOnline(true);
+          showOnlineOverlay("join");
         }
-        return;
-      }
-
-      if (topic.endsWith("/join")) {
-        if (onlineRole === "host" && data.guestId && data.guestId !== myClientId) {
-          onlineOppName = data.guestName || "Do'stingiz";
-          onlineOppElo = Number.isFinite(data.guestElo) ? data.guestElo : 1000;
-          if (!onlineMatchStarted) startOnlineMatch();
-          else {
-            updateOnlineBar("🟢", `Onlayn: ${onlineOppName}`, `#${onlineRoomCode}`);
-            updatePlayerBars();
-          }
-        }
-        return;
-      }
-
-      if (topic.endsWith("/state")) {
-        // Reconcile any missed moves after iOS backgrounding or reconnect!
-        if (!onlineMatchStarted || !Array.isArray(data.moves)) return;
-        if (data.moves.length > game.history.length) {
-          if (typeof data.wTime === "number") wTime = data.wTime;
-          if (typeof data.bTime === "number") bTime = data.bTime;
-          viewPly = null;
-          let lastRec = null;
-          for (let i = game.history.length; i < data.moves.length; i++) {
-            const r = game.moveUci(data.moves[i]);
-            if (r) lastRec = r;
-          }
-          onlineSeq = Math.max(onlineSeq, data.seq || data.moves.length);
-          if (lastRec) {
-            queueSlideAnim(lastRec);
-            playMoveSound(lastRec);
-            haptic("impact", "medium");
-            maybeTriggerAttackFx(lastRec, null);
-            renderBoard();
-            if (!checkGameEnd() && game.turn === onlineMyColor) {
-              setCoach({
-                mood: lastRec.isCheck ? "bad" : "info",
-                pill: lastRec.isCheck ? "Shoh!" : "Navbatingiz",
-                pillCls: lastRec.isCheck ? "bad" : "ok",
-                title: "Onlayn partiya",
-                text: lastRec.isCheck ? "Shohingiz xavf ostida — himoyalaning!" : `${onlineOppName} yurish qildi. Endi sizning navbatingiz!`,
-                speak: false
-              });
-              if (premove) setTimeout(() => tryExecutePremove(), 320);
-            }
-          }
-        }
-        return;
-      }
-
-      if (topic.endsWith("/ev")) {
-        if (data.fromId === myClientId) return;
-        handleOnlineMessage(data);
-      }
+      }, 12000);
     }
 
     function startOnlineMatch() {
@@ -5394,66 +5321,36 @@
       onlineSeq = 0;
       document.getElementById("onlineDot").classList.add("show");
       showOnlineOverlay(null);
-      syncModeUI();
-      game = new ChessGame(START_FEN);
+      game.reset();
+      gameEnded = false;
       flipped = onlineMyColor === "b";
-      selectedSq = null; legalTargets = []; viewPly = null;
-      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; premove = null; premoveSelected = null; riskSq = null; gameEnded = false; lastEloChange = null;
+      clearSelection();
+      clearPreMove();
       wTime = onlineCfg.timeMin * 60;
       bTime = onlineCfg.timeMin * 60;
-
+      stopClock(); startClock();
       updateOnlineBar("🟢", `Onlayn: ${onlineOppName}`, `#${onlineRoomCode}`);
-      startClock();
-      sfx.good();
-      haptic("notify", "success");
+      syncModeUI();
+      renderBoard(); updateMoveList(); updatePlayerBars(); updateActionButtons();
+      sfx.move();
       const myFirst = game.turn === onlineMyColor;
       setCoach({
         mood: "good",
         pill: onlineCfg.rated ? "Reytingli" : "Do'stona",
         pillCls: "ok",
-        title: "Onlayn partiya",
-        text: myFirst ? "O'yin boshlandi! Sizning navbatingiz." : `O'yin boshlandi! ${onlineOppName} birinchi yurishini qilmoqda.`,
+        title: `Onlayn · ${onlineOppName}`,
+        text: myFirst ? "O'yin boshlandi! Sizning navbatingiz." : `O'yin boshlandi! ${onlineOppName} birinchi yurishini qilmoqda…`,
         voiceKey: "online_start"
       });
-      renderBoard();
     }
 
     function handleOnlineMessage(data) {
       if (!data || !data.type) return;
-      if (data.type === "move") {
-        // Deduplicate if already applied via retained /state
-        const uci = data.from + data.to + (data.promo || "");
-        const lastH = game.history.length ? game.history[game.history.length - 1] : null;
-        if (lastH && lastH.uci === uci && game.turn === onlineMyColor) return;
-
-        if (typeof data.wTime === "number") wTime = data.wTime;
-        if (typeof data.bTime === "number") bTime = data.bTime;
-        viewPly = null;
-        const rec = game.move(data.from, data.to, data.promo || null);
-        if (rec) {
-          onlineSeq = Math.max(onlineSeq, data.seq || game.history.length);
-          queueSlideAnim(rec);
-          playMoveSound(rec);
-          haptic("impact", "medium");
-          maybeTriggerAttackFx(rec, null);
-          renderBoard();
-          if (!checkGameEnd()) {
-            setCoach({
-              mood: rec.isCheck ? "bad" : "info",
-              pill: rec.isCheck ? "Shoh!" : "Navbatingiz",
-              pillCls: rec.isCheck ? "bad" : "ok",
-              title: "Onlayn partiya",
-              text: rec.isCheck ? "Shohingiz xavf ostida — himoyalaning!" : `${onlineOppName} yurish qildi. Endi sizning navbatingiz!`,
-              speak: false
-            });
-            if (premove) setTimeout(() => tryExecutePremove(), 320);
-          }
-        }
-      } else if (data.type === "resign") {
+      if (data.type === "resign") {
         gameEnded = true; stopClock(); sfx.end();
         const eloRes = (game.history.length >= 2 && onlineCfg.rated) ? applyEloResult(onlineOppElo, 1, "online") : null;
         updatePlayerBars();
-        setCoach({ mood: "good", pill: "G'alaba", pillCls: "ok", title: "Onlayn partiya", text: `${onlineOppName} taslim bo'ldi — siz g'alaba qozondingiz!`, voiceKey: "win_mate" });
+        setCoach({ mood: "good", pill: "G'alaba", pillCls: "ok", title: "Onlayn partiya", text: `${onlineOppName} taslim bo'ldi! Ajoyib g'alaba!` });
         showGameOver("🏆 G'alaba!", `${onlineOppName} taslim bo'ldi!`, eloRes);
       } else if (data.type === "draw_offer") {
         if (confirm(`${onlineOppName} durang taklif qilmoqda. Rozimisiz?`)) {
@@ -5461,22 +5358,22 @@
           gameEnded = true; stopClock(); sfx.end();
           const eloRes = (game.history.length >= 2 && onlineCfg.rated) ? applyEloResult(onlineOppElo, 0.5, "online") : null;
           updatePlayerBars();
-          setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: "Kelishuv asosida durang qayd etildi.", voiceKey: "draw" });
-          showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
+          setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: "O'zaro kelishuvga ko'ra durang qayd etildi." });
+          showGameOver("🤝 Durang", "O'zaro kelishuv bo'yicha durang.", eloRes);
         } else sendOnline({ type: "draw_decline" });
       } else if (data.type === "draw_accept") {
         gameEnded = true; stopClock(); sfx.end();
         const eloRes = (game.history.length >= 2 && onlineCfg.rated) ? applyEloResult(onlineOppElo, 0.5, "online") : null;
         updatePlayerBars();
-        setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: `${onlineOppName} durang taklifingizni qabul qildi.`, voiceKey: "draw" });
-        showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
+        setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: `${onlineOppName} durang taklifingizni qabul qildi.` });
+        showGameOver("🤝 Durang", "O'zaro kelishuv bo'yicha durang.", eloRes);
       } else if (data.type === "draw_decline") {
         showToast(`${onlineOppName} durangni rad etdi`);
       } else if (data.type === "rematch") {
         onlineMyColor = opp(onlineMyColor);
-        if (onlineRole === "host") mqttClient.publish(roomTopic("state"), "", true);
+        if (onlineRole === "host") fbClearState();
         startOnlineMatch();
-        showToast("🔄 Revansh boshlandi — ranglar almashdi!");
+        showToast("🔄 Yangi partiya boshlandi!");
       } else if (data.type === "react") {
         showToast(`${onlineOppName}: ${data.text}`);
         haptic("impact", "light");
@@ -5749,7 +5646,7 @@
     document.getElementById("btnNewOrResign").addEventListener("click", () => {
       if (appMode === "puzzle") { loadPuzzle(pzIdx + 1); return; }
       if (gameEnded) {
-        if (appMode === "online" && onlineConnected) { if (onlineRole === "host") mqttClient.publish(roomTopic("state"), "", true); sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
+        if (appMode === "online" && onlineConnected) { if (onlineRole === "host") fbClearState(); sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
         else startNewAiGame();
         return;
       }
@@ -5839,7 +5736,7 @@
     document.getElementById("btnGoClose").addEventListener("click", () => document.getElementById("gameOverModal").classList.remove("open"));
     document.getElementById("btnGoPrimary").addEventListener("click", () => {
       document.getElementById("gameOverModal").classList.remove("open");
-      if (appMode === "online" && onlineConnected) { if (onlineRole === "host") mqttClient.publish(roomTopic("state"), "", true); sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
+      if (appMode === "online" && onlineConnected) { if (onlineRole === "host") fbClearState(); sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
       else startNewAiGame();
     });
 
@@ -5856,7 +5753,9 @@
     applyThemeAndVisualPrefs();
     applyCoachVisibility();
 
-    if (startRoomFromLink) {
+    if (startGameIdFromLink) {
+      enterTelegramGameRoom(startGameIdFromLink);
+    } else if (startRoomFromLink) {
       appMode = "online";
       syncModeUI();
       renderBoard();
