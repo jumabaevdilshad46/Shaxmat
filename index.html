@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Shaxmat AI — Grossmeyster Murabbiy & Onlayn</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
       --bg: #262522;
       --bg-mesh-1: rgba(129, 182, 76, 0.14);
       --bg-mesh-2: rgba(229, 184, 75, 0.08);
-      --bar: rgba(34, 32, 29, 0.76);
+      --bar: rgba(34, 32, 29, 0.94);
       --surface: rgba(38, 36, 33, 0.72);
       --surface-2: rgba(255, 255, 255, 0.09);
-      --glass-sheet: rgba(34, 32, 29, 0.84);
+      --glass-sheet: rgba(32, 30, 27, 0.9);
       --glass-card: rgba(255, 255, 255, 0.06);
       --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.0) 100%);
       --glass-spec: rgba(255, 255, 255, 0.22);
@@ -46,7 +45,7 @@
       --bg: #0e0f12;
       --bg-mesh-1: rgba(255, 255, 255, 0.08);
       --bg-mesh-2: rgba(148, 163, 184, 0.09);
-      --bar: rgba(22, 23, 28, 0.76);
+      --bar: rgba(22, 23, 28, 0.94);
       --surface: rgba(24, 26, 31, 0.74);
       --surface-2: rgba(255, 255, 255, 0.09);
       --glass-sheet: rgba(20, 21, 26, 0.86);
@@ -63,7 +62,7 @@
       --bg: #1e1612;
       --bg-mesh-1: rgba(214, 152, 92, 0.16);
       --bg-mesh-2: rgba(140, 88, 52, 0.14);
-      --bar: rgba(40, 29, 23, 0.78);
+      --bar: rgba(40, 29, 23, 0.94);
       --surface: rgba(45, 33, 26, 0.74);
       --glass-sheet: rgba(36, 26, 20, 0.86);
       --sq-light: #f0d9b5;
@@ -79,7 +78,7 @@
       --bg: #0c1626;
       --bg-mesh-1: rgba(56, 189, 248, 0.16);
       --bg-mesh-2: rgba(99, 102, 241, 0.14);
-      --bar: rgba(16, 28, 46, 0.76);
+      --bar: rgba(16, 28, 46, 0.94);
       --surface: rgba(19, 34, 56, 0.72);
       --glass-sheet: rgba(15, 27, 45, 0.86);
       --sq-light: #dce8f5;
@@ -95,7 +94,7 @@
       --bg: #eceff5;
       --bg-mesh-1: rgba(59, 130, 246, 0.14);
       --bg-mesh-2: rgba(16, 185, 129, 0.11);
-      --bar: rgba(255, 255, 255, 0.74);
+      --bar: rgba(255, 255, 255, 0.94);
       --surface: rgba(255, 255, 255, 0.72);
       --surface-2: rgba(15, 23, 42, 0.06);
       --glass-sheet: rgba(248, 250, 254, 0.88);
@@ -166,8 +165,6 @@
     .topbar {
       background: var(--bar);
       background-image: var(--glass-sheen);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
       padding: 6px 10px;
       display: flex;
       align-items: center;
@@ -259,8 +256,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       background: var(--bar);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
       padding: 3px;
       border-radius: 11px;
       border: 1px solid var(--border);
@@ -314,8 +309,6 @@
     .coach-card {
       background: var(--bar);
       background-image: var(--glass-sheen);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--blue);
       border-radius: 12px;
@@ -451,6 +444,149 @@
       cursor: pointer;
     }
 
+    /* GameFactoryBot-Style Clean In-Board Online Setup & Waiting Overlay */
+    .board-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(14, 15, 18, 0.36);
+    }
+    .board-overlay.open { display: flex; }
+
+    .gf-card {
+      width: 100%;
+      max-width: 318px;
+      background: rgba(24, 24, 27, 0.88);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 55%);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      color: #f4f4f5;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      animation: gfPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes gfPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .gf-body {
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gf-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      text-align: center;
+    }
+    .gf-time-val {
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+    }
+    .gf-slider {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      outline: none;
+      margin: 4px 0 2px;
+    }
+    .gf-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .gf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px;
+    }
+    .gf-row-lbl {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e4e4e7;
+    }
+    .gf-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .gf-color-btn {
+      border: none;
+      background: transparent;
+      color: #f6df6b;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 14px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .gf-color-btn:first-child { border-right: 1px solid rgba(255, 255, 255, 0.14); }
+    .gf-color-btn:active { background: rgba(255, 255, 255, 0.12); }
+
+    .gf-sub-link {
+      border: none;
+      background: transparent;
+      color: #a1a1aa;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      cursor: pointer;
+      text-align: center;
+      align-self: center;
+    }
+    .gf-sub-link:active { color: #ffffff; }
+
+    .gf-code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      color: #f6df6b;
+      text-align: center;
+      padding: 4px 0;
+    }
+    .gf-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #a7f3d0;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .gf-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     /* Chess.com Exact Player Rows */
     .player-row {
       padding: 4px 10px;
@@ -555,8 +691,6 @@
       background: var(--clock-bg);
       color: var(--clock-fg);
       border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border-radius: 8px;
       padding: 5px 10px;
       font-size: 14.5px;
@@ -603,6 +737,7 @@
       background: var(--sq-dark);
       touch-action: manipulation;
       flex-shrink: 0;
+      contain: layout style paint;
     }
 
     .board-grid {
@@ -841,8 +976,6 @@
     .pgn-mv {
       border: 1px solid var(--border);
       background: var(--bar);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       color: var(--text);
       font-size: 11.5px;
       font-weight: 700;
@@ -863,6 +996,15 @@
     .sq.premove-sel { background: rgba(244, 63, 94, 0.56) !important; }
     .sq.premove-sq  { background: rgba(244, 63, 94, 0.42) !important; box-shadow: inset 0 0 0 2.5px rgba(244, 63, 94, 0.9); }
 
+    /* Role-Based Cinematic Movement Layer */
+    .anim-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9;
+      overflow: hidden;
+    }
+
     .slide-ghost {
       position: absolute;
       width: 12.5%;
@@ -871,9 +1013,154 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      z-index: 9;
-      will-change: transform;
-      transition: transform 0.155s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 12;
+      will-change: transform, opacity, filter;
+      transform-origin: center 75%;
+    }
+
+    .anim-shadow {
+      position: absolute;
+      width: 9%;
+      height: 4%;
+      margin-left: 1.75%;
+      margin-top: 8.6%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 75%);
+      pointer-events: none;
+      z-index: 10;
+      will-change: transform, opacity;
+    }
+
+    .anim-afterimage {
+      position: absolute;
+      width: 12.5%;
+      height: 12.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.42;
+      opacity: 0.36;
+      animation: afterFade 0.26s ease-out forwards;
+    }
+    @keyframes afterFade {
+      from { opacity: 0.44; transform: scale(0.98); }
+      to   { opacity: 0; transform: scale(0.84); }
+    }
+
+    /* Queen Teleport Portal & Blink Ring */
+    .anim-portal {
+      position: absolute;
+      width: 12.5%;
+      height: 12.5%;
+      pointer-events: none;
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .anim-portal-ring {
+      width: 84%;
+      height: 84%;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 226, 130, 0.95);
+      background: radial-gradient(circle, rgba(255, 240, 175, 0.65) 0%, rgba(168, 85, 247, 0.34) 52%, transparent 78%);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.8), inset 0 0 12px rgba(255, 255, 255, 0.7);
+    }
+    .anim-portal.out .anim-portal-ring {
+      animation: portalOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+    .anim-portal.in .anim-portal-ring {
+      animation: portalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes portalOut {
+      0%   { transform: scale(0.5); opacity: 0.95; }
+      55%  { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(0.15); opacity: 0; }
+    }
+    @keyframes portalIn {
+      0%   { transform: scale(0.2); opacity: 0; }
+      40%  { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    .anim-beam-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .anim-beam-line {
+      stroke-linecap: round;
+      animation: beamFlash 0.3s ease-out forwards;
+    }
+    @keyframes beamFlash {
+      0%   { opacity: 0; stroke-width: 2; }
+      30%  { opacity: 0.95; stroke-width: 12; }
+      100% { opacity: 0; stroke-width: 1; }
+    }
+
+    /* Dust Clouds (Knight hooves, Rook charge, Pawn sprint) */
+    .anim-dust {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      margin-top: -7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 238, 224, 0.88) 0%, rgba(205, 198, 182, 0.45) 55%, transparent 80%);
+      pointer-events: none;
+      z-index: 11;
+      animation: dustPuff 0.38s ease-out forwards;
+    }
+    @keyframes dustPuff {
+      0%   { transform: translate(0, 0) scale(0.4); opacity: 0.95; }
+      100% { transform: translate(var(--dx, 0px), var(--dy, -10px)) scale(1.85); opacity: 0; }
+    }
+
+    /* Shatter Debris Particles (Capture / Checkmate / Promotion Crystal) */
+    .anim-shard {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      margin-top: -3.5px;
+      border-radius: 1.5px;
+      pointer-events: none;
+      z-index: 13;
+      animation: shardFly 0.44s cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+    }
+    @keyframes shardFly {
+      0%   { transform: translate(0, 0) rotate(0deg) scale(1.1); opacity: 1; }
+      100% { transform: translate(var(--sx, 20px), var(--sy, -20px)) rotate(var(--sr, 180deg)) scale(0.2); opacity: 0; }
+    }
+
+    /* Royal Stride Ring (King) & Promotion Ascension Halo */
+    .anim-royal-ring {
+      position: absolute;
+      width: 12.5%;
+      height: 12.5%;
+      pointer-events: none;
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .anim-royal-ring::after {
+      content: "";
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      border: 2.5px solid rgba(245, 200, 75, 0.92);
+      box-shadow: 0 0 14px rgba(245, 180, 45, 0.72);
+      animation: royalPulse 0.42s ease-out forwards;
+    }
+    @keyframes royalPulse {
+      0%   { transform: scale(0.45); opacity: 1; }
+      100% { transform: scale(1.38); opacity: 0; }
     }
 
     /* Zen (Focus) Mode */
@@ -900,8 +1187,6 @@
       border: 1px solid var(--border-strong);
       background: var(--bar);
       background-image: var(--glass-sheen);
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
       color: var(--text-strong);
       font-size: 12px;
       font-weight: 800;
@@ -915,8 +1200,6 @@
       flex-shrink: 0;
       background: var(--bar);
       background-image: var(--glass-sheen);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
       border-top: 1px solid var(--border);
       box-shadow: inset 0 1px 0 var(--glass-spec);
       padding: 7px 4px calc(10px + var(--safe-bottom, 0px));
@@ -1032,8 +1315,6 @@
       position: fixed;
       inset: 0;
       background: rgba(8, 10, 14, 0.56);
-      backdrop-filter: blur(10px) saturate(140%);
-      -webkit-backdrop-filter: blur(10px) saturate(140%);
       z-index: 80;
       display: none;
       align-items: flex-end;
@@ -1049,8 +1330,8 @@
       overflow-y: auto;
       background: var(--glass-sheet);
       background-image: var(--glass-sheen);
-      backdrop-filter: blur(34px) saturate(210%);
-      -webkit-backdrop-filter: blur(34px) saturate(210%);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
       border: 1px solid var(--border-strong);
       border-bottom: none;
       border-radius: 26px 26px 0 0;
@@ -1201,8 +1482,6 @@
       transform: translateX(-50%) translateY(-18px);
       background: var(--glass-sheet);
       background-image: var(--glass-sheen);
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
       border: 1px solid var(--border-strong);
       color: var(--text-strong);
       font-size: 12.5px;
@@ -1308,6 +1587,56 @@
       <div class="board-shell" id="boardShell">
         <div class="board-grid" id="boardGrid"></div>
         <svg class="arrow-layer" id="arrowLayer" viewBox="0 0 800 800"></svg>
+        <div class="anim-layer" id="animLayer"></div>
+
+        <!-- CLEAN IN-BOARD ONLINE OVERLAY (GameFactory Style) -->
+        <div class="board-overlay" id="onlineOverlay">
+          <div class="gf-card">
+            <!-- Step 1: Time + Rating + Whites/Blacks -->
+            <div id="gfSetupView">
+              <div class="gf-body">
+                <div class="gf-title">O'yin sozlamalarini tanlang va rangni bosing</div>
+                <div>
+                  <div class="gf-time-val" id="gfTimeLabel">5 daqiqa</div>
+                  <input type="range" min="0" max="5" step="1" value="2" class="gf-slider" id="gfTimeSlider" />
+                </div>
+                <div class="gf-row">
+                  <span class="gf-row-lbl">🏆 Reyting (Elo)</span>
+                  <button class="switch on" id="gfRatedSwitch" aria-label="Reyting"></button>
+                </div>
+                <button class="gf-sub-link" id="btnShowJoinView">🔑 Do'stingiz kodi bormi? Kod bilan kirish</button>
+              </div>
+              <div class="gf-split">
+                <button class="gf-color-btn" id="btnPickWhite">⬜ Oqlar</button>
+                <button class="gf-color-btn" id="btnPickBlack">⬛ Qoralar</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Waiting & 1-Tap Invite -->
+            <div id="gfWaitView" style="display:none">
+              <div class="gf-body">
+                <div class="gf-title" id="gfWaitTitle">Do'stingiz kutilmoqda…</div>
+                <div class="gf-code-badge" id="waitingRoomCode">----</div>
+                <div class="gf-status" id="waitingStatusText">🟡 Serverga ulanmoqda…</div>
+                <button class="btn-blue" id="btnShareTelegram">📨 Do'stga yuborish</button>
+                <div class="gf-btn-row">
+                  <button class="btn-dark" id="btnCopyRoomLink" style="padding:9px;font-size:12.5px">📋 Havola</button>
+                  <button class="btn-dark" id="btnCancelRoom" style="padding:9px;font-size:12.5px;color:#fca5a5">✕ Bekor</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Simple Join by Code -->
+            <div id="gfJoinView" style="display:none">
+              <div class="gf-body">
+                <div class="gf-title">4 raqamli xona kodini kiriting</div>
+                <input type="text" inputmode="numeric" maxlength="6" class="code-input" id="joinCodeInput" placeholder="4829" />
+                <button class="btn-green" id="btnJoinOnlineRoom">🔗 O'yinga qo'shilish</button>
+                <button class="gf-sub-link" id="btnBackToSetup">← Orqaga (yangi o'yin yaratish)</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1359,67 +1688,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ONLINE REMOTE MULTIPLAYER -->
-  <div class="modal-bg" id="onlineModal">
-    <div class="sheet">
-      <div class="handle"></div>
-      <h3>👥 Do'st bilan onlayn o'ynash</h3>
-
-      <div class="mode-bar">
-        <button class="mode-tab active" id="onlTabCreate" style="grid-column:span 1">🚀 Xona yaratish</button>
-        <button class="mode-tab" id="onlTabJoin" style="grid-column:span 2">🔗 Kod orqali kirish</button>
-      </div>
-
-      <div id="onlCreatePanel" style="display:flex;flex-direction:column;gap:11px">
-        <div id="onlCreateConfig" style="display:flex;flex-direction:column;gap:10px">
-          <div>
-            <label class="lbl">Sizning rangingiz</label>
-            <div class="chip-row" id="onlColorChips">
-              <button class="chip active" data-val="w">⬜ Oq</button>
-              <button class="chip" data-val="b">⬛ Qora</button>
-              <button class="chip" data-val="r">🎲 Tasodifiy</button>
-            </div>
-          </div>
-          <div>
-            <label class="lbl">Vaqt nazorati</label>
-            <div class="chip-row" id="onlTimeChips">
-              <button class="chip" data-min="3" data-inc="0">3+0</button>
-              <button class="chip" data-min="3" data-inc="2">3+2</button>
-              <button class="chip active" data-min="5" data-inc="0">5+0</button>
-              <button class="chip" data-min="10" data-inc="0">10+0</button>
-              <button class="chip" data-min="0" data-inc="0">Vaqtsiz</button>
-            </div>
-          </div>
-          <button class="btn-green" id="btnCreateOnlineRoom">🚀 Onlayn xona ochish</button>
-        </div>
-
-        <div id="onlWaitingBox" style="display:none;flex-direction:column;gap:10px">
-          <div class="room-code-box">
-            <span style="font-size:11.5px;color:var(--muted);font-weight:700">XONA KODI (do'stingizga yuboring):</span>
-            <div class="room-code-big" id="waitingRoomCode">----</div>
-            <span style="font-size:12px;color:#a8df70;font-weight:700" id="waitingStatusText">🟡 Do'stingiz ulanishi kutilmoqda…</span>
-          </div>
-          <button class="btn-blue" id="btnShareTelegram">📨 Telegram orqali do'stga yuborish</button>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <button class="btn-dark" id="btnCopyRoomCode">📋 Kodni nusxalash</button>
-            <button class="btn-dark" id="btnCancelRoom" style="color:#fca5a5">✕ Xonani yopish</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="onlJoinPanel" style="display:none;flex-direction:column;gap:10px">
-        <label class="lbl">Do'stingiz yuborgan 4 raqamli xona kodi</label>
-        <input type="text" inputmode="numeric" maxlength="6" class="code-input" id="joinCodeInput" placeholder="4829" />
-        <button class="btn-green" id="btnJoinOnlineRoom">🔗 Xonaga ulanish</button>
-      </div>
-
-      <div style="font-size:11px;color:var(--muted);line-height:1.38;text-align:center">
-        Masofaviy o'yin WebRTC orqali to'g'ridan-to'g'ri ulanadi. Do'stingiz havola yoki 4 raqamli kod orqali qo'shiladi.
-      </div>
-      <button class="btn-dark" id="btnCloseOnlineModal">Yopish</button>
-    </div>
-  </div>
-
   <!-- MODAL: SETTINGS & STATS -->
   <div class="modal-bg" id="settingsModal">
     <div class="sheet">
@@ -1455,6 +1723,14 @@
           <button class="coach-act-btn" id="btnPreviewFx" style="padding:5px 8px;font-size:11px">👁️ Sinash</button>
           <button class="switch on" id="swPieceFx" aria-label="Dona effektlari"></button>
         </div>
+      </div>
+
+      <div class="toggle-card">
+        <div style="min-width:0">
+          <div class="toggle-title">🎬 Maqomga xos yurish animatsiyasi</div>
+          <div class="toggle-desc">Malika teleport qiladi, ot sakrab chopadi, ruh bostirib boradi, fil uchib o'tadi</div>
+        </div>
+        <button class="switch on" id="swRoleAnim" aria-label="Maqomga xos yurishlar"></button>
       </div>
 
       <div>
@@ -1637,7 +1913,7 @@
           playerName = [u.first_name, u.last_name].filter(Boolean).join(" ").trim() || "O'yinchi";
         }
         const sp = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-        if (sp && /^room_(\d{4,6})$/i.test(sp)) startRoomFromLink = sp.replace(/^room_/i, "");
+        if (sp && /^room_(\d{4,6}(?:_\d)?)$/i.test(sp)) startRoomFromLink = sp.replace(/^room_/i, "");
         if (typeof tg.onEvent === "function") {
           ["viewportChanged", "safeAreaChanged", "contentSafeAreaChanged", "fullscreenChanged"].forEach(ev => {
             try { tg.onEvent(ev, () => setTimeout(syncViewportLayout, 40)); } catch (e) {}
@@ -1648,8 +1924,12 @@
     window.addEventListener("resize", () => syncViewportLayout());
 
     try {
-      const qRoom = new URLSearchParams(window.location.search).get("room");
-      if (qRoom && /^\d{4,6}$/.test(qRoom)) startRoomFromLink = qRoom;
+      const usp = new URLSearchParams(window.location.search);
+      const qRoom = usp.get("room") || usp.get("tgWebAppStartParam") || (window.location.hash || "").replace(/^#/, "");
+      if (qRoom) {
+        const m = String(qRoom).match(/(?:room_)?(\d{4,6}(?:_\d)?)/i);
+        if (m) startRoomFromLink = m[1];
+      }
     } catch (e) {}
 
     let stats = {
@@ -1709,7 +1989,7 @@
       return lastEloChange;
     }
 
-    let prefs = { sound: true, voice: false, coachEnabled: true, pieceFx: true, theme: "classic", pieceStyle: "neo", showCoords: true, zenMode: false, aiDiff: 2, aiColor: "w", timeMin: 5, timeInc: 0 };
+    let prefs = { sound: true, voice: false, coachEnabled: true, pieceFx: true, roleAnim: true, theme: "classic", pieceStyle: "neo", showCoords: true, zenMode: false, aiDiff: 2, aiColor: "w", timeMin: 5, timeInc: 0 };
     try {
       const sp = JSON.parse(localStorage.getItem("shaxmat_ai_prefs_v3") || localStorage.getItem("shaxmat_magnus_prefs_v2") || "null");
       if (sp) prefs = { ...prefs, ...sp };
@@ -1933,12 +2213,9 @@
               <stop offset="35%" stop-color="#ff2638" stop-opacity="0.9"/>
               <stop offset="100%" stop-color="#ff0022" stop-opacity="0"/>
             </radialGradient>
-            <filter id="${uid}blur" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="2.2"/>
-            </filter>
           </defs>
           <!-- Glowing diagonal crimson cut on bishop head -->
-          <line class="fx-slash-out" x1="63" y1="33" x2="49" y2="47" stroke="#ff172b" stroke-width="6.5" stroke-linecap="round" filter="url(#${uid}blur)"/>
+          <line class="fx-slash-out" x1="63" y1="33" x2="49" y2="47" stroke="rgba(255, 23, 43, 0.55)" stroke-width="8.5" stroke-linecap="round"/>
           <line x1="63" y1="33" x2="49" y2="47" stroke="#ff2e40" stroke-width="3.4" stroke-linecap="round"/>
           <line x1="62" y1="34" x2="50" y2="46" stroke="#fff0e0" stroke-width="1.4" stroke-linecap="round"/>
           <!-- Finial orb crimson pulse -->
@@ -2175,6 +2452,8 @@
       if (swV) swV.classList.toggle("on", prefs.voice);
       const swFx = document.getElementById("swPieceFx");
       if (swFx) swFx.classList.toggle("on", prefs.pieceFx);
+      const swRa = document.getElementById("swRoleAnim");
+      if (swRa) swRa.classList.toggle("on", prefs.roleAnim !== false);
       const vb = document.getElementById("btnVoiceToggle");
       if (vb) {
         vb.textContent = prefs.voice ? "🔊" : "🔇";
@@ -2637,7 +2916,13 @@
       });
     }
 
+    let searchDeadline = 0;
+    let searchNodes = 0;
+
     function quiesce(g, alpha, beta, colorSign, qDepth) {
+      if ((++searchNodes & 255) === 0 && searchDeadline && performance.now() > searchDeadline) {
+        return g.evaluate() * colorSign;
+      }
       const stand = g.evaluate() * colorSign;
       if (stand >= beta) return beta;
       if (alpha < stand) alpha = stand;
@@ -2653,9 +2938,12 @@
     }
 
     function negamax(g, depth, alpha, beta, colorSign) {
+      if ((++searchNodes & 255) === 0 && searchDeadline && performance.now() > searchDeadline) {
+        return g.evaluate() * colorSign;
+      }
       const leg = g.legalMoves();
       if (leg.length === 0) return g.inCheck(g.turn) ? (-19000 - depth * 100) : 0;
-      if (depth <= 0) return quiesce(g, alpha, beta, colorSign, 3);
+      if (depth <= 0) return quiesce(g, alpha, beta, colorSign, 2);
       orderMoves(g, leg);
       let best = -999999;
       for (const m of leg) {
@@ -2669,20 +2957,23 @@
       return best;
     }
 
-    function analyzePosition(gameInst, depth = 2) {
+    function analyzePosition(gameInst, depth = 2, budgetMs = 180) {
       const g = gameInst.clone();
       const leg = g.legalMoves();
       if (leg.length === 0) return null;
       const colorSign = g.turn === "w" ? 1 : -1;
       const scored = [];
       orderMoves(g, leg);
+      searchNodes = 0;
+      searchDeadline = performance.now() + budgetMs;
       for (const m of leg) {
         const snap = g.makeRaw(m);
-        const sc = -negamax(g, depth - 1, -999999, 999999, -colorSign);
+        const useDepth = performance.now() > searchDeadline ? 0 : (depth - 1);
+        const sc = -negamax(g, useDepth, -999999, 999999, -colorSign);
         g.unmakeRaw(m, snap);
         scored.push({
           m,
-          sc, // from mover's perspective
+          sc,
           scoreWhite: sc * colorSign,
           from: rcToSq(m.fr, m.fc),
           to: rcToSq(m.tr, m.tc),
@@ -2690,14 +2981,62 @@
           uci: rcToSq(m.fr, m.fc) + rcToSq(m.tr, m.tc) + (m.promo || "")
         });
       }
+      searchDeadline = 0;
       scored.sort((a, b) => b.sc - a.sc);
       return { best: scored[0], all: scored };
     }
 
-    function findAiMove(gameInst, diffLevel = 2) {
-      const depth = diffLevel === 1 ? 1 : diffLevel === 2 ? 2 : 3;
-      const res = analyzePosition(gameInst, depth);
-      if (!res) return null;
+    // Time-sliced async analyzer: evaluates a few root moves per tick so 60fps animations NEVER drop frames!
+    let asyncAnalyzeJobId = 0;
+    function analyzePositionAsync(gameInst, depth = 2, totalBudgetMs = 240, onDone = null) {
+      const jobId = ++asyncAnalyzeJobId;
+      const g = gameInst.clone();
+      const leg = g.legalMoves();
+      if (leg.length === 0) { if (onDone) onDone(null); return; }
+      const colorSign = g.turn === "w" ? 1 : -1;
+      orderMoves(g, leg);
+      const scored = [];
+      let idx = 0;
+      const startTime = performance.now();
+
+      function runChunk() {
+        if (jobId !== asyncAnalyzeJobId) return; // Cancelled by newer job
+        const chunkEnd = performance.now() + 10; // Max 10ms per tick -> 60 FPS!
+        searchNodes = 0;
+        searchDeadline = startTime + totalBudgetMs;
+
+        while (idx < leg.length) {
+          const m = leg[idx++];
+          const snap = g.makeRaw(m);
+          const timedOut = performance.now() > searchDeadline;
+          const useDepth = timedOut ? 0 : (depth - 1);
+          const sc = -negamax(g, useDepth, -999999, 999999, -colorSign);
+          g.unmakeRaw(m, snap);
+          scored.push({
+            m,
+            sc,
+            scoreWhite: sc * colorSign,
+            from: rcToSq(m.fr, m.fc),
+            to: rcToSq(m.tr, m.tc),
+            promo: m.promo || null,
+            uci: rcToSq(m.fr, m.fc) + rcToSq(m.tr, m.tc) + (m.promo || "")
+          });
+          if (performance.now() >= chunkEnd) break;
+        }
+        searchDeadline = 0;
+
+        if (idx < leg.length) {
+          setTimeout(runChunk, 0);
+        } else {
+          scored.sort((a, b) => b.sc - a.sc);
+          if (onDone) onDone({ best: scored[0], all: scored });
+        }
+      }
+      setTimeout(runChunk, 0);
+    }
+
+    function pickMoveFromAnalysis(res, diffLevel = 2) {
+      if (!res || !res.all.length) return null;
       let chosen = res.best;
       if (diffLevel === 1 && res.all.length > 1 && Math.random() < 0.45) {
         const topK = res.all.slice(0, Math.min(4, res.all.length));
@@ -2706,6 +3045,89 @@
         chosen = res.all[1];
       }
       return chosen;
+    }
+
+    // Background Web Worker: runs AI & Coach search on a separate CPU thread (0% UI lag!)
+    let aiWorker = null;
+    let aiWorkerJobId = 0;
+    let aiWorkerCallbacks = {};
+    let aiWorkerFailed = false;
+
+    function ensureAiWorker() {
+      if (aiWorker || aiWorkerFailed || typeof Worker === "undefined" || typeof Blob === "undefined") return aiWorker;
+      try {
+        const workerSrc = [
+          "const FILES = 'abcdefgh';",
+          "const PIECE_VAL = " + JSON.stringify(PIECE_VAL) + ";",
+          "const PST = " + JSON.stringify(PST) + ";",
+          sqToRC.toString(),
+          rcToSq.toString(),
+          inB.toString(),
+          opp.toString(),
+          ChessGame.toString(),
+          orderMoves.toString(),
+          "let searchDeadline = 0; let searchNodes = 0;",
+          quiesce.toString(),
+          negamax.toString(),
+          analyzePosition.toString(),
+          "self.onmessage = function(e) {",
+          "  const { id, fen, depth, budgetMs } = e.data || {};",
+          "  try {",
+          "    const g = new ChessGame(fen);",
+          "    const res = analyzePosition(g, depth || 2, budgetMs || 220);",
+          "    self.postMessage({ id, res });",
+          "  } catch (err) {",
+          "    self.postMessage({ id, res: null });",
+          "  }",
+          "};"
+        ].join("\n");
+        const blob = new Blob([workerSrc], { type: "application/javascript" });
+        const url = URL.createObjectURL(blob);
+        aiWorker = new Worker(url);
+        aiWorker.onmessage = (e) => {
+          const { id, res } = e.data || {};
+          const cb = aiWorkerCallbacks[id];
+          if (cb) { delete aiWorkerCallbacks[id]; cb(res); }
+        };
+        aiWorker.onerror = () => {
+          aiWorkerFailed = true;
+          try { aiWorker.terminate(); } catch (e) {}
+          aiWorker = null;
+          const pending = aiWorkerCallbacks;
+          aiWorkerCallbacks = {};
+          Object.values(pending).forEach(fn => { try { fn(null); } catch (e) {} });
+        };
+      } catch (e) {
+        aiWorkerFailed = true;
+        aiWorker = null;
+      }
+      return aiWorker;
+    }
+
+    function analyzeInBackground(gameInst, depth = 2, budgetMs = 220, onDone = null) {
+      const w = ensureAiWorker();
+      if (w) {
+        const id = ++aiWorkerJobId;
+        aiWorkerCallbacks[id] = (res) => {
+          if (onDone) onDone(res);
+        };
+        try {
+          w.postMessage({ id, fen: gameInst.fen(), depth, budgetMs });
+          return;
+        } catch (e) {
+          delete aiWorkerCallbacks[id];
+          aiWorkerFailed = true;
+        }
+      }
+      // Graceful fallback if WebView restricts Blob Workers
+      analyzePositionAsync(gameInst, depth, budgetMs, onDone);
+    }
+
+    function findAiMove(gameInst, diffLevel = 2) {
+      const depth = diffLevel === 1 ? 1 : diffLevel === 2 ? 2 : 3;
+      const budget = diffLevel === 1 ? 70 : diffLevel === 2 ? 150 : diffLevel === 3 ? 260 : 380;
+      const res = analyzePosition(gameInst, depth, budget);
+      return pickMoveFromAnalysis(res, diffLevel);
     }
 
     const OPENINGS = {
@@ -2774,16 +3196,25 @@
     let pzSeconds = 0;
     let pzTimerInt = null;
 
-    let peer = null;
-    let conn = null;
+    const myClientId = "u_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36).slice(-4);
     let onlineRole = null;
     let onlineRoomCode = null;
+    let onlineBrokerIdx = 0;
     let onlineMyColor = "w";
     let onlineOppName = "Raqib";
     let onlineOppElo = 1000;
     let onlineConnected = false;
-    let onlineCfg = { color: "w", timeMin: 5, timeInc: 0 };
-    let onlinePingInt = null;
+    let onlineMatchStarted = false;
+    let onlineSeq = 0;
+    let onlineCfg = { color: "w", timeMin: 5, timeInc: 0, rated: true };
+    const GF_TIME_STEPS = [
+      { min: 1,  inc: 0, label: "1 daqiqa" },
+      { min: 3,  inc: 0, label: "3 daqiqa" },
+      { min: 5,  inc: 0, label: "5 daqiqa" },
+      { min: 10, inc: 0, label: "10 daqiqa" },
+      { min: 15, inc: 0, label: "15 daqiqa" },
+      { min: 0,  inc: 0, label: "Vaqtsiz" }
+    ];
 
     // =========================================================================
     // 8. Board Rendering & Player Bars
@@ -2882,49 +3313,500 @@
       shell.style.height = sz + "px";
     }
 
+    let activeAnimRafs = [];
+    let activeAnimTimers = [];
+
+    function clearAnimLayer() {
+      activeAnimRafs.forEach(id => cancelAnimationFrame(id));
+      activeAnimRafs = [];
+      activeAnimTimers.forEach(id => clearTimeout(id));
+      activeAnimTimers = [];
+      const layer = document.getElementById("animLayer");
+      if (layer) layer.innerHTML = "";
+      document.querySelectorAll(".sq .piece-wrap").forEach(w => { w.style.opacity = "1"; });
+    }
+
+    function animTimeout(fn, ms) {
+      const id = setTimeout(fn, ms);
+      activeAnimTimers.push(id);
+      return id;
+    }
+
     function queueSlideAnim(rec) {
       if (!rec) return;
+      const castle = rec.move && rec.move.castle ? rec.move.castle : null;
+      let rookAnim = null;
+      if (castle) {
+        const homeRank = rec.piece.c === "w" ? "1" : "8";
+        rookAnim = castle === "K"
+          ? { from: "h" + homeRank, to: "f" + homeRank }
+          : { from: "a" + homeRank, to: "d" + homeRank };
+      }
       pendingSlideAnim = {
         from: rec.from,
         to: rec.to,
         color: rec.piece.c,
-        type: rec.move.promo || rec.piece.t
+        origType: rec.piece.t,
+        finalType: rec.move.promo || rec.piece.t,
+        captured: rec.captured ? { c: rec.captured.c, t: rec.captured.t } : null,
+        promo: Boolean(rec.move && rec.move.promo),
+        isCheck: Boolean(rec.isCheck),
+        rookAnim
       };
     }
 
-    function runPendingSlideAnim() {
-      if (!pendingSlideAnim || viewPly !== null) { pendingSlideAnim = null; return; }
-      const anim = pendingSlideAnim;
-      pendingSlideAnim = null;
-      const shell = document.getElementById("boardShell");
-      if (!shell) return;
-      const [fr, fc] = sqToRC(anim.from);
-      const [tr, tc] = sqToRC(anim.to);
+    function spawnDust(layer, pctX, pctY, count = 4, spread = 18) {
+      for (let i = 0; i < count; i++) {
+        const d = document.createElement("div");
+        d.className = "anim-dust";
+        d.style.left = (pctX + (Math.random() - 0.5) * 4) + "%";
+        d.style.top = (pctY + (Math.random() - 0.5) * 3) + "%";
+        d.style.setProperty("--dx", ((Math.random() - 0.5) * spread * 2).toFixed(1) + "px");
+        d.style.setProperty("--dy", (-4 - Math.random() * spread).toFixed(1) + "px");
+        layer.appendChild(d);
+        animTimeout(() => d.remove(), 420);
+      }
+    }
+
+    function spawnShatter(layer, pctX, pctY, color, count = 10, goldMode = false) {
+      for (let i = 0; i < count; i++) {
+        const sh = document.createElement("div");
+        sh.className = "anim-shard";
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 18 + Math.random() * 28;
+        sh.style.left = pctX + "%";
+        sh.style.top = pctY + "%";
+        sh.style.background = goldMode
+          ? (i % 2 === 0 ? "#fde047" : "#ffffff")
+          : (color === "w" ? (i % 2 === 0 ? "#f8fafc" : "#cbd5e1") : (i % 2 === 0 ? "#2d2a26" : "#64748b"));
+        sh.style.boxShadow = goldMode ? "0 0 8px rgba(250,204,21,0.9)" : "0 1px 3px rgba(0,0,0,0.45)";
+        sh.style.setProperty("--sx", (Math.cos(ang) * dist).toFixed(1) + "px");
+        sh.style.setProperty("--sy", (Math.sin(ang) * dist - 6).toFixed(1) + "px");
+        sh.style.setProperty("--sr", (Math.round((Math.random() - 0.5) * 420)) + "deg");
+        layer.appendChild(sh);
+        animTimeout(() => sh.remove(), 480);
+      }
+    }
+
+    function spawnBeam(layer, vfc, vfr, vtc, vtr, color = "rgba(255, 224, 120, 0.85)") {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "anim-beam-svg");
+      svg.setAttribute("viewBox", "0 0 800 800");
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("class", "anim-beam-line");
+      line.setAttribute("x1", String(vfc * 100 + 50));
+      line.setAttribute("y1", String(vfr * 100 + 50));
+      line.setAttribute("x2", String(vtc * 100 + 50));
+      line.setAttribute("y2", String(vtr * 100 + 50));
+      line.setAttribute("stroke", color);
+      svg.appendChild(line);
+      layer.appendChild(svg);
+      animTimeout(() => svg.remove(), 340);
+    }
+
+    function spawnAfterimage(layer, pctX, pctY, color, type, extraTransform = "") {
+      const ghost = document.createElement("div");
+      ghost.className = "anim-afterimage";
+      ghost.style.left = pctX + "%";
+      ghost.style.top = pctY + "%";
+      if (extraTransform) ghost.style.transform = extraTransform;
+      ghost.appendChild(createPieceNode(color, type, null));
+      layer.appendChild(ghost);
+      animTimeout(() => ghost.remove(), 280);
+    }
+
+    function triggerMicroShake() {
+      const sh = document.getElementById("boardShell");
+      if (!sh) return;
+      sh.classList.remove("fx-shake");
+      void sh.offsetWidth;
+      sh.classList.add("fx-shake");
+    }
+
+    function runSinglePieceRoleAnim(layer, opts) {
+      const { from, to, color, origType, finalType, captured, promo, isCheck } = opts;
+      const [fr, fc] = sqToRC(from);
+      const [tr, tc] = sqToRC(to);
       const vfr = flipped ? 7 - fr : fr;
       const vfc = flipped ? 7 - fc : fc;
       const vtr = flipped ? 7 - tr : tr;
       const vtc = flipped ? 7 - tc : tc;
 
-      const destCell = document.querySelector(`.sq[data-sq="${anim.to}"]`);
+      const destCell = boardCellsBySq[to];
       const destWrap = destCell ? destCell.querySelector(".piece-wrap") : null;
       if (destWrap) destWrap.style.opacity = "0";
 
+      const dxSq = vtc - vfc;
+      const dySq = vtr - vfr;
+      const dist = Math.hypot(dxSq, dySq);
+      const cheb = Math.max(Math.abs(dxSq), Math.abs(dySq));
+      const dirX = dxSq === 0 ? 0 : (dxSq > 0 ? 1 : -1);
+      const destCenterX = vtc * 12.5 + 6.25;
+      const destCenterY = vtr * 12.5 + 6.25;
+      const startCenterX = vfc * 12.5 + 6.25;
+      const startCenterY = vfr * 12.5 + 6.25;
+
+      // Simple smooth slide when roleAnim is turned off
+      if (prefs.roleAnim === false) {
+        const ghost = document.createElement("div");
+        ghost.className = "slide-ghost";
+        ghost.style.left = (vfc * 12.5) + "%";
+        ghost.style.top = (vfr * 12.5) + "%";
+        ghost.style.transition = "transform 0.155s cubic-bezier(0.22, 1, 0.36, 1)";
+        ghost.appendChild(createPieceNode(color, finalType, null));
+        layer.appendChild(ghost);
+        requestAnimationFrame(() => {
+          ghost.style.transform = `translate3d(${dxSq * 100}%, ${dySq * 100}%, 0)`;
+        });
+        animTimeout(() => {
+          if (destWrap) destWrap.style.opacity = "1";
+          ghost.remove();
+        }, 165);
+        return;
+      }
+
+      const finishLanding = (heavy = false) => {
+        if (destWrap) destWrap.style.opacity = "1";
+        if (captured) {
+          spawnShatter(layer, destCenterX, destCenterY, captured.c, 8, false);
+          if (heavy || PIECE_VAL[captured.t] >= 500) triggerMicroShake();
+        }
+        if (promo) {
+          spawnShatter(layer, destCenterX, destCenterY, color, 10, true);
+          const halo = document.createElement("div");
+          halo.className = "anim-royal-ring";
+          halo.style.left = (vtc * 12.5) + "%";
+          halo.style.top = (vtr * 12.5) + "%";
+          layer.appendChild(halo);
+          animTimeout(() => halo.remove(), 440);
+          triggerMicroShake();
+        }
+        if (isCheck && game.status().type === "checkmate") {
+          const kingPos = game.findKing(game.turn);
+          if (kingPos) {
+            const kr = flipped ? 7 - kingPos[0] : kingPos[0];
+            const kc = flipped ? 7 - kingPos[1] : kingPos[1];
+            spawnShatter(layer, kc * 12.5 + 6.25, kr * 12.5 + 6.25, game.turn, 10, false);
+          }
+        }
+      };
+
+      // 1) QUEEN (Malika): Clean Royal Blink / Teleport — vanishes & materializes!
+      if (origType === "q") {
+        const pOut = document.createElement("div");
+        pOut.className = "anim-portal out";
+        pOut.style.left = (vfc * 12.5) + "%";
+        pOut.style.top = (vfr * 12.5) + "%";
+        pOut.innerHTML = '<div class="anim-portal-ring"></div>';
+        layer.appendChild(pOut);
+
+        const ghostOut = document.createElement("div");
+        ghostOut.className = "slide-ghost";
+        ghostOut.style.left = (vfc * 12.5) + "%";
+        ghostOut.style.top = (vfr * 12.5) + "%";
+        ghostOut.appendChild(createPieceNode(color, "q", null));
+        layer.appendChild(ghostOut);
+
+        if (dist >= 1.5) spawnBeam(layer, vfc, vfr, vtc, vtr, "rgba(255, 224, 130, 0.82)");
+
+        const durOut = 135;
+        const durIn = dist >= 3 ? 185 : 155;
+        const t0 = performance.now();
+
+        const stepOut = (now) => {
+          const t = Math.min(1, (now - t0) / durOut);
+          const scX = 1 - 0.52 * t;
+          const scY = 1 + 0.3 * t;
+          ghostOut.style.opacity = String((1 - t).toFixed(2));
+          ghostOut.style.transform = `translate3d(0, ${(-14 * t).toFixed(1)}%, 0) scale(${scX.toFixed(3)}, ${scY.toFixed(3)})`;
+          if (t < 1) {
+            activeAnimRafs.push(requestAnimationFrame(stepOut));
+          } else {
+            ghostOut.remove();
+            pOut.remove();
+            const pIn = document.createElement("div");
+            pIn.className = "anim-portal in";
+            pIn.style.left = (vtc * 12.5) + "%";
+            pIn.style.top = (vtr * 12.5) + "%";
+            pIn.innerHTML = '<div class="anim-portal-ring"></div>';
+            layer.appendChild(pIn);
+
+            const ghostIn = document.createElement("div");
+            ghostIn.className = "slide-ghost";
+            ghostIn.style.left = (vtc * 12.5) + "%";
+            ghostIn.style.top = (vtr * 12.5) + "%";
+            ghostIn.appendChild(createPieceNode(color, "q", null));
+            layer.appendChild(ghostIn);
+
+            spawnShatter(layer, destCenterX, destCenterY, color, 6, true);
+            const t1 = performance.now();
+            const stepIn = (now2) => {
+              const p = Math.min(1, (now2 - t1) / durIn);
+              const ease = 1 - Math.pow(1 - p, 3);
+              const sc = 0.46 + 0.54 * ease + Math.sin(p * Math.PI) * 0.16;
+              const yOff = (1 - ease) * -16;
+              ghostIn.style.opacity = String(Math.min(1, p * 1.45).toFixed(2));
+              ghostIn.style.transform = `translate3d(0, ${yOff.toFixed(1)}%, 0) scale(${sc.toFixed(3)})`;
+              if (p < 1) {
+                activeAnimRafs.push(requestAnimationFrame(stepIn));
+              } else {
+                ghostIn.remove();
+                animTimeout(() => pIn.remove(), 120);
+                finishLanding(true);
+              }
+            };
+            activeAnimRafs.push(requestAnimationFrame(stepIn));
+          }
+        };
+        activeAnimRafs.push(requestAnimationFrame(stepOut));
+        return;
+      }
+
+      // 2) KNIGHT (Ot): Clean Parabolic Leap + Ground Shadow + Hoof Dust
+      if (origType === "n") {
+        const shadow = document.createElement("div");
+        shadow.className = "anim-shadow";
+        shadow.style.left = (vfc * 12.5) + "%";
+        shadow.style.top = (vfr * 12.5) + "%";
+        layer.appendChild(shadow);
+
+        const ghost = document.createElement("div");
+        ghost.className = "slide-ghost";
+        ghost.style.left = (vfc * 12.5) + "%";
+        ghost.style.top = (vfr * 12.5) + "%";
+        ghost.appendChild(createPieceNode(color, "n", null));
+        layer.appendChild(ghost);
+
+        spawnDust(layer, startCenterX, startCenterY + 3, 3, 14);
+
+        const dur = 310;
+        const t0 = performance.now();
+        let midEcho = false;
+
+        const stepKnight = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          const moveT = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const curX = dxSq * 100 * moveT;
+          const curY = dySq * 100 * moveT;
+          const arc = Math.sin(t * Math.PI);
+          const lift = -arc * 48;
+          const scale = 1 + arc * 0.26 + (t > 0.88 ? -Math.sin((t - 0.88) / 0.12 * Math.PI) * 0.07 : 0);
+          const tilt = (dirX || 1) * Math.sin(t * Math.PI * 1.15) * 13;
+
+          shadow.style.transform = `translate3d(${(curX * 1.38).toFixed(1)}%, ${(curY * 3.1).toFixed(1)}%, 0) scale(${(1 - arc * 0.42).toFixed(3)})`;
+          shadow.style.opacity = String((0.72 - arc * 0.35).toFixed(2));
+          ghost.style.transform = `translate3d(${curX.toFixed(1)}%, ${(curY + lift).toFixed(1)}%, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(1)}deg)`;
+
+          if (!midEcho && t > 0.52) {
+            midEcho = true;
+            spawnAfterimage(layer, (vfc + dxSq * moveT) * 12.5, (vfr + dySq * moveT) * 12.5 - 3, color, "n");
+          }
+
+          if (t < 1) {
+            activeAnimRafs.push(requestAnimationFrame(stepKnight));
+          } else {
+            ghost.remove();
+            shadow.remove();
+            spawnDust(layer, destCenterX, destCenterY + 3.5, 4, 20);
+            finishLanding(true);
+          }
+        };
+        activeAnimRafs.push(requestAnimationFrame(stepKnight));
+        return;
+      }
+
+      // 3) ROOK (Ruh): Heavy Stone Siege Charge + Accelerating Stride + Dust
+      if (origType === "r") {
+        const ghost = document.createElement("div");
+        ghost.className = "slide-ghost";
+        ghost.style.left = (vfc * 12.5) + "%";
+        ghost.style.top = (vfr * 12.5) + "%";
+        ghost.appendChild(createPieceNode(color, "r", null));
+        layer.appendChild(ghost);
+
+        const isLong = cheb >= 3;
+        const dur = Math.min(350, 170 + cheb * 32);
+        const stepsCount = Math.max(2, Math.min(6, cheb * 2));
+        const t0 = performance.now();
+        let lastDustStep = -1;
+
+        const stepRook = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          let p;
+          if (t < 0.14 && isLong) {
+            p = -0.05 * Math.sin((t / 0.14) * Math.PI);
+          } else {
+            const nt = isLong ? (t - 0.14) / 0.86 : t;
+            p = nt < 0.72 ? Math.pow(nt / 0.72, 1.5) * 0.85 : 0.85 + (1 - Math.pow(1 - (nt - 0.72) / 0.28, 2)) * 0.15;
+          }
+          const curX = dxSq * 100 * p;
+          const curY = dySq * 100 * p;
+          const stomp = cheb >= 2 ? -Math.abs(Math.sin(Math.max(0, p) * stepsCount * Math.PI)) * (isLong ? 12 : 7) : 0;
+          const lean = (dirX !== 0 ? dirX * 9 : 0) * (p > 0 ? Math.sin(Math.min(1, p) * Math.PI) : -0.6);
+          const scY = t > 0.88 ? 1 - Math.sin((t - 0.88) / 0.12 * Math.PI) * 0.09 : 1;
+          const scX = t > 0.88 ? 1 + Math.sin((t - 0.88) / 0.12 * Math.PI) * 0.07 : 1;
+
+          ghost.style.transform = `translate3d(${curX.toFixed(1)}%, ${(curY + stomp).toFixed(1)}%, 0) rotate(${lean.toFixed(1)}deg) scale(${scX.toFixed(3)}, ${scY.toFixed(3)})`;
+
+          const curStepIdx = Math.floor(Math.max(0, p) * cheb);
+          if (cheb >= 2 && curStepIdx > lastDustStep && p > 0.08 && p < 0.94) {
+            lastDustStep = curStepIdx;
+            spawnDust(layer, (vfc + dxSq * p) * 12.5 + 6.25, (vfr + dySq * p) * 12.5 + 9.5, 2, 12);
+          }
+
+          if (t < 1) {
+            activeAnimRafs.push(requestAnimationFrame(stepRook));
+          } else {
+            ghost.remove();
+            spawnDust(layer, destCenterX, destCenterY + 4, isLong ? 5 : 3, isLong ? 22 : 14);
+            if (isLong) triggerMicroShake();
+            finishLanding(isLong);
+          }
+        };
+        activeAnimRafs.push(requestAnimationFrame(stepRook));
+        return;
+      }
+
+      // 4) BISHOP (Fil): Swift Diagonal Blade Dash + Speed Echoes
+      if (origType === "b") {
+        const ghost = document.createElement("div");
+        ghost.className = "slide-ghost";
+        ghost.style.left = (vfc * 12.5) + "%";
+        ghost.style.top = (vfr * 12.5) + "%";
+        ghost.appendChild(createPieceNode(color, "b", null));
+        layer.appendChild(ghost);
+
+        if (cheb >= 2) {
+          spawnBeam(layer, vfc, vfr, vtc, vtr, color === "w" ? "rgba(255, 255, 255, 0.7)" : "rgba(248, 113, 113, 0.7)");
+        }
+
+        const dur = Math.min(275, 145 + cheb * 23);
+        const t0 = performance.now();
+        let echoes = 0;
+
+        const stepBishop = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - t, 3.1);
+          const curX = dxSq * 100 * ease;
+          const curY = dySq * 100 * ease;
+          const skew = -dirX * Math.sin(t * Math.PI) * 13;
+          const hop = cheb >= 3 ? -Math.abs(Math.sin(t * cheb * Math.PI)) * 6 : -Math.sin(t * Math.PI) * 8;
+
+          ghost.style.transform = `translate3d(${curX.toFixed(1)}%, ${(curY + hop).toFixed(1)}%, 0) skewX(${skew.toFixed(1)}deg)`;
+
+          if (cheb >= 2 && echoes < 2 && t > (echoes + 1) * 0.26 && t < 0.82) {
+            echoes++;
+            spawnAfterimage(layer, (vfc + dxSq * ease) * 12.5, (vfr + dySq * ease) * 12.5, color, "b", `skewX(${(skew * 0.7).toFixed(1)}deg)`);
+          }
+
+          if (t < 1) {
+            activeAnimRafs.push(requestAnimationFrame(stepBishop));
+          } else {
+            ghost.remove();
+            if (cheb >= 3) spawnDust(layer, destCenterX, destCenterY + 3, 3, 15);
+            finishLanding(false);
+          }
+        };
+        activeAnimRafs.push(requestAnimationFrame(stepBishop));
+        return;
+      }
+
+      // 5) KING (Shoh): Majestic Royal Stride + Golden Presence Ring
+      if (origType === "k") {
+        const ghost = document.createElement("div");
+        ghost.className = "slide-ghost";
+        ghost.style.left = (vfc * 12.5) + "%";
+        ghost.style.top = (vfr * 12.5) + "%";
+        ghost.appendChild(createPieceNode(color, "k", null));
+        layer.appendChild(ghost);
+
+        const dur = 235;
+        const t0 = performance.now();
+        const stepKing = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const curX = dxSq * 100 * ease;
+          const curY = dySq * 100 * ease;
+          const lift = -Math.sin(t * Math.PI) * 14;
+          const sc = 1 + Math.sin(t * Math.PI) * 0.1;
+          ghost.style.transform = `translate3d(${curX.toFixed(1)}%, ${(curY + lift).toFixed(1)}%, 0) scale(${sc.toFixed(3)})`;
+          if (t < 1) {
+            activeAnimRafs.push(requestAnimationFrame(stepKing));
+          } else {
+            ghost.remove();
+            const ring = document.createElement("div");
+            ring.className = "anim-royal-ring";
+            ring.style.left = (vtc * 12.5) + "%";
+            ring.style.top = (vtr * 12.5) + "%";
+            layer.appendChild(ring);
+            animTimeout(() => ring.remove(), 420);
+            finishLanding(false);
+          }
+        };
+        activeAnimRafs.push(requestAnimationFrame(stepKing));
+        return;
+      }
+
+      // 6) PAWN (Piyoda): Crisp March (1 sq) or Energetic Sprint (2 sq)
       const ghost = document.createElement("div");
       ghost.className = "slide-ghost";
       ghost.style.left = (vfc * 12.5) + "%";
       ghost.style.top = (vfr * 12.5) + "%";
-      ghost.appendChild(createPieceNode(anim.color, anim.type, null));
-      shell.appendChild(ghost);
+      ghost.appendChild(createPieceNode(color, origType, null));
+      layer.appendChild(ghost);
 
-      const dx = (vtc - vfc) * 100;
-      const dy = (vtr - vfr) * 100;
-      requestAnimationFrame(() => {
-        ghost.style.transform = `translate3d(${dx}%, ${dy}%, 0)`;
-      });
-      setTimeout(() => {
-        if (destWrap) destWrap.style.opacity = "1";
-        ghost.remove();
-      }, 165);
+      const isSprint = cheb >= 2;
+      const dur = isSprint ? 250 : 175;
+      const strideCount = isSprint ? 3 : 1;
+      const t0 = performance.now();
+      let dustDone = false;
+
+      const stepPawn = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - t, 2.2);
+        const curX = dxSq * 100 * ease;
+        const curY = dySq * 100 * ease;
+        const hop = -Math.abs(Math.sin(t * strideCount * Math.PI)) * (isSprint ? 15 : 10);
+        const wobble = Math.sin(t * strideCount * Math.PI * 2) * (isSprint ? 7 : 3.5);
+        ghost.style.transform = `translate3d(${curX.toFixed(1)}%, ${(curY + hop).toFixed(1)}%, 0) rotate(${wobble.toFixed(1)}deg)`;
+
+        if (isSprint && !dustDone && t > 0.35) {
+          dustDone = true;
+          spawnDust(layer, (vfc + dxSq * ease) * 12.5 + 6.25, (vfr + dySq * ease) * 12.5 + 9.5, 2, 11);
+        }
+
+        if (t < 1) {
+          activeAnimRafs.push(requestAnimationFrame(stepPawn));
+        } else {
+          ghost.remove();
+          if (isSprint) spawnDust(layer, destCenterX, destCenterY + 3.5, 3, 13);
+          finishLanding(false);
+        }
+      };
+      activeAnimRafs.push(requestAnimationFrame(stepPawn));
+    }
+
+    function runPendingSlideAnim() {
+      clearAnimLayer();
+      if (!pendingSlideAnim || viewPly !== null) { pendingSlideAnim = null; return; }
+      const anim = pendingSlideAnim;
+      pendingSlideAnim = null;
+      const layer = document.getElementById("animLayer");
+      if (!layer) return;
+
+      runSinglePieceRoleAnim(layer, anim);
+      if (anim.rookAnim) {
+        runSinglePieceRoleAnim(layer, {
+          from: anim.rookAnim.from,
+          to: anim.rookAnim.to,
+          color: anim.color,
+          origType: "r",
+          finalType: "r",
+          captured: null,
+          promo: false,
+          isCheck: false
+        });
+      }
     }
 
     function renderPgnStrip() {
@@ -3246,86 +4128,135 @@
       document.getElementById("botCap").textContent = botIsWhite ? wCapStr : bCapStr;
     }
 
-    function renderBoard() {
-      const disp = getDisplayedGame();
+    let boardCells = [];
+    let boardCellsBySq = {};
+
+    function initBoardDom() {
       const grid = document.getElementById("boardGrid");
+      if (!grid || boardCells.length === 64) return;
       grid.innerHTML = "";
+      boardCells = [];
+      for (let i = 0; i < 64; i++) {
+        const cell = document.createElement("div");
+        cell.className = "sq";
+        cell._rk = document.createElement("span");
+        cell._rk.className = "coord-rank";
+        cell._fl = document.createElement("span");
+        cell._fl.className = "coord-file";
+        cell._pieceSlot = document.createElement("div");
+        cell._pieceSlot.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;position:relative;z-index:3;";
+        cell._badge = document.createElement("div");
+        cell._badge.className = "sq-badge";
+        cell._badge.style.display = "none";
+        cell._legal = document.createElement("div");
+        cell._legal.style.display = "none";
+        cell._fxRing = document.createElement("div");
+        cell._fxRing.style.display = "none";
+
+        cell.appendChild(cell._rk);
+        cell.appendChild(cell._fl);
+        cell.appendChild(cell._fxRing);
+        cell.appendChild(cell._pieceSlot);
+        cell.appendChild(cell._badge);
+        cell.appendChild(cell._legal);
+        cell.addEventListener("click", () => { if (cell.dataset.sq) onSquareTap(cell.dataset.sq); });
+        grid.appendChild(cell);
+        boardCells.push(cell);
+      }
+    }
+
+    function renderBoard() {
+      initBoardDom();
+      const disp = getDisplayedGame();
+      boardCellsBySq = {};
 
       const lastRec = viewPly === null
         ? (game.history.length ? game.history[game.history.length - 1] : null)
         : (viewPly > 0 ? game.history[viewPly - 1] : null);
       const checkKing = disp.inCheck(disp.turn) ? disp.findKing(disp.turn) : null;
+      const showCoords = prefs.showCoords !== false;
 
+      let idx = 0;
       for (let vr = 0; vr < 8; vr++) {
         for (let vc = 0; vc < 8; vc++) {
+          const cell = boardCells[idx++];
           const r = flipped ? 7 - vr : vr;
           const c = flipped ? 7 - vc : vc;
           const sqName = rcToSq(r, c);
+          cell.dataset.sq = sqName;
+          boardCellsBySq[sqName] = cell;
+
           const isLight = (r + c) % 2 === 0;
           const isLast = lastRec && (lastRec.from === sqName || lastRec.to === sqName);
 
-          const cell = document.createElement("div");
-          cell.dataset.sq = sqName;
-          cell.className = "sq " + (isLast ? (isLight ? "last-light" : "last-dark") : (isLight ? "light" : "dark"));
-          if (selectedSq === sqName) cell.classList.add("selected");
-          if (viewPly === null && premoveSelected === sqName) cell.classList.add("premove-sel");
-          if (viewPly === null && premove && (premove.from === sqName || premove.to === sqName)) cell.classList.add("premove-sq");
-          if (checkKing && checkKing[0] === r && checkKing[1] === c) cell.classList.add("check-sq");
-          if (viewPly === null && prefs.coachEnabled && riskSq === sqName) cell.classList.add("risk-sq");
-          if (cachedHint && hintStage >= 2 && cachedHint.from === sqName) cell.classList.add("hint-from");
-          if (cachedHint && hintStage >= 3 && cachedHint.to === sqName) cell.classList.add("hint-to");
+          let cls = "sq " + (isLast ? (isLight ? "last-light" : "last-dark") : (isLight ? "light" : "dark"));
+          if (selectedSq === sqName) cls += " selected";
+          if (viewPly === null && premoveSelected === sqName) cls += " premove-sel";
+          if (viewPly === null && premove && (premove.from === sqName || premove.to === sqName)) cls += " premove-sq";
+          if (checkKing && checkKing[0] === r && checkKing[1] === c) cls += " check-sq";
+          if (viewPly === null && prefs.coachEnabled && riskSq === sqName) cls += " risk-sq";
+          if (cachedHint && hintStage >= 2 && cachedHint.from === sqName) cls += " hint-from";
+          if (cachedHint && hintStage >= 3 && cachedHint.to === sqName) cls += " hint-to";
+          if (cell.className !== cls) cell.className = cls;
 
-          if (prefs.showCoords !== false) {
-            if (vc === 0) {
-              const rk = document.createElement("span");
-              rk.className = "coord-rank";
-              rk.textContent = 8 - r;
-              cell.appendChild(rk);
-            }
-            if (vr === 7) {
-              const fl = document.createElement("span");
-              fl.className = "coord-file";
-              fl.textContent = FILES[c];
-              cell.appendChild(fl);
-            }
-          }
+          // Coordinates
+          const rkTxt = (showCoords && vc === 0) ? String(8 - r) : "";
+          if (cell._rk.textContent !== rkTxt) cell._rk.textContent = rkTxt;
+          const flTxt = (showCoords && vr === 7) ? FILES[c] : "";
+          if (cell._fl.textContent !== flTxt) cell._fl.textContent = flTxt;
 
+          // Piece diffing (only recreate piece DOM if piece, style, or FX actually changed!)
           const p = disp.board[r][c];
           let fxTier = null;
+          let fxPulse = 0;
           if (prefs.pieceFx && viewPly === null && p) {
             if (previewFxSquares && previewFxSquares[sqName]) {
               fxTier = previewFxSquares[sqName];
+              fxPulse = -1;
             } else if (activePieceFx && activePieceFx.sq === sqName) {
               fxTier = activePieceFx.tier;
+              fxPulse = activePieceFx.pulseId;
             }
           }
-          if (p) cell.appendChild(createPieceNode(p.c, p.t, fxTier));
-          if (fxTier) {
-            const ring = document.createElement("div");
-            ring.className = "fx-impact-ring" + ((p.t === "q" || p.t === "k" || p.t === "r") ? " gold" : "");
-            cell.appendChild(ring);
+          const nextKey = p ? `${p.c}${p.t}|${prefs.pieceStyle}|${fxTier || ""}|${fxPulse}` : "";
+          if (cell.dataset.pKey !== nextKey) {
+            cell.dataset.pKey = nextKey;
+            cell._pieceSlot.innerHTML = "";
+            if (p) cell._pieceSlot.appendChild(createPieceNode(p.c, p.t, fxTier));
+            if (fxTier && p) {
+              cell._fxRing.className = "fx-impact-ring" + ((p.t === "q" || p.t === "k" || p.t === "r") ? " gold" : "");
+              cell._fxRing.style.display = "block";
+            } else {
+              cell._fxRing.style.display = "none";
+            }
+          } else {
+            const w = cell._pieceSlot.firstElementChild;
+            if (w && w.style.opacity !== "1") w.style.opacity = "1";
           }
 
+          // Move classification badge
           if (viewPly === null && (prefs.coachEnabled || appMode === "puzzle") && lastMoveBadge && lastMoveBadge.sq === sqName) {
             const meta = MOVE_BADGE_META[lastMoveBadge.type];
             if (meta) {
-              const bd = document.createElement("div");
-              bd.className = "sq-badge";
-              bd.style.background = meta.bg;
-              bd.textContent = meta.sym;
-              cell.appendChild(bd);
+              cell._badge.style.background = meta.bg;
+              cell._badge.textContent = meta.sym;
+              cell._badge.style.display = "flex";
+            } else {
+              cell._badge.style.display = "none";
             }
+          } else if (cell._badge.style.display !== "none") {
+            cell._badge.style.display = "none";
           }
 
+          // Legal move dot / capture ring
           const isTarget = legalTargets.some(m => m.tr === r && m.tc === c);
           if (isTarget) {
-            const mark = document.createElement("div");
-            mark.className = p ? "legal-ring" : "legal-dot";
-            cell.appendChild(mark);
+            const lCls = p ? "legal-ring" : "legal-dot";
+            if (cell._legal.className !== lCls) cell._legal.className = lCls;
+            cell._legal.style.display = "block";
+          } else if (cell._legal.style.display !== "none") {
+            cell._legal.style.display = "none";
           }
-
-          cell.addEventListener("click", () => onSquareTap(sqName));
-          grid.appendChild(cell);
         }
       }
 
@@ -3353,6 +4284,28 @@
     // =========================================================================
     // 9. Clock Engine
     // =========================================================================
+    function updateClockDisplayOnly() {
+      if (appMode === "puzzle") return;
+      const hasClock = (appMode === "online" ? onlineCfg.timeMin : prefs.timeMin) > 0;
+      const topC = document.getElementById("topClock");
+      const botC = document.getElementById("botClock");
+      if (!hasClock) return;
+      const topIsWhite = flipped;
+      const botIsWhite = !flipped;
+      const tVal = topIsWhite ? wTime : bTime;
+      const bVal = botIsWhite ? wTime : bTime;
+      const tTxt = formatClock(tVal);
+      const bTxt = formatClock(bVal);
+      if (topC.textContent !== tTxt) topC.textContent = tTxt;
+      if (botC.textContent !== bTxt) botC.textContent = bTxt;
+      const topTurn = !gameEnded && ((topIsWhite && game.turn === "w") || (!topIsWhite && game.turn === "b"));
+      const botTurn = !gameEnded && ((botIsWhite && game.turn === "w") || (!botIsWhite && game.turn === "b"));
+      const tCls = "cc-clock" + (topTurn ? " active" : "") + (tVal <= 20 ? " low" : "");
+      const bCls = "cc-clock" + (botTurn ? " active" : "") + (bVal <= 20 ? " low" : "");
+      if (topC.className !== tCls) topC.className = tCls;
+      if (botC.className !== bCls) botC.className = bCls;
+    }
+
     function stopClock() { clearInterval(clockInt); clockInt = null; }
 
     function startClock() {
@@ -3363,9 +4316,9 @@
         if (gameEnded) { stopClock(); return; }
         if (appMode === "online" && !onlineConnected) return;
         if (game.history.length === 0) return;
-        if (game.turn === "w") { wTime--; if (wTime <= 0) { wTime = 0; handleTimeout("w"); } }
-        else { bTime--; if (bTime <= 0) { bTime = 0; handleTimeout("b"); } }
-        updatePlayerBars();
+        if (game.turn === "w") { wTime--; if (wTime <= 0) { wTime = 0; handleTimeout("w"); return; } }
+        else { bTime--; if (bTime <= 0) { bTime = 0; handleTimeout("b"); return; } }
+        updateClockDisplayOnly();
       }, 1000);
     }
 
@@ -3377,7 +4330,7 @@
       const myColor = appMode === "online" ? onlineMyColor : prefs.aiColor;
       const iWon = winner === myColor;
       const oppElo = appMode === "online" ? onlineOppElo : AI_ELOS[prefs.aiDiff];
-      const eloRes = applyEloResult(oppElo, iWon ? 1 : 0, appMode);
+      const eloRes = (appMode === "online" && !onlineCfg.rated) ? null : applyEloResult(oppElo, iWon ? 1 : 0, appMode);
       updatePlayerBars();
       setCoach({
         mood: iWon ? "good" : "bad",
@@ -3393,16 +4346,23 @@
     // =========================================================================
     // 10. Coach Analysis Engine (Respects prefs.coachEnabled)
     // =========================================================================
+    let preAnalysisTimer = null;
     function preparePreMoveAnalysis() {
+      clearTimeout(preAnalysisTimer);
       if (appMode !== "ai" || gameEnded || game.turn !== prefs.aiColor || !prefs.coachEnabled) {
         preMoveAnalysis = null;
         return;
       }
-      setTimeout(() => {
-        if (appMode === "ai" && !gameEnded && game.turn === prefs.aiColor && prefs.coachEnabled) {
-          preMoveAnalysis = analyzePosition(game, 2);
-        }
-      }, 60);
+      // Wait strictly until piece running animation completes, then analyze in 10ms non-blocking slices!
+      preAnalysisTimer = setTimeout(() => {
+        if (appMode !== "ai" || gameEnded || game.turn !== prefs.aiColor || !prefs.coachEnabled) return;
+        const fenSnap = game.fen();
+        analyzeInBackground(game, 2, 220, (res) => {
+          if (appMode === "ai" && !gameEnded && game.fen() === fenSnap) {
+            preMoveAnalysis = res;
+          }
+        });
+      }, 450);
     }
 
     function evaluateAndCoachPlayerMove(rec) {
@@ -3552,30 +4512,39 @@
         return;
       }
       if (gameEnded || aiThinking) return;
-      const an = analyzePosition(game, 2);
-      if (!an) return;
-      const b = an.best;
-      const [fr, fc] = sqToRC(b.from);
-      const piece = game.board[fr][fc];
-      const pName = piece ? PIECE_UZ[piece.t] : "Dona";
-      const mySign = prefs.aiColor === "w" ? 1 : -1;
-      const myScore = b.scoreWhite * mySign;
+      const showCoachResult = (an) => {
+        if (!an || !an.best || gameEnded) return;
+        const b = an.best;
+        const [fr, fc] = sqToRC(b.from);
+        const piece = game.board[fr][fc];
+        const pName = piece ? PIECE_UZ[piece.t] : "Dona";
+        const mySign = prefs.aiColor === "w" ? 1 : -1;
+        const myScore = b.scoreWhite * mySign;
 
-      let statusStr = "Hozir kuchlar teng.";
-      if (myScore > 15000) statusStr = "Sizda majburiy mot bor!";
-      else if (myScore > 180) statusStr = `Siz +${(myScore / 100).toFixed(1)} ustunlikdasiz!`;
-      else if (myScore < -180) statusStr = "Raqib biroz oldinda — ehtiyotkor o'ynang.";
+        let statusStr = "Hozir kuchlar teng.";
+        if (myScore > 15000) statusStr = "Sizda majburiy mot bor!";
+        else if (myScore > 180) statusStr = `Siz +${(myScore / 100).toFixed(1)} ustunlikdasiz!`;
+        else if (myScore < -180) statusStr = "Raqib biroz oldinda — ehtiyotkor o'ynang.";
 
-      coachArrow = { from: b.from, to: b.to, color: "rgba(129, 182, 76, 0.92)" };
-      setCoach({
-        mood: myScore >= 0 ? "good" : "info",
-        pill: "Tahlil",
-        pillCls: "ok",
-        title: "Grossmeyster Murabbiy",
-        text: `${statusStr} Eng yaxshi reja: ${pName}ni ${b.from} dan ${b.to} katagiga yuritish.`,
-        voiceKey: "hint_exact"
-      });
-      renderBoard();
+        coachArrow = { from: b.from, to: b.to, color: "rgba(129, 182, 76, 0.92)" };
+        setCoach({
+          mood: myScore >= 0 ? "good" : "info",
+          pill: "Tahlil",
+          pillCls: "ok",
+          title: "Grossmeyster Murabbiy",
+          text: `${statusStr} Eng yaxshi reja: ${pName}ni ${b.from} dan ${b.to} katagiga yuritish.`,
+          voiceKey: "hint_exact"
+        });
+        renderBoard();
+      };
+      if (preMoveAnalysis) {
+        showCoachResult(preMoveAnalysis);
+      } else {
+        const fenSnap = game.fen();
+        analyzeInBackground(game, 2, 180, (an) => {
+          if (!gameEnded && game.fen() === fenSnap) { preMoveAnalysis = an; showCoachResult(an); }
+        });
+      }
     }
 
     // =========================================================================
@@ -3598,7 +4567,7 @@
       }
       if (!isMyTurnNow()) {
         if (appMode === "online" && !onlineConnected) {
-          showToast("Avval onlayn xona oching yoki ulaning");
+          showOnlineOverlay(onlineRoomCode ? "wait" : "setup");
           return;
         }
         // Pre-move support when waiting for opponent in Online or AI mode
@@ -3709,7 +4678,7 @@
         lastMoveBadge = null;
         maybeTriggerAttackFx(rec, null);
         renderBoard();
-        sendOnline({ type: "move", from: fromSq, to: toSq, promo: promo || null, wTime, bTime });
+        publishOnlineMove(fromSq, toSq, promo || null);
         if (checkGameEnd()) return;
         setCoach({
           mood: "info",
@@ -3729,56 +4698,63 @@
 
       aiThinking = true;
       updateToolbarState();
-      setTimeout(() => runAiTurn(playerReview), 600);
+      setTimeout(() => runAiTurn(playerReview), 420);
     }
 
     function runAiTurn(prevPlayerReview) {
       if (appMode !== "ai" || gameEnded) { aiThinking = false; return; }
-      const best = findAiMove(game, prefs.aiDiff);
-      aiThinking = false;
-      if (!best) { checkGameEnd(); return; }
+      const fenSnap = game.fen();
+      const depth = prefs.aiDiff === 1 ? 1 : prefs.aiDiff === 2 ? 2 : 3;
+      const budget = prefs.aiDiff === 1 ? 70 : prefs.aiDiff === 2 ? 160 : prefs.aiDiff === 3 ? 280 : 400;
 
-      const rec = game.move(best.from, best.to, best.promo);
-      if (!rec) return;
-      if (prefs.timeInc > 0) { if (rec.piece.c === "w") wTime += prefs.timeInc; else bTime += prefs.timeInc; }
+      analyzeInBackground(game, depth, budget, (res) => {
+        if (appMode !== "ai" || gameEnded || game.fen() !== fenSnap) { aiThinking = false; return; }
+        const best = pickMoveFromAnalysis(res, prefs.aiDiff);
+        aiThinking = false;
+        if (!best) { checkGameEnd(); return; }
 
-      queueSlideAnim(rec);
-      playMoveSound(rec);
-      updateEvalBar(best.scoreWhite);
-      if (rec.isCheck || game.status().type === "checkmate" || (rec.captured && PIECE_VAL[rec.captured.t] >= 500)) {
-        maybeTriggerAttackFx(rec, null);
-      } else {
-        activePieceFx = null;
-      }
-      renderBoard();
-      if (checkGameEnd()) return;
+        const rec = game.move(best.from, best.to, best.promo);
+        if (!rec) return;
+        if (prefs.timeInc > 0) { if (rec.piece.c === "w") wTime += prefs.timeInc; else bTime += prefs.timeInc; }
 
-      if (prefs.coachEnabled) {
-        if (rec.isCheck) {
-          setCoach({
-            mood: "bad",
-            pill: "Shoh!",
-            pillCls: "bad",
-            title: "Grossmeyster Murabbiy",
-            text: `${PIECE_UZ[rec.piece.t]} ${rec.to} dan shoh berdi! Shohingizni himoya qiling.`,
-            actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : [],
-            voiceKey: "check_on_you"
-          });
-        } else if (rec.captured && PIECE_VAL[rec.captured.t] >= 300) {
-          setCoach({
-            mood: "warn",
-            pill: "Diqqat",
-            pillCls: "warn",
-            title: prevPlayerReview ? prevPlayerReview.title : "Grossmeyster Murabbiy",
-            text: `Raqib ${PIECE_UZ[rec.captured.t].toLowerCase()}ingizni (${rec.to}) oldi! Qarshi reja tuzing.`,
-            actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : [],
-            voiceKey: "opp_capture"
-          });
+        queueSlideAnim(rec);
+        playMoveSound(rec);
+        updateEvalBar(best.scoreWhite);
+        if (rec.isCheck || game.status().type === "checkmate" || (rec.captured && PIECE_VAL[rec.captured.t] >= 500)) {
+          maybeTriggerAttackFx(rec, null);
+        } else {
+          activePieceFx = null;
         }
-      }
+        renderBoard();
+        if (checkGameEnd()) return;
 
-      preparePreMoveAnalysis();
-      if (premove) setTimeout(() => tryExecutePremove(), 170);
+        if (prefs.coachEnabled) {
+          if (rec.isCheck) {
+            setCoach({
+              mood: "bad",
+              pill: "Shoh!",
+              pillCls: "bad",
+              title: "Grossmeyster Murabbiy",
+              text: `${PIECE_UZ[rec.piece.t]} ${rec.to} dan shoh berdi! Shohingizni himoya qiling.`,
+              actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : [],
+              voiceKey: "check_on_you"
+            });
+          } else if (rec.captured && PIECE_VAL[rec.captured.t] >= 300) {
+            setCoach({
+              mood: "warn",
+              pill: "Diqqat",
+              pillCls: "warn",
+              title: prevPlayerReview ? prevPlayerReview.title : "Grossmeyster Murabbiy",
+              text: `Raqib ${PIECE_UZ[rec.captured.t].toLowerCase()}ingizni (${rec.to}) oldi! Qarshi reja tuzing.`,
+              actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : [],
+              voiceKey: "opp_capture"
+            });
+          }
+        }
+
+        preparePreMoveAnalysis();
+        if (premove) setTimeout(() => tryExecutePremove(), 340);
+      });
     }
 
     function checkGameEnd() {
@@ -3794,7 +4770,7 @@
 
       if (st.type === "checkmate") {
         const iWon = st.winner === myColor;
-        const eloRes = applyEloResult(oppElo, iWon ? 1 : 0, appMode);
+        const eloRes = (appMode === "online" && !onlineCfg.rated) ? null : applyEloResult(oppElo, iWon ? 1 : 0, appMode);
         updatePlayerBars();
         setCoach({
           mood: iWon ? "good" : "bad",
@@ -3806,7 +4782,7 @@
         });
         showGameOver(iWon ? "🏆 G'alaba — Mot!" : "Mot bo'ldi", iWon ? "Ajoyib o'yin ko'rsatdingiz!" : "Keyingi partiyada albatta yutasiz!", eloRes);
       } else {
-        const eloRes = applyEloResult(oppElo, 0.5, appMode);
+        const eloRes = (appMode === "online" && !onlineCfg.rated) ? null : applyEloResult(oppElo, 0.5, appMode);
         updatePlayerBars();
         const reasons = { stalemate: "Pat — yurish qolmadi", fifty: "50 yurish qoidasi", repetition: "3 marta takrorlanish", insufficient: "Donalar yetarli emas" };
         setCoach({ mood: "info", pill: "Durang", title: "Grossmeyster Murabbiy", text: `Partiya durang bilan tugadi (${reasons[st.type] || ""}).`, voiceKey: "draw" });
@@ -3953,18 +4929,212 @@
     }
 
     // =========================================================================
-    // 13. Online Remote Multiplayer (PeerJS WebRTC P2P)
+    // 13. Online Remote Multiplayer (Zero-Dependency MQTT over WSS + Auto-Sync)
+    //     Works reliably over Mobile LTE/4G/5G & survives iOS backgrounding!
     // =========================================================================
+    const MQTT_BROKERS = [
+      "wss://broker.emqx.io:8084/mqtt",
+      "wss://broker.hivemq.com:8884/mqtt"
+    ];
+
+    class MiniMqttClient {
+      constructor() {
+        this.ws = null;
+        this.connected = false;
+        this.pingTimer = null;
+        this.pktId = 1;
+        this.enc = new TextEncoder();
+        this.dec = new TextDecoder();
+        this.onConnect = null;
+        this.onMessage = null;
+        this.onError = null;
+        this.onClose = null;
+      }
+
+      _encLen(len) {
+        const out = [];
+        do {
+          let b = len % 128;
+          len = Math.floor(len / 128);
+          if (len > 0) b |= 128;
+          out.push(b);
+        } while (len > 0);
+        return out;
+      }
+
+      _encStr(str) {
+        const bytes = this.enc.encode(str);
+        const out = new Uint8Array(2 + bytes.length);
+        out[0] = (bytes.length >> 8) & 0xff;
+        out[1] = bytes.length & 0xff;
+        out.set(bytes, 2);
+        return out;
+      }
+
+      _buildPacket(headerByte, bodyChunks) {
+        let total = 0;
+        for (const c of bodyChunks) total += c.length;
+        const rem = this._encLen(total);
+        const pkt = new Uint8Array(1 + rem.length + total);
+        pkt[0] = headerByte;
+        pkt.set(rem, 1);
+        let off = 1 + rem.length;
+        for (const c of bodyChunks) { pkt.set(c, off); off += c.length; }
+        return pkt;
+      }
+
+      connect(url, clientId) {
+        this.close();
+        try {
+          this.ws = new WebSocket(url, ["mqtt"]);
+          this.ws.binaryType = "arraybuffer";
+        } catch (e) {
+          if (this.onError) this.onError(e);
+          return;
+        }
+
+        const wsRef = this.ws;
+        wsRef.onopen = () => {
+          if (this.ws !== wsRef) return;
+          // MQTT 3.1.1 CONNECT: Clean Session, KeepAlive = 45s
+          const vh = new Uint8Array([0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x2d]);
+          const cid = this._encStr(clientId);
+          wsRef.send(this._buildPacket(0x10, [vh, cid]));
+        };
+
+        wsRef.onmessage = (ev) => {
+          if (this.ws !== wsRef) return;
+          const buf = new Uint8Array(ev.data);
+          let off = 0;
+          while (off < buf.length) {
+            const first = buf[off++];
+            const type = first >> 4;
+            let mult = 1, remLen = 0, b = 0;
+            do {
+              if (off >= buf.length) return;
+              b = buf[off++];
+              remLen += (b & 127) * mult;
+              mult *= 128;
+            } while ((b & 128) !== 0);
+
+            const end = off + remLen;
+            if (end > buf.length) return;
+
+            if (type === 2) {
+              // CONNACK
+              const rc = buf[off + 1];
+              if (rc === 0) {
+                this.connected = true;
+                clearInterval(this.pingTimer);
+                this.pingTimer = setInterval(() => {
+                  if (this.ws && this.ws.readyState === 1) {
+                    try { this.ws.send(new Uint8Array([0xc0, 0x00])); } catch (e) {}
+                  }
+                }, 20000);
+                if (this.onConnect) this.onConnect();
+              } else if (this.onError) {
+                this.onError(new Error("CONNACK " + rc));
+              }
+            } else if (type === 3) {
+              // PUBLISH
+              const qos = (first >> 1) & 0x03;
+              const tLen = (buf[off] << 8) | buf[off + 1];
+              const topic = this.dec.decode(buf.subarray(off + 2, off + 2 + tLen));
+              let pStart = off + 2 + tLen;
+              if (qos > 0) pStart += 2;
+              const payload = this.dec.decode(buf.subarray(pStart, end));
+              if (this.onMessage) this.onMessage(topic, payload);
+            }
+            off = end;
+          }
+        };
+
+        wsRef.onerror = (err) => {
+          if (this.ws !== wsRef) return;
+          if (this.onError) this.onError(err);
+        };
+
+        wsRef.onclose = () => {
+          if (this.ws !== wsRef) return;
+          this.connected = false;
+          clearInterval(this.pingTimer);
+          this.pingTimer = null;
+          if (this.onClose) this.onClose();
+        };
+      }
+
+      subscribe(topicFilter) {
+        if (!this.ws || this.ws.readyState !== 1) return;
+        const pid = this.pktId = (this.pktId % 65000) + 1;
+        const vh = new Uint8Array([(pid >> 8) & 0xff, pid & 0xff]);
+        const tf = this._encStr(topicFilter);
+        const qos = new Uint8Array([0x00]);
+        this.ws.send(this._buildPacket(0x82, [vh, tf, qos]));
+      }
+
+      publish(topic, payloadStr, retain = false) {
+        if (!this.ws || this.ws.readyState !== 1) return false;
+        const tBytes = this._encStr(topic);
+        const pBytes = this.enc.encode(payloadStr);
+        const hdr = retain ? 0x31 : 0x30;
+        this.ws.send(this._buildPacket(hdr, [tBytes, pBytes]));
+        return true;
+      }
+
+      close() {
+        clearInterval(this.pingTimer);
+        this.pingTimer = null;
+        this.connected = false;
+        if (this.ws) {
+          const old = this.ws;
+          this.ws = null;
+          try { old.onopen = old.onmessage = old.onerror = old.onclose = null; old.close(); } catch (e) {}
+        }
+      }
+    }
+
+    const mqttClient = new MiniMqttClient();
+    let onlineConnectTimeout = null;
+    let onlineReconnectTimer = null;
+    let onlineNotFoundTimer = null;
+    let onlineLastMeta = null;
+
+    function roomTopic(sub) {
+      return `shaxmat_ai_uz/v3/${onlineRoomCode}/${sub}`;
+    }
+
+    function showOnlineOverlay(viewName) {
+      const ov = document.getElementById("onlineOverlay");
+      if (!ov) return;
+      if (!viewName) {
+        ov.classList.remove("open");
+        return;
+      }
+      document.getElementById("gfSetupView").style.display = viewName === "setup" ? "block" : "none";
+      document.getElementById("gfWaitView").style.display = viewName === "wait" ? "block" : "none";
+      document.getElementById("gfJoinView").style.display = viewName === "join" ? "block" : "none";
+      ov.classList.add("open");
+    }
+
     function cleanupOnline(silent = false) {
-      clearInterval(onlinePingInt);
-      onlinePingInt = null;
-      try { if (conn) conn.close(); } catch (e) {}
-      try { if (peer) peer.destroy(); } catch (e) {}
-      conn = null; peer = null; onlineConnected = false; onlineRole = null; onlineRoomCode = null;
+      clearTimeout(onlineConnectTimeout);
+      clearTimeout(onlineReconnectTimer);
+      clearTimeout(onlineNotFoundTimer);
+      // Clear retained room meta if host cancels before match
+      if (onlineRole === "host" && onlineRoomCode && mqttClient.connected && !onlineConnected) {
+        try { mqttClient.publish(roomTopic("meta"), "", true); } catch (e) {}
+      }
+      mqttClient.close();
+      onlineConnected = false;
+      onlineMatchStarted = false;
+      onlineRole = null;
+      onlineRoomCode = null;
+      onlineLastMeta = null;
+      onlineSeq = 0;
       document.getElementById("onlineDot").classList.remove("show");
-      document.getElementById("onlWaitingBox").style.display = "none";
-      document.getElementById("onlCreateConfig").style.display = "flex";
-      updateOnlineBar("🟡", "Onlayn xona ochilmagan", "👥 Xona");
+      updateOnlineBar("🟡", "Onlayn o'yin", "👥 Yangi");
+      if (appMode === "online") showOnlineOverlay("setup");
+      else showOnlineOverlay(null);
       if (!silent) showToast("Onlayn xona yopildi");
     }
 
@@ -3977,96 +5147,253 @@
     }
 
     function sendOnline(payload) {
-      if (conn && conn.open) { try { conn.send(payload); } catch (e) {} }
+      if (!onlineRoomCode || !mqttClient.connected) return;
+      mqttClient.publish(roomTopic("ev"), JSON.stringify({ ...payload, fromId: myClientId, ts: Date.now() }), false);
     }
 
-    function createOnlineRoom() {
-      if (typeof Peer === "undefined") { showToast("Onlayn modul yuklanmadi — internetni tekshiring"); return; }
+    function publishOnlineMove(fromSq, toSq, promo) {
+      if (!onlineRoomCode) return;
+      onlineSeq++;
+      const movesUci = game.history.map(h => h.uci);
+      const statePayload = JSON.stringify({
+        seq: onlineSeq,
+        moves: movesUci,
+        wTime,
+        bTime,
+        lastBy: myClientId,
+        ts: Date.now()
+      });
+      mqttClient.publish(roomTopic("state"), statePayload, true);
+      sendOnline({ type: "move", from: fromSq, to: toSq, promo, wTime, bTime, seq: onlineSeq });
+    }
+
+    function connectOnlineBroker(bIdx, onReady) {
+      clearTimeout(onlineConnectTimeout);
+      onlineBrokerIdx = bIdx % MQTT_BROKERS.length;
+      const url = MQTT_BROKERS[onlineBrokerIdx];
+
+      mqttClient.onConnect = () => {
+        clearTimeout(onlineConnectTimeout);
+        mqttClient.subscribe(roomTopic("#"));
+        if (onReady) onReady();
+      };
+
+      mqttClient.onMessage = (topic, payload) => {
+        if (!payload || !onlineRoomCode) return;
+        let data = null;
+        try { data = JSON.parse(payload); } catch (e) { return; }
+        if (!data) return;
+        handleMqttTopic(topic, data);
+      };
+
+      mqttClient.onError = () => {
+        clearTimeout(onlineConnectTimeout);
+        if (!mqttClient.connected && bIdx + 1 < MQTT_BROKERS.length) {
+          connectOnlineBroker(bIdx + 1, onReady);
+        } else if (!onlineConnected) {
+          document.getElementById("waitingStatusText").textContent = "🔴 Internet aloqasini tekshiring";
+          showToast("Serverga ulanib bo'lmadi — internetni tekshiring");
+        }
+      };
+
+      mqttClient.onClose = () => {
+        if (!onlineRoomCode) return;
+        // Silently reconnect when returning from background or brief LTE drop!
+        clearTimeout(onlineReconnectTimer);
+        onlineReconnectTimer = setTimeout(() => {
+          if (onlineRoomCode && !mqttClient.connected && !document.hidden) {
+            connectOnlineBroker(onlineBrokerIdx, () => {
+              if (onlineRole === "host" && onlineLastMeta) {
+                mqttClient.publish(roomTopic("meta"), JSON.stringify(onlineLastMeta), true);
+              }
+            });
+          }
+        }, 1200);
+      };
+
+      onlineConnectTimeout = setTimeout(() => {
+        if (!mqttClient.connected && bIdx + 1 < MQTT_BROKERS.length) {
+          connectOnlineBroker(bIdx + 1, onReady);
+        }
+      }, 3600);
+
+      mqttClient.connect(url, "shx_" + myClientId + "_" + Math.floor(Math.random() * 999));
+    }
+
+    // Reconnect instantly when iOS/Android user comes back from Telegram Share sheet!
+    function handleOnlineWakeup() {
+      if (!onlineRoomCode || document.hidden) return;
+      if (!mqttClient.connected) {
+        connectOnlineBroker(onlineBrokerIdx, () => {
+          if (onlineRole === "host" && onlineLastMeta && !onlineConnected) {
+            mqttClient.publish(roomTopic("meta"), JSON.stringify(onlineLastMeta), true);
+          }
+        });
+      }
+    }
+    document.addEventListener("visibilitychange", handleOnlineWakeup);
+    window.addEventListener("focus", handleOnlineWakeup);
+    window.addEventListener("online", handleOnlineWakeup);
+
+    function createOnlineRoomWithColor(chosenColor) {
       cleanupOnline(true);
+      onlineCfg.color = chosenColor;
       const code = String(Math.floor(1000 + Math.random() * 9000));
       onlineRole = "host";
       onlineRoomCode = code;
+      onlineMyColor = chosenColor;
 
-      document.getElementById("onlCreateConfig").style.display = "none";
-      document.getElementById("onlWaitingBox").style.display = "flex";
       document.getElementById("waitingRoomCode").textContent = code;
-      document.getElementById("waitingStatusText").textContent = "🟡 Serverga ulanmoqda…";
+      document.getElementById("gfWaitTitle").textContent = `${chosenColor === "w" ? "⬜ Oqlar" : "⬛ Qoralar"} · ${onlineCfg.timeMin > 0 ? onlineCfg.timeMin + " daq" : "Vaqtsiz"}`;
+      document.getElementById("waitingStatusText").textContent = "🟡 Xona ochilmoqda…";
+      showOnlineOverlay("wait");
       updateOnlineBar("🟡", `Xona #${code} kutilmoqda…`, `Kod: ${code}`);
 
-      try { peer = new Peer("shaxmat_uz_room_" + code, { debug: 0 }); }
-      catch (e) { showToast("Onlayn ulanishda xatolik"); cleanupOnline(true); return; }
-
-      peer.on("open", () => {
-        document.getElementById("waitingStatusText").textContent = "🟢 Tayyor! Do'stingiz ulanishi kutilmoqda…";
+      connectOnlineBroker(0, () => {
+        const meta = {
+          hostId: myClientId,
+          hostName: playerName,
+          hostElo: stats.elo,
+          hostColor: chosenColor,
+          timeMin: onlineCfg.timeMin,
+          timeInc: onlineCfg.timeInc,
+          rated: onlineCfg.rated !== false,
+          ts: Date.now()
+        };
+        onlineLastMeta = meta;
+        // Clear any stale join/state for this 4-digit code first, then retain fresh meta
+        mqttClient.publish(roomTopic("join"), "", true);
+        mqttClient.publish(roomTopic("state"), "", true);
+        mqttClient.publish(roomTopic("meta"), JSON.stringify(meta), true);
+        document.getElementById("waitingStatusText").textContent = "🟢 Tayyor! Do'stga yuboring — ulanishi bilan boshlanadi";
         haptic("notify", "success");
-      });
-      peer.on("connection", (incoming) => {
-        if (conn && conn.open) { incoming.close(); return; }
-        conn = incoming;
-        bindOnlineConnection();
-      });
-      peer.on("error", (err) => {
-        document.getElementById("waitingStatusText").textContent = "🔴 Ulanish xatosi — qayta urinib ko'ring";
-        showToast("Aloqa xatosi: " + (err.type || "internetni tekshiring"));
       });
     }
 
-    function joinOnlineRoom(codeInput) {
-      const code = String(codeInput || "").replace(/\D/g, "").slice(0, 6);
-      if (code.length < 4) { showToast("4 raqamli xona kodini kiriting"); return; }
-      if (typeof Peer === "undefined") { showToast("Onlayn modul yuklanmadi"); return; }
+    function joinOnlineRoom(rawCode) {
+      const cleaned = String(rawCode || "").trim();
+      const m = cleaned.match(/(\d{4,6})(?:_(\d))?/);
+      if (!m) { showToast("4 raqamli xona kodini kiriting"); return; }
+      const code = m[1];
+      const bIdx = m[2] ? Number(m[2]) : 0;
 
       cleanupOnline(true);
       onlineRole = "guest";
       onlineRoomCode = code;
-      showToast(`#${code} xonasiga ulanilmoqda…`);
+      document.getElementById("waitingRoomCode").textContent = code;
+      document.getElementById("gfWaitTitle").textContent = `Xona #${code}`;
+      document.getElementById("waitingStatusText").textContent = "🟡 Xonaga ulanilmoqda…";
+      showOnlineOverlay("wait");
       updateOnlineBar("🟡", `#${code} xonasiga ulanilmoqda…`, `Kod: ${code}`);
 
-      try { peer = new Peer(undefined, { debug: 0 }); }
-      catch (e) { showToast("Ulanib bo'lmadi"); return; }
-
-      peer.on("open", () => {
-        conn = peer.connect("shaxmat_uz_room_" + code, { reliable: true });
-        bindOnlineConnection();
-      });
-      peer.on("error", () => {
-        showToast("Xona topilmadi yoki yopilgan!");
-        updateOnlineBar("🔴", "Xona topilmadi", "👥 Xona");
+      connectOnlineBroker(bIdx, () => {
+        // Wait for retained meta from host; if not found on primary broker, try backup broker!
+        clearTimeout(onlineNotFoundTimer);
+        onlineNotFoundTimer = setTimeout(() => {
+          if (!onlineMatchStarted && onlineRole === "guest") {
+            if (bIdx === 0 && !m[2] && MQTT_BROKERS.length > 1) {
+              connectOnlineBroker(1, () => {
+                onlineNotFoundTimer = setTimeout(() => {
+                  if (!onlineMatchStarted && onlineRole === "guest") {
+                    document.getElementById("waitingStatusText").textContent = "🔴 Xona topilmadi yoki yopilgan";
+                    showToast("Xona topilmadi — kodni tekshiring");
+                  }
+                }, 4000);
+              });
+            } else {
+              document.getElementById("waitingStatusText").textContent = "🔴 Xona topilmadi yoki yopilgan";
+              showToast("Xona topilmadi — do'stingizdan yangi taklif so'rang");
+            }
+          }
+        }, 4200);
       });
     }
 
-    function bindOnlineConnection() {
-      if (!conn) return;
-      conn.on("open", () => {
-        onlineConnected = true;
-        document.getElementById("onlineDot").classList.add("show");
-        document.getElementById("onlineModal").classList.remove("open");
-        haptic("notify", "success");
+    function handleMqttTopic(topic, data) {
+      if (topic.endsWith("/meta")) {
+        if (onlineRole === "guest" && data.hostId && data.hostId !== myClientId) {
+          clearTimeout(onlineNotFoundTimer);
+          onlineOppName = data.hostName || "Do'stingiz";
+          onlineOppElo = Number.isFinite(data.hostElo) ? data.hostElo : 1000;
+          onlineMyColor = opp(data.hostColor || "w");
+          onlineCfg.timeMin = Number.isFinite(data.timeMin) ? data.timeMin : 5;
+          onlineCfg.timeInc = Number.isFinite(data.timeInc) ? data.timeInc : 0;
+          onlineCfg.rated = data.rated !== false;
 
-        if (onlineRole === "host") {
-          const hostCol = onlineCfg.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : onlineCfg.color;
-          onlineMyColor = hostCol;
-          sendOnline({ type: "start", hostName: playerName, hostElo: stats.elo, guestColor: opp(hostCol), timeMin: onlineCfg.timeMin, timeInc: onlineCfg.timeInc });
-          startOnlineMatch();
-        } else {
-          sendOnline({ type: "hello", guestName: playerName, guestElo: stats.elo });
+          // Announce our join (retained so even if host was briefly in Telegram chat, they get it immediately!)
+          mqttClient.publish(roomTopic("join"), JSON.stringify({
+            guestId: myClientId,
+            guestName: playerName,
+            guestElo: stats.elo,
+            ts: Date.now()
+          }), true);
+
+          if (!onlineMatchStarted) startOnlineMatch();
         }
-        clearInterval(onlinePingInt);
-        onlinePingInt = setInterval(() => sendOnline({ type: "ping" }), 6000);
-      });
+        return;
+      }
 
-      conn.on("data", (data) => handleOnlineMessage(data));
-      conn.on("close", () => {
-        onlineConnected = false;
-        stopClock();
-        document.getElementById("onlineDot").classList.remove("show");
-        updateOnlineBar("🔴", "Do'stingiz bilan aloqa uzildi", "👥 Qayta");
-        setCoach({ mood: "bad", pill: "Uzildi", pillCls: "bad", title: "Onlayn partiya", text: "Do'stingiz o'yindan chiqdi yoki interneti uzildi." });
-      });
+      if (topic.endsWith("/join")) {
+        if (onlineRole === "host" && data.guestId && data.guestId !== myClientId) {
+          onlineOppName = data.guestName || "Do'stingiz";
+          onlineOppElo = Number.isFinite(data.guestElo) ? data.guestElo : 1000;
+          if (!onlineMatchStarted) startOnlineMatch();
+          else {
+            updateOnlineBar("🟢", `Onlayn: ${onlineOppName}`, `#${onlineRoomCode}`);
+            updatePlayerBars();
+          }
+        }
+        return;
+      }
+
+      if (topic.endsWith("/state")) {
+        // Reconcile any missed moves after iOS backgrounding or reconnect!
+        if (!onlineMatchStarted || !Array.isArray(data.moves)) return;
+        if (data.moves.length > game.history.length) {
+          if (typeof data.wTime === "number") wTime = data.wTime;
+          if (typeof data.bTime === "number") bTime = data.bTime;
+          viewPly = null;
+          let lastRec = null;
+          for (let i = game.history.length; i < data.moves.length; i++) {
+            const r = game.moveUci(data.moves[i]);
+            if (r) lastRec = r;
+          }
+          onlineSeq = Math.max(onlineSeq, data.seq || data.moves.length);
+          if (lastRec) {
+            queueSlideAnim(lastRec);
+            playMoveSound(lastRec);
+            haptic("impact", "medium");
+            maybeTriggerAttackFx(lastRec, null);
+            renderBoard();
+            if (!checkGameEnd() && game.turn === onlineMyColor) {
+              setCoach({
+                mood: lastRec.isCheck ? "bad" : "info",
+                pill: lastRec.isCheck ? "Shoh!" : "Navbatingiz",
+                pillCls: lastRec.isCheck ? "bad" : "ok",
+                title: "Onlayn partiya",
+                text: lastRec.isCheck ? "Shohingiz xavf ostida — himoyalaning!" : `${onlineOppName} yurish qildi. Endi sizning navbatingiz!`,
+                speak: false
+              });
+              if (premove) setTimeout(() => tryExecutePremove(), 320);
+            }
+          }
+        }
+        return;
+      }
+
+      if (topic.endsWith("/ev")) {
+        if (data.fromId === myClientId) return;
+        handleOnlineMessage(data);
+      }
     }
 
     function startOnlineMatch() {
       appMode = "online";
+      onlineConnected = true;
+      onlineMatchStarted = true;
+      onlineSeq = 0;
+      document.getElementById("onlineDot").classList.add("show");
+      showOnlineOverlay(null);
       syncModeUI();
       game = new ChessGame(START_FEN);
       flipped = onlineMyColor === "b";
@@ -4078,10 +5405,11 @@
       updateOnlineBar("🟢", `Onlayn: ${onlineOppName}`, `#${onlineRoomCode}`);
       startClock();
       sfx.good();
+      haptic("notify", "success");
       const myFirst = game.turn === onlineMyColor;
       setCoach({
         mood: "good",
-        pill: "Jonli",
+        pill: onlineCfg.rated ? "Reytingli" : "Do'stona",
         pillCls: "ok",
         title: "Onlayn partiya",
         text: myFirst ? "O'yin boshlandi! Sizning navbatingiz." : `O'yin boshlandi! ${onlineOppName} birinchi yurishini qilmoqda.`,
@@ -4091,25 +5419,19 @@
     }
 
     function handleOnlineMessage(data) {
-      if (!data || !data.type || data.type === "ping") return;
-      if (data.type === "hello" && onlineRole === "host") {
-        onlineOppName = data.guestName || "Do'stingiz";
-        onlineOppElo = Number.isFinite(data.guestElo) ? data.guestElo : 1000;
-        updateOnlineBar("🟢", `Onlayn: ${onlineOppName}`, `#${onlineRoomCode}`);
-        updatePlayerBars();
-      } else if (data.type === "start" && onlineRole === "guest") {
-        onlineOppName = data.hostName || "Do'stingiz";
-        onlineOppElo = Number.isFinite(data.hostElo) ? data.hostElo : 1000;
-        onlineMyColor = data.guestColor || "b";
-        onlineCfg.timeMin = data.timeMin;
-        onlineCfg.timeInc = data.timeInc;
-        startOnlineMatch();
-      } else if (data.type === "move") {
+      if (!data || !data.type) return;
+      if (data.type === "move") {
+        // Deduplicate if already applied via retained /state
+        const uci = data.from + data.to + (data.promo || "");
+        const lastH = game.history.length ? game.history[game.history.length - 1] : null;
+        if (lastH && lastH.uci === uci && game.turn === onlineMyColor) return;
+
         if (typeof data.wTime === "number") wTime = data.wTime;
         if (typeof data.bTime === "number") bTime = data.bTime;
         viewPly = null;
         const rec = game.move(data.from, data.to, data.promo || null);
         if (rec) {
+          onlineSeq = Math.max(onlineSeq, data.seq || game.history.length);
           queueSlideAnim(rec);
           playMoveSound(rec);
           haptic("impact", "medium");
@@ -4124,12 +5446,12 @@
               text: rec.isCheck ? "Shohingiz xavf ostida — himoyalaning!" : `${onlineOppName} yurish qildi. Endi sizning navbatingiz!`,
               speak: false
             });
-            if (premove) setTimeout(() => tryExecutePremove(), 170);
+            if (premove) setTimeout(() => tryExecutePremove(), 320);
           }
         }
       } else if (data.type === "resign") {
         gameEnded = true; stopClock(); sfx.end();
-        const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 1, "online") : null;
+        const eloRes = (game.history.length >= 2 && onlineCfg.rated) ? applyEloResult(onlineOppElo, 1, "online") : null;
         updatePlayerBars();
         setCoach({ mood: "good", pill: "G'alaba", pillCls: "ok", title: "Onlayn partiya", text: `${onlineOppName} taslim bo'ldi — siz g'alaba qozondingiz!`, voiceKey: "win_mate" });
         showGameOver("🏆 G'alaba!", `${onlineOppName} taslim bo'ldi!`, eloRes);
@@ -4137,14 +5459,14 @@
         if (confirm(`${onlineOppName} durang taklif qilmoqda. Rozimisiz?`)) {
           sendOnline({ type: "draw_accept" });
           gameEnded = true; stopClock(); sfx.end();
-          const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 0.5, "online") : null;
+          const eloRes = (game.history.length >= 2 && onlineCfg.rated) ? applyEloResult(onlineOppElo, 0.5, "online") : null;
           updatePlayerBars();
           setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: "Kelishuv asosida durang qayd etildi.", voiceKey: "draw" });
           showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
         } else sendOnline({ type: "draw_decline" });
       } else if (data.type === "draw_accept") {
         gameEnded = true; stopClock(); sfx.end();
-        const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 0.5, "online") : null;
+        const eloRes = (game.history.length >= 2 && onlineCfg.rated) ? applyEloResult(onlineOppElo, 0.5, "online") : null;
         updatePlayerBars();
         setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: `${onlineOppName} durang taklifingizni qabul qildi.`, voiceKey: "draw" });
         showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
@@ -4152,6 +5474,7 @@
         showToast(`${onlineOppName} durangni rad etdi`);
       } else if (data.type === "rematch") {
         onlineMyColor = opp(onlineMyColor);
+        if (onlineRole === "host") mqttClient.publish(roomTopic("state"), "", true);
         startOnlineMatch();
         showToast("🔄 Revansh boshlandi — ranglar almashdi!");
       } else if (data.type === "react") {
@@ -4160,10 +5483,16 @@
       }
     }
 
+    function getOnlineInviteLink() {
+      const roomTag = onlineBrokerIdx > 0 ? `${onlineRoomCode}_${onlineBrokerIdx}` : onlineRoomCode;
+      return `https://t.me/${BOT_USERNAME}?startapp=room_${roomTag}`;
+    }
+
     function shareOnlineInviteTelegram() {
       if (!onlineRoomCode) return;
-      const appLink = `https://t.me/${BOT_USERNAME}?startapp=room_${onlineRoomCode}`;
-      const inviteMsg = `♟️ Men bilan onlayn shaxmat o'yna!\n\n🔗 Havola orqali kir: ${appLink}\n🔑 Yoki bot ichida «Onlayn» bo'limidan xona kodini kirit: ${onlineRoomCode}`;
+      const appLink = getOnlineInviteLink();
+      const timeStr = onlineCfg.timeMin > 0 ? `${onlineCfg.timeMin} daq` : "Vaqtsiz";
+      const inviteMsg = `♟️ Men bilan shaxmat o'yna! (${timeStr} · Kod: ${onlineRoomCode})`;
       const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(appLink)}&text=${encodeURIComponent(inviteMsg)}`;
       if (tg && typeof tg.openTelegramLink === "function") tg.openTelegramLink(shareUrl);
       else window.open(shareUrl, "_blank");
@@ -4214,6 +5543,7 @@
       stopPuzzleTimer();
       stopClock();
       appMode = "ai";
+      showOnlineOverlay(null);
       syncModeUI();
       game = new ChessGame(START_FEN);
       flipped = prefs.aiColor === "b";
@@ -4241,13 +5571,15 @@
         const nextMode = btn.dataset.mode;
         haptic("impact", "light");
         if (nextMode === "ai") startNewAiGame();
-        else if (nextMode === "puzzle") { appMode = "puzzle"; syncModeUI(); loadPuzzle(pzIdx); }
+        else if (nextMode === "puzzle") { appMode = "puzzle"; showOnlineOverlay(null); syncModeUI(); loadPuzzle(pzIdx); }
         else if (nextMode === "online") {
           appMode = "online";
           syncModeUI();
           if (!onlineConnected) {
-            document.getElementById("onlineModal").classList.add("open");
-            setCoach({ mood: "info", pill: "Onlayn", title: "Onlayn rejim", text: "Xona yarating va Telegram orqali do'stingizga taklif yuboring.", speak: false });
+            showOnlineOverlay(onlineRoomCode ? "wait" : "setup");
+            setCoach({ mood: "info", pill: "Onlayn", title: "Onlayn rejim", text: "Vaqtni tanlab Oqlar yoki Qoralar tugmasini bosing va do'stga yuboring.", speak: false });
+          } else {
+            showOnlineOverlay(null);
           }
           renderBoard();
         }
@@ -4272,6 +5604,13 @@
       showToast(prefs.pieceFx ? "🔥 Hujumkor dona effektlari yoqildi" : "Dona effektlari o'chirildi");
     });
     document.getElementById("btnPreviewFx").addEventListener("click", runFxPreviewDemo);
+    document.getElementById("swRoleAnim").addEventListener("click", () => {
+      prefs.roleAnim = prefs.roleAnim === false ? true : false;
+      savePrefs();
+      applyCoachVisibility();
+      haptic("impact", "light");
+      showToast(prefs.roleAnim ? "🎬 Maqomga xos yurishlar yoqildi" : "Oddiy silliq yurish yoqildi");
+    });
 
     document.querySelectorAll("#themeChips .theme-chip").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -4317,6 +5656,7 @@
     document.getElementById("btnSoundToggle").addEventListener("click", () => {
       prefs.sound = !prefs.sound; savePrefs();
       document.getElementById("btnSoundToggle").textContent = prefs.sound ? "🔊" : "🔇";
+    ensureAiWorker();
       if (prefs.sound) sfx.move();
     });
 
@@ -4339,9 +5679,19 @@
       }
 
       if (!cachedHint) {
-        const an = preMoveAnalysis || analyzePosition(game, 2);
-        if (!an) return;
-        cachedHint = an.best;
+        if (preMoveAnalysis && preMoveAnalysis.best) {
+          cachedHint = preMoveAnalysis.best;
+        } else {
+          const fenSnap = game.fen();
+          analyzeInBackground(game, 2, 180, (an) => {
+            if (!gameEnded && game.fen() === fenSnap && an && an.best) {
+              preMoveAnalysis = an;
+              cachedHint = an.best;
+              document.getElementById("btnHint").click();
+            }
+          });
+          return;
+        }
       }
       hintStage = Math.min(3, hintStage + 1);
       const [fr, fc] = sqToRC(cachedHint.from);
@@ -4399,7 +5749,7 @@
     document.getElementById("btnNewOrResign").addEventListener("click", () => {
       if (appMode === "puzzle") { loadPuzzle(pzIdx + 1); return; }
       if (gameEnded) {
-        if (appMode === "online" && onlineConnected) { sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
+        if (appMode === "online" && onlineConnected) { if (onlineRole === "host") mqttClient.publish(roomTopic("state"), "", true); sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
         else startNewAiGame();
         return;
       }
@@ -4407,42 +5757,48 @@
       gameEnded = true; stopClock(); sfx.end();
       if (appMode === "online" && onlineConnected) sendOnline({ type: "resign" });
       const oppElo = appMode === "online" ? onlineOppElo : AI_ELOS[prefs.aiDiff];
-      const eloRes = game.history.length >= 2 ? applyEloResult(oppElo, 0, appMode) : null;
+      const eloRes = (game.history.length >= 2 && !(appMode === "online" && !onlineCfg.rated)) ? applyEloResult(oppElo, 0, appMode) : null;
       updatePlayerBars();
       setCoach({ mood: "bad", pill: "Taslim", pillCls: "bad", title: "Grossmeyster Murabbiy", text: "Hechqisi yo'q, har bir partiya sizni kuchliroq qiladi!" });
       showGameOver("Partiya tugadi", eloRes ? "Siz taslim bo'ldingiz." : "Siz taslim bo'ldingiz (erta yakunlangani uchun reyting o'zgarmadi).", eloRes);
     });
 
-    // Online Modal Controls
+    // Online In-Board Overlay Controls (GameFactory Style)
+    const gfSlider = document.getElementById("gfTimeSlider");
+    function syncGfTimeLabel() {
+      const step = GF_TIME_STEPS[Number(gfSlider.value)] || GF_TIME_STEPS[2];
+      onlineCfg.timeMin = step.min;
+      onlineCfg.timeInc = step.inc;
+      document.getElementById("gfTimeLabel").textContent = step.label;
+    }
+    gfSlider.addEventListener("input", syncGfTimeLabel);
+    syncGfTimeLabel();
+
+    document.getElementById("gfRatedSwitch").addEventListener("click", () => {
+      onlineCfg.rated = !onlineCfg.rated;
+      document.getElementById("gfRatedSwitch").classList.toggle("on", onlineCfg.rated);
+      haptic("impact", "light");
+    });
+
+    document.getElementById("btnPickWhite").addEventListener("click", () => createOnlineRoomWithColor("w"));
+    document.getElementById("btnPickBlack").addEventListener("click", () => createOnlineRoomWithColor("b"));
+    document.getElementById("btnShowJoinView").addEventListener("click", () => {
+      showOnlineOverlay("join");
+      setTimeout(() => document.getElementById("joinCodeInput").focus(), 80);
+    });
+    document.getElementById("btnBackToSetup").addEventListener("click", () => showOnlineOverlay("setup"));
     document.getElementById("btnQuickShareOnline").addEventListener("click", () => shareOnlineInviteTelegram());
-    document.getElementById("btnOnlineRoomChip").addEventListener("click", () => document.getElementById("onlineModal").classList.add("open"));
-    document.getElementById("btnCloseOnlineModal").addEventListener("click", () => document.getElementById("onlineModal").classList.remove("open"));
-    document.getElementById("onlTabCreate").addEventListener("click", () => {
-      document.getElementById("onlTabCreate").classList.add("active");
-      document.getElementById("onlTabJoin").classList.remove("active");
-      document.getElementById("onlCreatePanel").style.display = "flex";
-      document.getElementById("onlJoinPanel").style.display = "none";
+    document.getElementById("btnOnlineRoomChip").addEventListener("click", () => {
+      if (onlineConnected) showToast(`🟢 Jonli xona #${onlineRoomCode} (${onlineOppName})`);
+      else showOnlineOverlay(onlineRoomCode ? "wait" : "setup");
     });
-    document.getElementById("onlTabJoin").addEventListener("click", () => {
-      document.getElementById("onlTabJoin").classList.add("active");
-      document.getElementById("onlTabCreate").classList.remove("active");
-      document.getElementById("onlJoinPanel").style.display = "flex";
-      document.getElementById("onlCreatePanel").style.display = "none";
-    });
-    document.querySelectorAll("#onlColorChips .chip").forEach(c => c.addEventListener("click", () => {
-      document.querySelectorAll("#onlColorChips .chip").forEach(x => x.classList.remove("active"));
-      c.classList.add("active"); onlineCfg.color = c.dataset.val;
-    }));
-    document.querySelectorAll("#onlTimeChips .chip").forEach(c => c.addEventListener("click", () => {
-      document.querySelectorAll("#onlTimeChips .chip").forEach(x => x.classList.remove("active"));
-      c.classList.add("active"); onlineCfg.timeMin = Number(c.dataset.min); onlineCfg.timeInc = Number(c.dataset.inc);
-    }));
-    document.getElementById("btnCreateOnlineRoom").addEventListener("click", () => createOnlineRoom());
     document.getElementById("btnShareTelegram").addEventListener("click", () => shareOnlineInviteTelegram());
-    document.getElementById("btnCopyRoomCode").addEventListener("click", () => {
+    document.getElementById("btnCopyRoomLink").addEventListener("click", () => {
       if (!onlineRoomCode) return;
-      navigator.clipboard && navigator.clipboard.writeText(onlineRoomCode).catch(() => {});
-      showToast(`Xona kodi nusxalandi: ${onlineRoomCode}`);
+      const link = getOnlineInviteLink();
+      const txt = `♟️ Men bilan shaxmat o'yna!\n${link}\n🔑 Kod: ${onlineRoomCode}`;
+      navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {});
+      showToast(`📋 Havola va kod (#${onlineRoomCode}) nusxalandi`);
     });
     document.getElementById("btnCancelRoom").addEventListener("click", () => cleanupOnline(false));
     document.getElementById("btnJoinOnlineRoom").addEventListener("click", () => joinOnlineRoom(document.getElementById("joinCodeInput").value));
@@ -4483,11 +5839,11 @@
     document.getElementById("btnGoClose").addEventListener("click", () => document.getElementById("gameOverModal").classList.remove("open"));
     document.getElementById("btnGoPrimary").addEventListener("click", () => {
       document.getElementById("gameOverModal").classList.remove("open");
-      if (appMode === "online" && onlineConnected) { sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
+      if (appMode === "online" && onlineConnected) { if (onlineRole === "host") mqttClient.publish(roomTopic("state"), "", true); sendOnline({ type: "rematch" }); onlineMyColor = opp(onlineMyColor); startOnlineMatch(); }
       else startNewAiGame();
     });
 
-    ["onlineModal", "settingsModal", "gameOverModal"].forEach(id => {
+    ["settingsModal", "gameOverModal"].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener("click", (e) => { if (e.target === el) el.classList.remove("open"); });
     });
