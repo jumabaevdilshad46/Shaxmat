@@ -8,14 +8,22 @@
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --bg: #302e2b;
-      --bar: #262421;
-      --surface: #262421;
-      --surface-2: #383531;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f1f0ec;
-      --muted: #9b9892;
+      --bg: #262522;
+      --bg-mesh-1: rgba(129, 182, 76, 0.14);
+      --bg-mesh-2: rgba(229, 184, 75, 0.08);
+      --bar: rgba(34, 32, 29, 0.76);
+      --surface: rgba(38, 36, 33, 0.72);
+      --surface-2: rgba(255, 255, 255, 0.09);
+      --glass-sheet: rgba(34, 32, 29, 0.84);
+      --glass-card: rgba(255, 255, 255, 0.06);
+      --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.0) 100%);
+      --glass-spec: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.19);
+      --text: #f3f2ee;
+      --text-strong: #ffffff;
+      --muted: #a3a099;
       --green: #81b64c;
       --green-dark: #5e8b32;
       --gold: #e5b84b;
@@ -27,6 +35,90 @@
       --hl-light: #f5f682;
       --hl-dark: #b9ca43;
       --sel-sq: rgba(246, 246, 105, 0.88);
+      --clock-bg: rgba(24, 22, 20, 0.72);
+      --clock-fg: #9c9992;
+      --clock-active-bg: #ffffff;
+      --clock-active-fg: #1d1c19;
+    }
+
+    /* Theme 2: Obsidian Minimal */
+    body.theme-obsidian {
+      --bg: #0e0f12;
+      --bg-mesh-1: rgba(255, 255, 255, 0.08);
+      --bg-mesh-2: rgba(148, 163, 184, 0.09);
+      --bar: rgba(22, 23, 28, 0.76);
+      --surface: rgba(24, 26, 31, 0.74);
+      --surface-2: rgba(255, 255, 255, 0.09);
+      --glass-sheet: rgba(20, 21, 26, 0.86);
+      --sq-light: #dcdde2;
+      --sq-dark: #545864;
+      --hl-light: #e7e598;
+      --hl-dark: #9ea45c;
+      --green: #68b86a;
+      --green-dark: #498f4b;
+    }
+
+    /* Theme 3: Klassik Yog'och (Walnut) */
+    body.theme-walnut {
+      --bg: #1e1612;
+      --bg-mesh-1: rgba(214, 152, 92, 0.16);
+      --bg-mesh-2: rgba(140, 88, 52, 0.14);
+      --bar: rgba(40, 29, 23, 0.78);
+      --surface: rgba(45, 33, 26, 0.74);
+      --glass-sheet: rgba(36, 26, 20, 0.86);
+      --sq-light: #f0d9b5;
+      --sq-dark: #b58863;
+      --hl-light: #f7ec74;
+      --hl-dark: #d9b84a;
+      --green: #96b853;
+      --green-dark: #6f8f34;
+    }
+
+    /* Theme 4: Tungi Okean */
+    body.theme-ocean {
+      --bg: #0c1626;
+      --bg-mesh-1: rgba(56, 189, 248, 0.16);
+      --bg-mesh-2: rgba(99, 102, 241, 0.14);
+      --bar: rgba(16, 28, 46, 0.76);
+      --surface: rgba(19, 34, 56, 0.72);
+      --glass-sheet: rgba(15, 27, 45, 0.86);
+      --sq-light: #dce8f5;
+      --sq-dark: #4e7399;
+      --hl-light: #b9e2ff;
+      --hl-dark: #6ba5d6;
+      --green: #38bdf8;
+      --green-dark: #0284c7;
+    }
+
+    /* Theme 5: Kunduzgi Minimal (Light iOS Frosted Glass) */
+    body.theme-light {
+      --bg: #eceff5;
+      --bg-mesh-1: rgba(59, 130, 246, 0.14);
+      --bg-mesh-2: rgba(16, 185, 129, 0.11);
+      --bar: rgba(255, 255, 255, 0.74);
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-2: rgba(15, 23, 42, 0.06);
+      --glass-sheet: rgba(248, 250, 254, 0.88);
+      --glass-card: rgba(255, 255, 255, 0.72);
+      --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.0) 100%);
+      --glass-spec: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --text: #141923;
+      --text-strong: #0f172a;
+      --muted: #5f697d;
+      --green: #34a853;
+      --green-dark: #25823d;
+      --gold: #b88212;
+      --sq-light: #f6f8fc;
+      --sq-dark: #7d94b5;
+      --hl-light: #fff08c;
+      --hl-dark: #b9cf6b;
+      --clock-bg: rgba(15, 23, 42, 0.07);
+      --clock-fg: #5f697d;
+      --clock-active-bg: #141923;
+      --clock-active-fg: #ffffff;
     }
 
     * {
@@ -48,9 +140,10 @@
       height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
       overscroll-behavior: none;
+      transition: background 0.28s ease, color 0.25s ease;
     }
 
     .app {
@@ -61,93 +154,104 @@
       padding-top: var(--safe-top, 0px);
       display: flex;
       flex-direction: column;
-      background: var(--bg);
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 4%, var(--bg-mesh-1) 0%, transparent 44%),
+        radial-gradient(circle at 88% 92%, var(--bg-mesh-2) 0%, transparent 46%),
+        var(--bg);
       overflow: hidden;
     }
 
-    /* Chess.com Authentic Top Bar */
+    /* iOS Frosted Glossy Top Bar */
     .topbar {
       background: var(--bar);
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
       padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
       flex-shrink: 0;
+      position: relative;
+      z-index: 15;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
 
     .brand-logo {
       width: 24px;
       height: 24px;
-      border-radius: 5px;
-      background: var(--green);
+      border-radius: 7px;
+      background: linear-gradient(145deg, var(--green), var(--green-dark));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
       color: #ffffff;
-      box-shadow: 0 2px 0 var(--green-dark);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 2px 6px rgba(0,0,0,0.28);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: -0.3px;
-      color: #ffffff;
+      letter-spacing: -0.35px;
+      color: var(--text-strong);
       white-space: nowrap;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 4px; }
 
     .coach-pill-btn {
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
+      background-image: var(--glass-sheen);
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      gap: 4px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .coach-pill-btn.active {
-      background: rgba(129, 182, 76, 0.2);
+      background: rgba(129, 182, 76, 0.22);
       border-color: rgba(129, 182, 76, 0.55);
       color: #bce68e;
     }
+    body.theme-light .coach-pill-btn.active {
+      background: rgba(52, 168, 83, 0.15);
+      border-color: rgba(52, 168, 83, 0.45);
+      color: #1f7a38;
+    }
+    .coach-pill-btn:active { transform: scale(0.95); }
 
     .top-ico {
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      border: 1px solid transparent;
+      border-radius: 9px;
       background: transparent;
-      color: #c2bfba;
-      font-size: 17px;
+      color: var(--text);
+      opacity: 0.84;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .top-ico:active { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .top-ico:active { background: var(--surface-2); border-color: var(--border); opacity: 1; transform: scale(0.93); }
 
-    /* Mode Segmented Switcher */
+    /* iOS Glossy Segmented Control */
     .mode-wrap { padding: 5px 10px 3px; flex-shrink: 0; }
 
     .mode-bar {
@@ -155,29 +259,39 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       background: var(--bar);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       padding: 3px;
-      border-radius: 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
     }
 
     .mode-tab {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 7px 4px;
-      border-radius: 6px;
+      padding: 6.5px 4px;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .mode-tab.active {
       background: var(--surface-2);
-      color: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      background-image: var(--glass-sheen);
+      border-color: var(--border-strong);
+      color: var(--text-strong);
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    body.theme-light .mode-tab.active {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
     }
 
     .dot-live {
@@ -199,13 +313,17 @@
 
     .coach-card {
       background: var(--bar);
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--blue);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 7px 11px;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 4px 14px rgba(0, 0, 0, 0.12);
       transition: border-left-color 0.2s ease;
     }
     .coach-card.mood-good { border-left-color: var(--green); }
@@ -230,7 +348,7 @@
     .coach-title {
       font-size: 13px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-strong);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -260,7 +378,7 @@
     .mini-ico-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      color: #c7c4be;
+      color: var(--text);
       width: 25px;
       height: 25px;
       border-radius: 7px;
@@ -277,7 +395,7 @@
       font-size: 12.5px;
       font-weight: 500;
       line-height: 1.38;
-      color: #d6d4ce;
+      color: var(--text);
     }
 
     .coach-actions {
@@ -291,7 +409,7 @@
     .coach-act-btn {
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
-      color: #f1f0ec;
+      color: var(--text-strong);
       font-size: 11.5px;
       font-weight: 700;
       padding: 5px 10px;
@@ -378,14 +496,14 @@
     .p-name {
       font-size: 13.5px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-strong);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 165px;
     }
 
-    .p-elo { font-size: 12px; font-weight: 700; color: #b8b5ae; font-variant-numeric: tabular-nums; }
+    .p-elo { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
     .elo-delta {
       font-size: 11px;
       font-weight: 800;
@@ -409,10 +527,10 @@
       gap: 4px;
     }
     .go-elo-card.show { display: flex; }
-    .go-elo-num { font-size: 24px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+    .go-elo-num { font-size: 24px; font-weight: 900; color: var(--text-strong); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
     .go-elo-rank { font-size: 12px; font-weight: 700; color: var(--gold); }
     .elo-banner-card {
-      background: linear-gradient(135deg, rgba(129, 182, 76, 0.18), rgba(38, 36, 33, 0.95));
+      background: linear-gradient(135deg, rgba(129, 182, 76, 0.2), var(--glass-card)); box-shadow: inset 0 1px 0 var(--glass-spec);
       border: 1px solid rgba(129, 182, 76, 0.4);
       border-radius: 12px;
       padding: 12px 14px;
@@ -421,7 +539,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .elo-banner-val { font-size: 26px; font-weight: 900; color: #ffffff; line-height: 1; font-variant-numeric: tabular-nums; }
+    .elo-banner-val { font-size: 26px; font-weight: 900; color: var(--text-strong); line-height: 1; font-variant-numeric: tabular-nums; }
     .elo-banner-rank { font-size: 12px; font-weight: 700; color: #bce68e; margin-top: 3px; }
     .elo-banner-sub { font-size: 11px; color: var(--muted); text-align: right; line-height: 1.4; }
 
@@ -434,20 +552,24 @@
     }
 
     .cc-clock {
-      background: #262421;
-      color: #8b8984;
-      border-radius: 5px;
-      padding: 6px 10px;
-      font-size: 15px;
+      background: var(--clock-bg);
+      color: var(--clock-fg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 14.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      min-width: 74px;
+      min-width: 72px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
     }
-    .cc-clock.active { background: #ffffff; color: #262421; }
+    .cc-clock.active { background: var(--clock-active-bg); color: var(--clock-active-fg); border-color: transparent; }
     .cc-clock.low { background: #b33430; color: #ffffff; }
 
     /* Sleek Chess.com Horizontal Eval Strip */
@@ -696,11 +818,107 @@
     .react-row::-webkit-scrollbar { display: none; }
     .react-chip { border: 1px solid var(--border-strong); background: var(--bar); color: var(--text); font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
 
-    /* Bottom Navigation Bar (Always Visible on Android & iOS) */
+    /* Compact Horizontal PGN Move Tape */
+    .pgn-strip {
+      display: none;
+      flex-shrink: 0;
+      padding: 2px 10px 4px;
+      gap: 5px;
+      overflow-x: auto;
+      align-items: center;
+      scroll-behavior: smooth;
+    }
+    .pgn-strip.show { display: flex; }
+    .pgn-strip::-webkit-scrollbar { display: none; }
+
+    .pgn-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 3px;
+      flex-shrink: 0;
+    }
+    .pgn-mv {
+      border: 1px solid var(--border);
+      background: var(--bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .pgn-mv.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Pre-move & Smooth Slide Ghost */
+    .sq.premove-sel { background: rgba(244, 63, 94, 0.56) !important; }
+    .sq.premove-sq  { background: rgba(244, 63, 94, 0.42) !important; box-shadow: inset 0 0 0 2.5px rgba(244, 63, 94, 0.9); }
+
+    .slide-ghost {
+      position: absolute;
+      width: 12.5%;
+      height: 12.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 9;
+      will-change: transform;
+      transition: transform 0.155s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Zen (Focus) Mode */
+    body.zen-mode .topbar,
+    body.zen-mode .mode-wrap,
+    body.zen-mode .coach-wrap,
+    body.zen-mode .eval-strip,
+    body.zen-mode .pgn-strip,
+    body.zen-mode .online-strip,
+    body.zen-mode .bottom-bar {
+      display: none !important;
+    }
+
+    .zen-exit-pill {
+      position: fixed;
+      top: calc(10px + var(--safe-top, 0px));
+      right: 12px;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bar);
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    body.zen-mode .zen-exit-pill { display: inline-flex; }
+
+    /* iOS Frosted Glossy Bottom Bar */
     .bottom-bar {
       flex-shrink: 0;
       background: var(--bar);
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-top: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
       padding: 7px 4px calc(10px + var(--safe-bottom, 0px));
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -710,130 +928,219 @@
     .cc-tool {
       border: none;
       background: transparent;
-      color: #a9a6a0;
+      color: var(--muted);
       font-size: 11px;
       font-weight: 700;
       padding: 5px 2px;
+      border-radius: 9px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
+      transition: transform 0.12s ease, color 0.15s ease;
     }
     .cc-tool .ti { font-size: 18px; line-height: 1; }
-    .cc-tool.hi { color: #e5c66e; }
-    .cc-tool:active { color: #ffffff; }
+    .cc-tool.hi { color: var(--gold); }
+    .cc-tool:active { color: var(--text-strong); transform: scale(0.93); }
     .cc-tool:disabled { opacity: 0.32; pointer-events: none; }
 
-    /* Settings Toggle Switch */
+    /* Theme Color Swatch Pills */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .theme-chip {
+      border: 1.5px solid var(--border);
+      background: var(--glass-card);
+      background-image: var(--glass-sheen);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+      transition: all 0.16s ease;
+    }
+    .theme-chip.active {
+      border-color: var(--green);
+      background: rgba(129, 182, 76, 0.2);
+      color: var(--text-strong);
+    }
+    .theme-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Settings Toggle Card (iOS Glossy Glass) */
     .toggle-card {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      background: var(--glass-card);
+      background-image: var(--glass-sheen);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
     }
-    .toggle-title { font-size: 13.5px; font-weight: 800; color: #ffffff; }
-    .toggle-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .toggle-title { font-size: 13.5px; font-weight: 700; color: var(--text-strong); }
+    .toggle-desc { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
 
     .switch {
-      width: 46px;
-      height: 26px;
+      width: 48px;
+      height: 28px;
       border-radius: 999px;
-      background: #4b4843;
+      background: rgba(120, 120, 128, 0.36);
       position: relative;
-      border: none;
+      border: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       flex-shrink: 0;
     }
-    .switch.on { background: var(--green); }
+    .switch.on { background: var(--green); border-color: transparent; }
     .switch::after {
       content: "";
       position: absolute;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #ffffff;
-      top: 3px;
-      left: 3px;
-      transition: transform 0.2s ease;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      top: 2px;
+      left: 2px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
     }
     .switch.on::after { transform: translateX(20px); }
 
-    /* Modals */
+    /* iOS Liquid Glass Modals & Bottom Sheets */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(12, 12, 10, 0.76);
-      backdrop-filter: blur(4px);
+      background: rgba(8, 10, 14, 0.56);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
       z-index: 80;
       display: none;
       align-items: flex-end;
       justify-content: center;
+      padding: 0 6px;
     }
     .modal-bg.open { display: flex; }
 
     .sheet {
       width: 100%;
       max-width: 460px;
-      max-height: 90dvh;
+      max-height: 88dvh;
       overflow-y: auto;
-      background: var(--bar);
-      border-top: 1px solid var(--border-strong);
-      border-radius: 18px 18px 0 0;
-      padding: 12px 16px max(18px, env(safe-area-inset-bottom));
+      background: var(--glass-sheet);
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(34px) saturate(210%);
+      -webkit-backdrop-filter: blur(34px) saturate(210%);
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      padding: 12px 16px calc(20px + var(--safe-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 -10px 40px rgba(0, 0, 0, 0.36);
+      animation: iosSheetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes iosSheetIn {
+      from { transform: translateY(34px); opacity: 0.4; }
+      to   { transform: translateY(0); opacity: 1; }
     }
 
-    .handle { width: 38px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); margin: 0 auto 2px; }
-    .sheet h3 { margin: 0; font-size: 17px; font-weight: 800; text-align: center; color: #ffffff; }
-    .lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin-bottom: 6px; display: block; }
+    .handle { width: 40px; height: 4.5px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 2px; }
+    .sheet h3 { margin: 0; font-size: 17px; font-weight: 800; text-align: center; color: var(--text-strong); letter-spacing: -0.2px; }
+    .lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px; color: var(--muted); margin-bottom: 6px; display: block; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
       flex: 1;
       min-width: 66px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
+      border: 1px solid var(--border);
+      background: var(--glass-card);
+      background-image: var(--glass-sheen);
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
       padding: 9px 6px;
-      border-radius: 8px;
+      border-radius: 11px;
       cursor: pointer;
       text-align: center;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+      transition: all 0.15s ease;
     }
-    .chip.active { background: rgba(129, 182, 76, 0.22); border-color: var(--green); color: #ffffff; }
+    .chip.active {
+      background: rgba(129, 182, 76, 0.24);
+      border-color: var(--green);
+      color: var(--text-strong);
+    }
+    .chip:active { transform: scale(0.96); }
 
     .btn-green {
       width: 100%;
-      border: none;
-      border-radius: 10px;
-      background: var(--green);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 13px;
+      background: linear-gradient(180deg, #91c75a 0%, var(--green) 55%, var(--green-dark) 100%);
       color: #ffffff;
       font-size: 14.5px;
       font-weight: 800;
       padding: 13px;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--green-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: transform 0.12s ease;
     }
-    .btn-green:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--green-dark); }
+    .btn-green:active { transform: scale(0.985); }
 
-    .btn-blue { width: 100%; border: none; border-radius: 10px; background: #2aabee; color: #ffffff; font-size: 14px; font-weight: 800; padding: 12px; cursor: pointer; }
-    .btn-dark { width: 100%; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13.5px; font-weight: 700; padding: 11px; cursor: pointer; }
+    .btn-blue {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 13px;
+      background: linear-gradient(180deg, #3ec0ff 0%, #2aabee 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 14px rgba(42, 171, 238, 0.25);
+    }
+
+    .btn-dark {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      background: var(--glass-card);
+      background-image: var(--glass-sheen);
+      color: var(--text-strong);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .btn-dark:active { transform: scale(0.985); }
 
     .room-code-box {
-      background: #1c1a18;
+      background: var(--glass-card);
       border: 1.5px dashed rgba(229, 184, 75, 0.55);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
       text-align: center;
       display: flex;
@@ -845,10 +1152,10 @@
 
     .code-input {
       width: 100%;
-      background: #1c1a18;
+      background: var(--glass-card);
       border: 1.5px solid var(--border-strong);
-      border-radius: 10px;
-      color: #ffffff;
+      border-radius: 12px;
+      color: var(--text-strong);
       font-size: 20px;
       font-weight: 800;
       letter-spacing: 5px;
@@ -860,38 +1167,62 @@
     .code-input:focus { border-color: var(--green); }
 
     .promo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .promo-btn { aspect-ratio: 1 / 1; border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 6px; }
+    .promo-btn {
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--glass-card);
+      background-image: var(--glass-sheen);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
 
     .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
-    .stat-box strong { display: block; font-size: 20px; color: #ffffff; }
+    .stat-box {
+      background: var(--glass-card);
+      background-image: var(--glass-sheen);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .stat-box strong { display: block; font-size: 20px; color: var(--text-strong); }
     .stat-box span { font-size: 11px; color: var(--muted); }
 
     .toast {
       position: fixed;
-      top: max(14px, env(safe-area-inset-top));
+      top: calc(14px + var(--safe-top, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(-18px);
-      background: rgba(24, 22, 20, 0.96);
+      background: var(--glass-sheet);
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
       border: 1px solid var(--border-strong);
-      color: #ffffff;
+      color: var(--text-strong);
       font-size: 12.5px;
       font-weight: 700;
-      padding: 9px 15px;
+      padding: 9px 16px;
       border-radius: 999px;
       z-index: 140;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       max-width: 90vw;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 var(--glass-spec), var(--glass-shadow);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <div class="toast" id="toast"></div>
+  <button class="zen-exit-pill" id="btnExitZen">✕ Zen</button>
 
   <div class="app">
     <!-- TOP BAR -->
@@ -902,6 +1233,7 @@
       </div>
       <div class="top-actions">
         <button class="coach-pill-btn active" id="btnCoachToggleTop" title="Murabbiyni yoqish/o'chirish">🎓 Murabbiy</button>
+        <button class="top-ico" id="btnZenTop" title="Zen (diqqat) rejimi">🧘</button>
         <button class="top-ico" id="btnFlip" title="Taxtani aylantirish">🔄</button>
         <button class="top-ico" id="btnSoundToggle" title="Ovoz">🔊</button>
         <button class="top-ico" id="btnSettings" title="Sozlamalar">⚙️</button>
@@ -967,6 +1299,9 @@
       <div class="eval-track"><div class="eval-fill" id="evalFill"></div></div>
       <span class="eval-score" id="evalTxt">0.0</span>
     </div>
+
+    <!-- COMPACT HORIZONTAL MOVE TAPE (PGN) -->
+    <div class="pgn-strip" id="pgnStrip"></div>
 
     <!-- EDGE-TO-EDGE ADAPTIVE CHESS.COM BOARD -->
     <div class="board-stage" id="boardStage">
@@ -1101,11 +1436,14 @@
       </div>
 
       <div class="toggle-card">
-        <div>
-          <div class="toggle-title">🔊 Ovozli murabbiy</div>
-          <div class="toggle-desc">Murabbiy izohlarini o'zbek tilida ovozda o'qish</div>
+        <div style="min-width:0">
+          <div class="toggle-title">🔊 Ovozli murabbiy (O'zbekcha MP3)</div>
+          <div class="toggle-desc">voices/ papkasidagi tiniq o'zbekcha ovozlar orqali gapiradi</div>
         </div>
-        <button class="switch" id="swVoiceEnabled" aria-label="Ovozli murabbiy"></button>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          <button class="coach-act-btn" id="btnTestVoice" style="padding:5px 8px;font-size:11px">▶ Sinash</button>
+          <button class="switch" id="swVoiceEnabled" aria-label="Ovozli murabbiy"></button>
+        </div>
       </div>
 
       <div class="toggle-card">
@@ -1117,6 +1455,57 @@
           <button class="coach-act-btn" id="btnPreviewFx" style="padding:5px 8px;font-size:11px">👁️ Sinash</button>
           <button class="switch on" id="swPieceFx" aria-label="Dona effektlari"></button>
         </div>
+      </div>
+
+      <div>
+        <label class="lbl">🎨 Taxta va fon mavzusi</label>
+        <div class="theme-grid" id="themeChips">
+          <button class="theme-chip active" data-theme="classic">
+            <span class="theme-swatch"><span style="background:#ebecd0"></span><span style="background:#739552"></span><span style="background:#739552"></span><span style="background:#ebecd0"></span></span>
+            <span>Klassik</span>
+          </button>
+          <button class="theme-chip" data-theme="obsidian">
+            <span class="theme-swatch"><span style="background:#dcdde2"></span><span style="background:#545864"></span><span style="background:#545864"></span><span style="background:#dcdde2"></span></span>
+            <span>Obsidian</span>
+          </button>
+          <button class="theme-chip" data-theme="walnut">
+            <span class="theme-swatch"><span style="background:#f0d9b5"></span><span style="background:#b58863"></span><span style="background:#b58863"></span><span style="background:#f0d9b5"></span></span>
+            <span>Yog'och</span>
+          </button>
+          <button class="theme-chip" data-theme="ocean">
+            <span class="theme-swatch"><span style="background:#dce8f5"></span><span style="background:#4e7399"></span><span style="background:#4e7399"></span><span style="background:#dce8f5"></span></span>
+            <span>Tungi Okean</span>
+          </button>
+          <button class="theme-chip" data-theme="light" style="grid-column:span 2">
+            <span class="theme-swatch"><span style="background:#f6f8fc"></span><span style="background:#7d94b5"></span><span style="background:#7d94b5"></span><span style="background:#f6f8fc"></span></span>
+            <span>☀️ Kunduzgi Minimal (Yorug' iOS)</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label class="lbl">♟️ Donalar uslubi</label>
+        <div class="chip-row" id="pieceStyleChips">
+          <button class="chip active" data-val="neo">Neo</button>
+          <button class="chip" data-val="staunton">Turnir</button>
+          <button class="chip" data-val="minimal">Minimal Flat</button>
+        </div>
+      </div>
+
+      <div class="toggle-card">
+        <div>
+          <div class="toggle-title">🔤 Taxta koordinatalari</div>
+          <div class="toggle-desc">Katak chetidagi a–h va 1–8 belgilari</div>
+        </div>
+        <button class="switch on" id="swCoords" aria-label="Koordinatalar"></button>
+      </div>
+
+      <div class="toggle-card">
+        <div>
+          <div class="toggle-title">🧘 Zen (Diqqat) rejimi</div>
+          <div class="toggle-desc">Faqat taxta va soatni qoldirib, menyularni yashirish</div>
+        </div>
+        <button class="switch" id="swZenMode" aria-label="Zen rejimi"></button>
       </div>
 
       <div>
@@ -1196,6 +1585,7 @@
       </div>
       <div style="text-align:center;font-size:14px;color:var(--muted);line-height:1.45" id="goDesc"></div>
       <button class="btn-green" id="btnGoPrimary">🔄 Qayta o'ynash</button>
+      <button class="btn-blue" id="btnShareResultCard">🖼️ Natija kartochkasini saqlash</button>
       <button class="btn-dark" id="btnGoClose">Taxtani tahlil qilish</button>
     </div>
   </div>
@@ -1319,7 +1709,7 @@
       return lastEloChange;
     }
 
-    let prefs = { sound: true, voice: false, coachEnabled: true, pieceFx: true, aiDiff: 2, aiColor: "w", timeMin: 5, timeInc: 0 };
+    let prefs = { sound: true, voice: false, coachEnabled: true, pieceFx: true, theme: "classic", pieceStyle: "neo", showCoords: true, zenMode: false, aiDiff: 2, aiColor: "w", timeMin: 5, timeInc: 0 };
     try {
       const sp = JSON.parse(localStorage.getItem("shaxmat_ai_prefs_v3") || localStorage.getItem("shaxmat_magnus_prefs_v2") || "null");
       if (sp) prefs = { ...prefs, ...sp };
@@ -1409,6 +1799,59 @@
       wk: `<svg class="piece-svg" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd" stroke="#1f1e1b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>`,
       bk: `<svg class="piece-svg" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd" stroke="#181715" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#46433e" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#46433e"/><path d="M20 8h5" stroke-linejoin="miter"/><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#dcdad5" stroke-width="1.1"/></g></svg>`
     };
+
+
+    const THEME_META = {
+      classic:  { bg: "#262522", bar: "#262421", light: "#ebecd0", dark: "#739552", hlLight: "#f5f682", hlDark: "#b9ca43", isLight: false, name: "Klassik" },
+      obsidian: { bg: "#0e0f12", bar: "#16171c", light: "#dcdde2", dark: "#545864", hlLight: "#e7e598", hlDark: "#9ea45c", isLight: false, name: "Obsidian" },
+      walnut:   { bg: "#1e1612", bar: "#281d17", light: "#f0d9b5", dark: "#b58863", hlLight: "#f7ec74", hlDark: "#d9b84a", isLight: false, name: "Yog'och" },
+      ocean:    { bg: "#0c1626", bar: "#101c2e", light: "#dce8f5", dark: "#4e7399", hlLight: "#b9e2ff", hlDark: "#6ba5d6", isLight: false, name: "Tungi Okean" },
+      light:    { bg: "#eceff5", bar: "#ffffff", light: "#f6f8fc", dark: "#7d94b5", hlLight: "#fff08c", hlDark: "#b9cf6b", isLight: true,  name: "Kunduzgi" }
+    };
+
+    function buildMinimalFlatSvg(color, type) {
+      const fill = color === "w" ? "#ffffff" : "#22252b";
+      const stroke = color === "w" ? "#1d2026" : "#0b0c0f";
+      const acc = color === "w" ? "#1d2026" : "#e5e7eb";
+      const shapes = {
+        p: `<circle cx="22.5" cy="14" r="5.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M16 23 C16 20 19 19.5 22.5 19.5 C26 19.5 29 20 29 23 L32.5 36.5 L12.5 36.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><rect x="10.5" y="36.5" width="24" height="3.8" rx="1.9" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+        r: `<path d="M11 10 H16.5 V14.5 H20 V10 H25 V14.5 H28.5 V10 H34 V18.5 L30.5 21 V34.5 L34 37.5 V40.3 H11 V37.5 L14.5 34.5 V21 L11 18.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>`,
+        n: `<path d="M13 38.5 C13.5 30 16.5 25 21.5 22 C18 23.2 14.5 24 11.8 22.2 C10 20.8 10.5 18.2 12.2 16.5 L18.5 10.2 L21.2 7.2 L24.5 10.2 C30.5 11.2 34.8 16.8 34.6 26.2 L33.6 38.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><circle cx="19" cy="15.5" r="1.6" fill="${acc}"/><rect x="10.5" y="36.8" width="24" height="3.6" rx="1.8" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+        b: `<circle cx="22.5" cy="9" r="3" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M22.5 12 C15.8 15.5 13.5 22.2 15.5 30.5 L12.5 36.8 H32.5 L29.5 30.5 C31.5 22.2 29.2 15.5 22.5 12 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><line x1="22.5" y1="21" x2="28" y2="15.5" stroke="${acc}" stroke-width="2.4" stroke-linecap="round"/><rect x="10.5" y="36.8" width="24" height="3.6" rx="1.8" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+        q: `<circle cx="8" cy="13.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="15" cy="10" r="2.4" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="22.5" cy="8.5" r="2.5" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="30" cy="10" r="2.4" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="37" cy="13.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><path d="M9.2 16 L13.8 35.5 H31.2 L35.8 16 L29.2 24 L29.6 13 L23.5 23 L22.5 11.5 L21.5 23 L15.4 13 L15.8 24 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><rect x="11" y="36.2" width="23" height="4" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+        k: `<line x1="22.5" y1="6.2" x2="22.5" y2="14.2" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/><line x1="18.6" y1="9.8" x2="26.4" y2="9.8" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/><path d="M22.5 15 C15.2 13.8 9.8 18.8 11.4 26.8 L14 35.8 H31 L33.6 26.8 C35.2 18.8 29.8 13.8 22.5 15 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><line x1="22.5" y1="16.5" x2="22.5" y2="34.5" stroke="${acc}" stroke-width="1.8"/><rect x="11" y="36.2" width="23" height="4" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
+      };
+      return `<svg class="piece-svg" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg">${shapes[type] || ""}</svg>`;
+    }
+
+    const MINIMAL_SVGS = {};
+    ["w", "b"].forEach(c => ["p", "n", "b", "r", "q", "k"].forEach(t => { MINIMAL_SVGS[c + t] = buildMinimalFlatSvg(c, t); }));
+
+    function applyThemeAndVisualPrefs() {
+      const th = THEME_META[prefs.theme] ? prefs.theme : "classic";
+      document.body.classList.remove("theme-classic", "theme-obsidian", "theme-walnut", "theme-ocean", "theme-light");
+      if (th !== "classic") document.body.classList.add("theme-" + th);
+      document.body.classList.toggle("zen-mode", Boolean(prefs.zenMode));
+
+      const meta = THEME_META[th];
+      if (tg) {
+        try {
+          if (typeof tg.setHeaderColor === "function") tg.setHeaderColor(meta.bar);
+          if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor(meta.bg);
+          if (typeof tg.setBottomBarColor === "function") tg.setBottomBarColor(meta.bar);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll("#themeChips .theme-chip").forEach(b => b.classList.toggle("active", b.dataset.theme === th));
+      document.querySelectorAll("#pieceStyleChips .chip").forEach(b => b.classList.toggle("active", b.dataset.val === prefs.pieceStyle));
+      const swCo = document.getElementById("swCoords");
+      if (swCo) swCo.classList.toggle("on", prefs.showCoords !== false);
+      const swZn = document.getElementById("swZenMode");
+      if (swZn) swZn.classList.toggle("on", Boolean(prefs.zenMode));
+
+      if (typeof renderBoard === "function" && game) renderBoard();
+      requestAnimationFrame(fitBoardSize);
+    }
 
     const cdnFailed = {};
     ["w", "b"].forEach(c => ["p", "n", "b", "r", "q", "k"].forEach(t => {
@@ -1559,7 +2002,9 @@
       const wrap = document.createElement("div");
       wrap.className = "piece-wrap" + (fxTier ? ` fx-active fx-${type}` : "");
 
-      if (cdnFailed[key]) {
+      if (prefs.pieceStyle === "minimal") {
+        wrap.innerHTML = MINIMAL_SVGS[key];
+      } else if (prefs.pieceStyle === "staunton" || cdnFailed[key]) {
         wrap.innerHTML = FALLBACK_SVGS[key];
       } else {
         const img = document.createElement("img");
@@ -1588,18 +2033,127 @@
     // =========================================================================
     // 4. Clean Classic Coach Panel + Uzbek Speech (With ON/OFF Toggle)
     // =========================================================================
-    function speakUzbek(text) {
-      if (!prefs.coachEnabled || !prefs.voice || !window.speechSynthesis) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        const voices = window.speechSynthesis.getVoices() || [];
-        const uzV = voices.find(v => /^uz/i.test(v.lang));
-        if (uzV) u.voice = uzV;
-        u.lang = uzV ? uzV.lang : "uz-UZ";
-        u.rate = 1.02;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+    const VOICE_POOLS = {
+      welcome:      ["welcome"],
+      book:         ["book_1", "book_2"],
+      best:         ["best_1", "best_2", "best_3"],
+      good:         ["good_1", "good_2"],
+      castle:       ["castle"],
+      capture_good: ["capture_good"],
+      check_by_you: ["check_by_you"],
+      check_on_you: ["check_on_you"],
+      inaccuracy:   ["inaccuracy"],
+      mistake:      ["mistake_1", "mistake_2"],
+      blunder:      ["blunder_1", "blunder_2"],
+      hanging:      ["hanging"],
+      opp_capture:  ["opp_capture"],
+      hint_idea:    ["hint_idea"],
+      hint_piece:   ["hint_piece"],
+      hint_exact:   ["hint_exact"],
+      undo_tip:     ["undo_tip"],
+      puzzle_solve: ["puzzle_solve_1", "puzzle_solve_2"],
+      puzzle_wrong: ["puzzle_wrong"],
+      win_mate:     ["win_mate"],
+      lose_mate:    ["lose_mate"],
+      draw:         ["draw"],
+      timeout_win:  ["timeout_win"],
+      timeout_lose: ["timeout_lose"],
+      online_start: ["online_start"]
+    };
+
+    const coachVoice = {
+      audio: null,
+      unlocked: false,
+      missing: new Set(),
+      lastPick: {},
+      init() {
+        if (!this.audio) {
+          this.audio = new Audio();
+          this.audio.preload = "auto";
+        }
+        return this.audio;
+      },
+      unlock() {
+        if (this.unlocked) return;
+        this.unlocked = true;
+        try {
+          const a = this.init();
+          a.muted = true;
+          const p = a.play();
+          if (p && p.catch) p.catch(() => {});
+          a.pause();
+          a.muted = false;
+        } catch (e) {}
+      },
+      stop() {
+        try {
+          if (this.audio) { this.audio.pause(); this.audio.currentTime = 0; }
+        } catch (e) {}
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      },
+      fallbackTts(text) {
+        if (!text || !window.speechSynthesis) return;
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const uzV = voices.find(v => /^uz/i.test(v.lang));
+          // Only fall back to device TTS if a real Uzbek voice exists (avoid garbled English accent)
+          if (!uzV) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.voice = uzV;
+          u.lang = uzV.lang;
+          u.rate = 1.02;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      },
+      pickFile(key) {
+        const pool = VOICE_POOLS[key] || [key];
+        const avail = pool.filter(f => !this.missing.has(f));
+        if (avail.length === 0) return null;
+        if (avail.length === 1) return avail[0];
+        const prev = this.lastPick[key];
+        const choices = avail.filter(f => f !== prev);
+        const pick = choices[Math.floor(Math.random() * choices.length)] || avail[0];
+        this.lastPick[key] = pick;
+        return pick;
+      },
+      play(key, fallbackText = "", notifyIfMissing = false) {
+        if (!prefs.voice) return;
+        if (!prefs.coachEnabled && appMode !== "puzzle" && key !== "welcome" && key !== "online_start") return;
+        this.stop();
+        if (!key) { this.fallbackTts(fallbackText); return; }
+
+        const fileKey = this.pickFile(key);
+        if (!fileKey) {
+          if (notifyIfMissing) showToast("voices/" + key + ".mp3 topilmadi — voices papkasini GitHub'ga yuklang");
+          this.fallbackTts(fallbackText);
+          return;
+        }
+
+        const a = this.init();
+        const url = "./voices/" + fileKey + ".mp3";
+        a.onerror = () => {
+          this.missing.add(fileKey);
+          if (notifyIfMissing) showToast("voices/" + fileKey + ".mp3 topilmadi — voices papkasini GitHub'ga yuklang");
+          this.fallbackTts(fallbackText);
+        };
+        a.src = url;
+        a.currentTime = 0;
+        const p = a.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            if (notifyIfMissing) showToast("Ovozni ijro etib bo'lmadi — voices/" + fileKey + ".mp3 ni tekshiring");
+          });
+        }
+      }
+    };
+
+    ["pointerdown", "touchstart", "click"].forEach(ev => {
+      window.addEventListener(ev, () => coachVoice.unlock(), { passive: true, once: true });
+    });
+
+    function speakUzbek(text, voiceKey = null) {
+      coachVoice.play(voiceKey, text, false);
     }
 
     function applyCoachVisibility() {
@@ -1631,13 +2185,13 @@
         lastMoveBadge = null;
         riskSq = null;
         coachArrow = null;
-        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        coachVoice.stop();
       }
       if (typeof renderBoard === "function" && game) renderBoard();
       requestAnimationFrame(fitBoardSize);
     }
 
-    function setCoach({ mood = "info", pill = "Tayyor", pillCls = "", title = "Grossmeyster Murabbiy", text = "", actions = [], speak = true }) {
+    function setCoach({ mood = "info", pill = "Tayyor", pillCls = "", title = "Grossmeyster Murabbiy", text = "", actions = [], speak = true, voiceKey = null }) {
       const card = document.getElementById("coachCard");
       card.className = "coach-card mood-" + mood;
       document.getElementById("coachTitle").textContent = title;
@@ -1662,7 +2216,8 @@
       } else {
         actWrap.classList.remove("show");
       }
-      if (speak) speakUzbek(text);
+      if (speak && voiceKey) coachVoice.play(voiceKey, text, false);
+      else if (speak) coachVoice.fallbackTts(text);
       requestAnimationFrame(fitBoardSize);
     }
 
@@ -1975,14 +2530,45 @@
       move(fromSq, toSq, promo = null) {
         const [fr, fc] = sqToRC(fromSq);
         const [tr, tc] = sqToRC(toSq);
-        const found = this.legalMoves().find(m => m.fr === fr && m.fc === fc && m.tr === tr && m.tc === tc && (!m.promo || m.promo === (promo || "q")));
+        const allLeg = this.legalMoves();
+        const found = allLeg.find(m => m.fr === fr && m.fc === fc && m.tr === tr && m.tc === tc && (!m.promo || m.promo === (promo || "q")));
         if (!found) return null;
+
+        // Build clean SAN notation before applying move
+        const mover = this.board[fr][fc];
+        let san = "";
+        if (found.castle === "K") san = "O-O";
+        else if (found.castle === "Q") san = "O-O-O";
+        else {
+          if (mover.t !== "p") {
+            san += mover.t.toUpperCase();
+            const ambig = allLeg.filter(m =>
+              (m.fr !== fr || m.fc !== fc) && m.tr === tr && m.tc === tc &&
+              this.board[m.fr][m.fc] && this.board[m.fr][m.fc].t === mover.t
+            );
+            if (ambig.length > 0) {
+              if (!ambig.some(m => m.fc === fc)) san += FILES[fc];
+              else if (!ambig.some(m => m.fr === fr)) san += (8 - fr);
+              else san += fromSq;
+            }
+          } else if (found.cap || found.ep) {
+            san += FILES[fc];
+          }
+          if (found.cap || found.ep) san += "x";
+          san += toSq;
+          if (found.promo) san += "=" + found.promo.toUpperCase();
+        }
+
         const snap = this.makeRaw(found);
         const key = this.posKey();
         this.posCounts[key] = (this.posCounts[key] || 0) + 1;
+        const isChk = this.inCheck(this.turn);
+        if (isChk) {
+          san += this.legalMoves().length === 0 ? "#" : "+";
+        }
         const rec = {
-          move: found, from: fromSq, to: toSq, uci: fromSq + toSq + (found.promo || ""),
-          piece: snap.piece, captured: snap.captured, snap, fenAfter: this.fen(), isCheck: this.inCheck(this.turn)
+          move: found, from: fromSq, to: toSq, uci: fromSq + toSq + (found.promo || ""), san,
+          piece: snap.piece, captured: snap.captured, snap, fenAfter: this.fen(), isCheck: isChk
         };
         this.history.push(rec);
         return rec;
@@ -2171,6 +2757,9 @@
     let previewFxSquares = null; // Set of squares during Settings preview
     let fxPulseCounter = 0;
     let riskSq = null;
+    let premove = null; // { from, to }
+    let premoveSelected = null;
+    let pendingSlideAnim = null; // { from, to, color, type }
     let pendingPromo = null;
     let aiThinking = false;
     let lastEvalCp = 0;
@@ -2291,6 +2880,246 @@
       const sz = Math.max(210, Math.floor(Math.min(w, h)));
       shell.style.width = sz + "px";
       shell.style.height = sz + "px";
+    }
+
+    function queueSlideAnim(rec) {
+      if (!rec) return;
+      pendingSlideAnim = {
+        from: rec.from,
+        to: rec.to,
+        color: rec.piece.c,
+        type: rec.move.promo || rec.piece.t
+      };
+    }
+
+    function runPendingSlideAnim() {
+      if (!pendingSlideAnim || viewPly !== null) { pendingSlideAnim = null; return; }
+      const anim = pendingSlideAnim;
+      pendingSlideAnim = null;
+      const shell = document.getElementById("boardShell");
+      if (!shell) return;
+      const [fr, fc] = sqToRC(anim.from);
+      const [tr, tc] = sqToRC(anim.to);
+      const vfr = flipped ? 7 - fr : fr;
+      const vfc = flipped ? 7 - fc : fc;
+      const vtr = flipped ? 7 - tr : tr;
+      const vtc = flipped ? 7 - tc : tc;
+
+      const destCell = document.querySelector(`.sq[data-sq="${anim.to}"]`);
+      const destWrap = destCell ? destCell.querySelector(".piece-wrap") : null;
+      if (destWrap) destWrap.style.opacity = "0";
+
+      const ghost = document.createElement("div");
+      ghost.className = "slide-ghost";
+      ghost.style.left = (vfc * 12.5) + "%";
+      ghost.style.top = (vfr * 12.5) + "%";
+      ghost.appendChild(createPieceNode(anim.color, anim.type, null));
+      shell.appendChild(ghost);
+
+      const dx = (vtc - vfc) * 100;
+      const dy = (vtr - vfr) * 100;
+      requestAnimationFrame(() => {
+        ghost.style.transform = `translate3d(${dx}%, ${dy}%, 0)`;
+      });
+      setTimeout(() => {
+        if (destWrap) destWrap.style.opacity = "1";
+        ghost.remove();
+      }, 165);
+    }
+
+    function renderPgnStrip() {
+      const el = document.getElementById("pgnStrip");
+      if (!el) return;
+      if (appMode === "puzzle" || prefs.zenMode || game.history.length === 0) {
+        el.classList.remove("show");
+        el.innerHTML = "";
+        return;
+      }
+      el.classList.add("show");
+      el.innerHTML = "";
+      const activePly = viewPly === null ? game.history.length : viewPly;
+
+      game.history.forEach((h, idx) => {
+        if (idx % 2 === 0) {
+          const num = document.createElement("span");
+          num.className = "pgn-num";
+          num.textContent = (Math.floor(idx / 2) + 1) + ".";
+          el.appendChild(num);
+        }
+        const btn = document.createElement("button");
+        btn.className = "pgn-mv" + (activePly === idx + 1 ? " active" : "");
+        btn.textContent = h.san || (h.from + h.to);
+        btn.addEventListener("click", () => {
+          viewPly = (idx + 1 === game.history.length) ? null : (idx + 1);
+          selectedSq = null; legalTargets = [];
+          haptic("impact", "light");
+          renderBoard();
+        });
+        el.appendChild(btn);
+      });
+      const activeBtn = el.querySelector(".pgn-mv.active");
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    function tryExecutePremove() {
+      if (!premove || gameEnded || viewPly !== null) { premove = null; premoveSelected = null; return false; }
+      const pm = premove;
+      premove = null;
+      premoveSelected = null;
+      const [fr, fc] = sqToRC(pm.from);
+      const [tr, tc] = sqToRC(pm.to);
+      const legal = game.legalMoves().find(m => m.fr === fr && m.fc === fc && m.tr === tr && m.tc === tc);
+      if (!legal) { renderBoard(); return false; }
+      executeUserMove(pm.from, pm.to, legal.promo ? "q" : null);
+      return true;
+    }
+
+    // Minimal Shareable Result Card Generator (1080x1350 Crisp PNG via Inline SVG -> Canvas)
+    async function generateAndShareResultCard() {
+      showToast("🖼️ Natija kartochkasi tayyorlanmoqda…");
+      const W = 1080, H = 1350;
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const th = THEME_META[prefs.theme] || THEME_META.classic;
+      const isLight = th.isLight;
+
+      // Background + Ambient Glow
+      ctx.fillStyle = th.bg;
+      ctx.fillRect(0, 0, W, H);
+      const g1 = ctx.createRadialGradient(180, 120, 40, 180, 120, 560);
+      g1.addColorStop(0, isLight ? "rgba(59,130,246,0.18)" : "rgba(129,182,76,0.22)");
+      g1.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const roundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+
+      // Top Glass Header Card
+      roundRect(64, 56, W - 128, 178, 34);
+      ctx.fillStyle = isLight ? "rgba(255,255,255,0.82)" : "rgba(255,255,255,0.08)";
+      ctx.fill();
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.2)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const headline = document.getElementById("goTitle").textContent || "Shaxmat AI";
+      ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+      ctx.font = "800 46px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(headline, W / 2, 134);
+
+      const eloText = lastEloChange
+        ? `${playerName}  ·  ${lastEloChange.newElo} Elo (${lastEloChange.delta >= 0 ? "+" : ""}${lastEloChange.delta})`
+        : `${playerName}  ·  ${stats.elo} Elo`;
+      ctx.fillStyle = isLight ? "#25823d" : "#a8e06c";
+      ctx.font = "700 30px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(eloText, W / 2, 192);
+
+      // Draw Final 8x8 Board
+      const bSize = 864;
+      const bx = (W - bSize) / 2;
+      const by = 274;
+      const sqSz = bSize / 8;
+
+      ctx.save();
+      roundRect(bx - 12, by - 12, bSize + 24, bSize + 24, 28);
+      ctx.fillStyle = isLight ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.08)";
+      ctx.fill();
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.14)" : "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      roundRect(bx, by, bSize, bSize, 18);
+      ctx.clip();
+
+      const lastRec = game.history.length ? game.history[game.history.length - 1] : null;
+      const pieceMap = prefs.pieceStyle === "minimal" ? MINIMAL_SVGS : FALLBACK_SVGS;
+
+      // Preload inline SVG images (zero CORS taint!)
+      const imgPromises = {};
+      const loadSvgImg = (key) => {
+        if (!imgPromises[key]) {
+          imgPromises[key] = new Promise((resolve) => {
+            const svgStr = pieceMap[key];
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = () => resolve(null);
+            im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+          });
+        }
+        return imgPromises[key];
+      };
+
+      for (let vr = 0; vr < 8; vr++) {
+        for (let vc = 0; vc < 8; vc++) {
+          const r = flipped ? 7 - vr : vr;
+          const c = flipped ? 7 - vc : vc;
+          const sqName = rcToSq(r, c);
+          const sqL = (r + c) % 2 === 0;
+          const isLast = lastRec && (lastRec.from === sqName || lastRec.to === sqName);
+          ctx.fillStyle = isLast ? (sqL ? th.hlLight : th.hlDark) : (sqL ? th.light : th.dark);
+          ctx.fillRect(bx + vc * sqSz, by + vr * sqSz, sqSz, sqSz);
+        }
+      }
+
+      for (let vr = 0; vr < 8; vr++) {
+        for (let vc = 0; vc < 8; vc++) {
+          const r = flipped ? 7 - vr : vr;
+          const c = flipped ? 7 - vc : vc;
+          const p = game.board[r][c];
+          if (p) {
+            const im = await loadSvgImg(p.c + p.t);
+            if (im) ctx.drawImage(im, bx + vc * sqSz + 4, by + vr * sqSz + 4, sqSz - 8, sqSz - 8);
+          }
+        }
+      }
+      ctx.restore();
+
+      // Footer Glass Pill
+      roundRect(64, 1178, W - 128, 112, 28);
+      ctx.fillStyle = isLight ? "rgba(255,255,255,0.82)" : "rgba(255,255,255,0.08)";
+      ctx.fill();
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.2)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+      ctx.font = "800 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(getRankTitle(stats.elo), 106, 1244);
+
+      ctx.fillStyle = isLight ? "#5f697d" : "#a3a099";
+      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`@${BOT_USERNAME}`, W - 106, 1244);
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) { showToast("Rasm yaratib bo'lmadi"); return; }
+        const file = new File([blob], "ShaxmatAI_natija.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "Shaxmat AI natijam", text: `${headline} — ${stats.elo} Elo (@${BOT_USERNAME})` });
+            return;
+          } catch (e) {}
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ShaxmatAI_natija.png";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast("🖼️ Natija kartochkasi yuklab olindi!");
+      }, "image/png");
     }
 
     function getDisplayedGame() {
@@ -2436,24 +3265,29 @@
           const isLast = lastRec && (lastRec.from === sqName || lastRec.to === sqName);
 
           const cell = document.createElement("div");
+          cell.dataset.sq = sqName;
           cell.className = "sq " + (isLast ? (isLight ? "last-light" : "last-dark") : (isLight ? "light" : "dark"));
           if (selectedSq === sqName) cell.classList.add("selected");
+          if (viewPly === null && premoveSelected === sqName) cell.classList.add("premove-sel");
+          if (viewPly === null && premove && (premove.from === sqName || premove.to === sqName)) cell.classList.add("premove-sq");
           if (checkKing && checkKing[0] === r && checkKing[1] === c) cell.classList.add("check-sq");
           if (viewPly === null && prefs.coachEnabled && riskSq === sqName) cell.classList.add("risk-sq");
           if (cachedHint && hintStage >= 2 && cachedHint.from === sqName) cell.classList.add("hint-from");
           if (cachedHint && hintStage >= 3 && cachedHint.to === sqName) cell.classList.add("hint-to");
 
-          if (vc === 0) {
-            const rk = document.createElement("span");
-            rk.className = "coord-rank";
-            rk.textContent = 8 - r;
-            cell.appendChild(rk);
-          }
-          if (vr === 7) {
-            const fl = document.createElement("span");
-            fl.className = "coord-file";
-            fl.textContent = FILES[c];
-            cell.appendChild(fl);
+          if (prefs.showCoords !== false) {
+            if (vc === 0) {
+              const rk = document.createElement("span");
+              rk.className = "coord-rank";
+              rk.textContent = 8 - r;
+              cell.appendChild(rk);
+            }
+            if (vr === 7) {
+              const fl = document.createElement("span");
+              fl.className = "coord-file";
+              fl.textContent = FILES[c];
+              cell.appendChild(fl);
+            }
           }
 
           const p = disp.board[r][c];
@@ -2501,6 +3335,8 @@
 
       updatePlayerBars();
       updateToolbarState();
+      renderPgnStrip();
+      runPendingSlideAnim();
     }
 
     function updateToolbarState() {
@@ -2548,7 +3384,8 @@
         pill: "Vaqt tugadi",
         pillCls: iWon ? "ok" : "bad",
         title: "Grossmeyster Murabbiy",
-        text: iWon ? "Raqibning vaqti tugadi — siz g'alaba qozondingiz!" : "Afsus, vaqtingiz tugadi. Yana urinib ko'ring!"
+        text: iWon ? "Raqibning vaqti tugadi — siz g'alaba qozondingiz!" : "Afsus, vaqtingiz tugadi. Yana urinib ko'ring!",
+        voiceKey: iWon ? "timeout_win" : "timeout_lose"
       });
       showGameOver("Vaqt tugadi!", iWon ? "Tabriklaymiz, siz g'alaba qozondingiz! 🏆" : "Vaqtingiz tugadi.", eloRes);
     }
@@ -2603,37 +3440,45 @@
       let mood = "good";
       let pillCls = "ok";
       let text = "";
+      let voiceKey = "good";
       let actions = [];
 
       const openingName = OPENINGS[uciSeq];
       if (openingName && cpLoss <= 60) {
-        clsType = "book"; mood = "info"; pillCls = "book";
+        clsType = "book"; mood = "info"; pillCls = "book"; voiceKey = "book";
         text = `«${openingName}»! Klassik va ishonchli boshlanish.`;
       } else if (hanging && cpLoss >= 180) {
-        clsType = "blunder"; mood = "bad"; pillCls = "bad";
+        clsType = "blunder"; mood = "bad"; pillCls = "bad"; voiceKey = "hanging";
         text = `Diqqat! ${hanging.sq} katagidagi ${PIECE_UZ[hanging.t].toLowerCase()}ingiz himoyasiz qoldi!`;
       } else if (cpLoss >= 240) {
-        clsType = "blunder"; mood = "bad"; pillCls = "bad";
+        clsType = "blunder"; mood = "bad"; pillCls = "bad"; voiceKey = "blunder";
         text = `${pName} ${rec.to} — jiddiy xato bo'ldi. Raqib bundan foydalanishi mumkin!`;
       } else if (cpLoss >= 115) {
-        clsType = "mistake"; mood = "warn"; pillCls = "warn";
+        clsType = "mistake"; mood = "warn"; pillCls = "warn"; voiceKey = "mistake";
         text = `${pName} ${rec.to} — xato yurish. Bundan kuchliroq davom bor edi.`;
       } else if (cpLoss >= 55) {
-        clsType = "inaccuracy"; mood = "warn"; pillCls = "warn";
+        clsType = "inaccuracy"; mood = "warn"; pillCls = "warn"; voiceKey = "inaccuracy";
         text = `${pName} ${rec.to} — kichik noaniqlik. Yaxshiroq variant mavjud edi.`;
       } else if (rec.isCheck && cpLoss <= 20) {
-        clsType = "great"; mood = "good"; pillCls = "ok";
+        clsType = "great"; mood = "good"; pillCls = "ok"; voiceKey = "check_by_you";
         text = `${pName} ${rec.to} bilan shoh! Raqibga kuchli bosim o'tkazyapsiz!`;
       } else if (rec.move.castle && cpLoss <= 30) {
-        clsType = "best"; mood = "good"; pillCls = "ok";
+        clsType = "best"; mood = "good"; pillCls = "ok"; voiceKey = "castle";
         text = "Ajoyib rokirovka! Shohingiz xavfsiz joyda, ruh o'yinga kirdi.";
       } else if (cpLoss <= 15) {
         clsType = "best"; mood = "good"; pillCls = "ok";
-        if (rec.captured) text = `${pName} ${rec.to} — eng aniq zarba! Raqib donasini foyda bilan oldingiz.`;
-        else if (["e4","d4","e5","d5"].includes(rec.to)) text = `${pName} ${rec.to} — eng yaxshi yurish! Markazni qo'lga kiritdingiz.`;
-        else text = `${pName} ${rec.to} — eng kuchli yurish! Grossmeysterlarcha o'ynayapsiz.`;
+        if (rec.captured) {
+          voiceKey = "capture_good";
+          text = `${pName} ${rec.to} — eng aniq zarba! Raqib donasini foyda bilan oldingiz.`;
+        } else if (["e4","d4","e5","d5"].includes(rec.to)) {
+          voiceKey = "best";
+          text = `${pName} ${rec.to} — eng yaxshi yurish! Markazni qo'lga kiritdingiz.`;
+        } else {
+          voiceKey = "best";
+          text = `${pName} ${rec.to} — eng kuchli yurish! Grossmeysterlarcha o'ynayapsiz.`;
+        }
       } else {
-        clsType = "good"; mood = "good"; pillCls = "ok";
+        clsType = "good"; mood = "good"; pillCls = "ok"; voiceKey = "good";
         text = `${pName} ${rec.to} — yaxshi va mustahkam yurish. Pozitsiyangiz barqaror.`;
       }
 
@@ -2657,7 +3502,8 @@
         pillCls,
         title: `Grossmeyster Murabbiy · ${pName} ${rec.to}`,
         text,
-        actions
+        actions,
+        voiceKey
       };
     }
 
@@ -2677,7 +3523,8 @@
         pill: "Tavsiya",
         pillCls: "ok",
         title: "Grossmeyster Murabbiy",
-        text: `Kuchliroq yurish: ${bestAlt.from} → ${bestAlt.to}. Yashil strelka bo'ylab yurib ko'ring.`
+        text: `Kuchliroq yurish: ${bestAlt.from} → ${bestAlt.to}. Yashil strelka bo'ylab yurib ko'ring.`,
+        voiceKey: "undo_tip"
       });
       preparePreMoveAnalysis();
       renderBoard();
@@ -2689,7 +3536,7 @@
         const uci = pz.moves[pzStep];
         if (uci) {
           coachArrow = { from: uci.slice(0, 2), to: uci.slice(2, 4), color: "rgba(245, 180, 45, 0.9)" };
-          setCoach({ mood: "good", pill: "Yordam", pillCls: "ok", title: "Masala yordami", text: pz.hint });
+          setCoach({ mood: "good", pill: "Yordam", pillCls: "ok", title: "Masala yordami", text: pz.hint, voiceKey: "hint_exact" });
           renderBoard();
         }
         return;
@@ -2725,7 +3572,8 @@
         pill: "Tahlil",
         pillCls: "ok",
         title: "Grossmeyster Murabbiy",
-        text: `${statusStr} Eng yaxshi reja: ${pName}ni ${b.from} dan ${b.to} katagiga yuritish.`
+        text: `${statusStr} Eng yaxshi reja: ${pName}ni ${b.from} dan ${b.to} katagiga yuritish.`,
+        voiceKey: "hint_exact"
       });
       renderBoard();
     }
@@ -2749,7 +3597,37 @@
         return;
       }
       if (!isMyTurnNow()) {
-        if (appMode === "online" && !onlineConnected) showToast("Avval onlayn xona oching yoki ulaning");
+        if (appMode === "online" && !onlineConnected) {
+          showToast("Avval onlayn xona oching yoki ulaning");
+          return;
+        }
+        // Pre-move support when waiting for opponent in Online or AI mode
+        if (!gameEnded && (appMode === "online" || appMode === "ai")) {
+          const myCol = appMode === "online" ? onlineMyColor : prefs.aiColor;
+          const [pr, pc] = sqToRC(sqName);
+          const pHere = game.board[pr][pc];
+          if (premoveSelected) {
+            if (premoveSelected === sqName) {
+              premoveSelected = null; premove = null;
+            } else if (pHere && pHere.c === myCol) {
+              premoveSelected = sqName; premove = null;
+            } else {
+              premove = { from: premoveSelected, to: sqName };
+              premoveSelected = null;
+              haptic("impact", "light");
+              showToast(`⚡ Oldindan yurish: ${premove.from}→${premove.to}`);
+            }
+            renderBoard();
+          } else if (pHere && pHere.c === myCol) {
+            premoveSelected = sqName;
+            premove = null;
+            haptic("impact", "light");
+            renderBoard();
+          } else if (premove) {
+            premove = null;
+            renderBoard();
+          }
+        }
         return;
       }
 
@@ -2823,6 +3701,7 @@
       const inc = appMode === "online" ? onlineCfg.timeInc : prefs.timeInc;
       if (inc > 0) { if (rec.piece.c === "w") wTime += inc; else bTime += inc; }
 
+      queueSlideAnim(rec);
       playMoveSound(rec);
       haptic("impact", rec.captured ? "medium" : "light");
 
@@ -2863,6 +3742,7 @@
       if (!rec) return;
       if (prefs.timeInc > 0) { if (rec.piece.c === "w") wTime += prefs.timeInc; else bTime += prefs.timeInc; }
 
+      queueSlideAnim(rec);
       playMoveSound(rec);
       updateEvalBar(best.scoreWhite);
       if (rec.isCheck || game.status().type === "checkmate" || (rec.captured && PIECE_VAL[rec.captured.t] >= 500)) {
@@ -2881,7 +3761,8 @@
             pillCls: "bad",
             title: "Grossmeyster Murabbiy",
             text: `${PIECE_UZ[rec.piece.t]} ${rec.to} dan shoh berdi! Shohingizni himoya qiling.`,
-            actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : []
+            actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : [],
+            voiceKey: "check_on_you"
           });
         } else if (rec.captured && PIECE_VAL[rec.captured.t] >= 300) {
           setCoach({
@@ -2890,12 +3771,14 @@
             pillCls: "warn",
             title: prevPlayerReview ? prevPlayerReview.title : "Grossmeyster Murabbiy",
             text: `Raqib ${PIECE_UZ[rec.captured.t].toLowerCase()}ingizni (${rec.to}) oldi! Qarshi reja tuzing.`,
-            actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : []
+            actions: prevPlayerReview && prevPlayerReview.actions ? prevPlayerReview.actions : [],
+            voiceKey: "opp_capture"
           });
         }
       }
 
       preparePreMoveAnalysis();
+      if (premove) setTimeout(() => tryExecutePremove(), 170);
     }
 
     function checkGameEnd() {
@@ -2918,14 +3801,15 @@
           pill: "MOT",
           pillCls: iWon ? "ok" : "bad",
           title: "Grossmeyster Murabbiy",
-          text: iWon ? "Qoyil! Chiroyli mot bilan g'alaba qozondingiz!" : "Mot bo'ldi. Orqaga tugmasi bilan xatolarni ko'rib chiqing!"
+          text: iWon ? "Qoyil! Chiroyli mot bilan g'alaba qozondingiz!" : "Mot bo'ldi. Orqaga tugmasi bilan xatolarni ko'rib chiqing!",
+          voiceKey: iWon ? "win_mate" : "lose_mate"
         });
         showGameOver(iWon ? "🏆 G'alaba — Mot!" : "Mot bo'ldi", iWon ? "Ajoyib o'yin ko'rsatdingiz!" : "Keyingi partiyada albatta yutasiz!", eloRes);
       } else {
         const eloRes = applyEloResult(oppElo, 0.5, appMode);
         updatePlayerBars();
         const reasons = { stalemate: "Pat — yurish qolmadi", fifty: "50 yurish qoidasi", repetition: "3 marta takrorlanish", insufficient: "Donalar yetarli emas" };
-        setCoach({ mood: "info", pill: "Durang", title: "Grossmeyster Murabbiy", text: `Partiya durang bilan tugadi (${reasons[st.type] || ""}).` });
+        setCoach({ mood: "info", pill: "Durang", title: "Grossmeyster Murabbiy", text: `Partiya durang bilan tugadi (${reasons[st.type] || ""}).`, voiceKey: "draw" });
         showGameOver("🤝 Durang!", reasons[st.type] || "Kuchlar teng keldi.", eloRes);
       }
       return true;
@@ -2966,7 +3850,7 @@
       game = new ChessGame(pz.fen);
       flipped = game.turn === "b";
       selectedSq = null; legalTargets = []; viewPly = null;
-      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; riskSq = null;
+      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; premove = null; premoveSelected = null; riskSq = null;
       gameEnded = false; pzStep = 0; pzSolvedCurrent = false; pzWrongTried = false; pzSeconds = 0;
 
       document.getElementById("pzRatingVal").textContent = stats.pzRating;
@@ -3010,13 +3894,15 @@
           pillCls: "bad",
           title: `Masala #${pzIdx + 1}`,
           text: "Yana o'ylab ko'ring — ancha kuchliroq zarba bor!",
-          actions: [{ label: "💡 Yordam olish", onClick: () => askCoachNow() }]
+          actions: [{ label: "💡 Yordam olish", onClick: () => askCoachNow() }],
+          voiceKey: "puzzle_wrong"
         });
         renderBoard();
         return;
       }
 
       const rec = game.move(fromSq, toSq, promo);
+      queueSlideAnim(rec);
       playMoveSound(rec);
       haptic("notify", "success");
       lastMoveBadge = { sq: toSq, type: "best" };
@@ -3043,7 +3929,8 @@
           pillCls: "ok",
           title: `Masala #${pzIdx + 1}`,
           text: pz.win,
-          actions: [{ label: "▶ Keyingi masala", primary: true, onClick: () => loadPuzzle(pzIdx + 1) }]
+          actions: [{ label: "▶ Keyingi masala", primary: true, onClick: () => loadPuzzle(pzIdx + 1) }],
+          voiceKey: "puzzle_solve"
         });
       } else {
         setCoach({
@@ -3057,7 +3944,7 @@
         setTimeout(() => {
           if (appMode !== "puzzle") return;
           const oppRec = game.moveUci(pz.moves[pzStep]);
-          if (oppRec) playMoveSound(oppRec);
+          if (oppRec) { queueSlideAnim(oppRec); playMoveSound(oppRec); }
           pzStep++;
           lastMoveBadge = null;
           renderBoard();
@@ -3184,7 +4071,7 @@
       game = new ChessGame(START_FEN);
       flipped = onlineMyColor === "b";
       selectedSq = null; legalTargets = []; viewPly = null;
-      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; riskSq = null; gameEnded = false; lastEloChange = null;
+      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; premove = null; premoveSelected = null; riskSq = null; gameEnded = false; lastEloChange = null;
       wTime = onlineCfg.timeMin * 60;
       bTime = onlineCfg.timeMin * 60;
 
@@ -3197,7 +4084,8 @@
         pill: "Jonli",
         pillCls: "ok",
         title: "Onlayn partiya",
-        text: myFirst ? "O'yin boshlandi! Sizning navbatingiz." : `O'yin boshlandi! ${onlineOppName} birinchi yurishini qilmoqda.`
+        text: myFirst ? "O'yin boshlandi! Sizning navbatingiz." : `O'yin boshlandi! ${onlineOppName} birinchi yurishini qilmoqda.`,
+        voiceKey: "online_start"
       });
       renderBoard();
     }
@@ -3222,6 +4110,7 @@
         viewPly = null;
         const rec = game.move(data.from, data.to, data.promo || null);
         if (rec) {
+          queueSlideAnim(rec);
           playMoveSound(rec);
           haptic("impact", "medium");
           maybeTriggerAttackFx(rec, null);
@@ -3235,13 +4124,14 @@
               text: rec.isCheck ? "Shohingiz xavf ostida — himoyalaning!" : `${onlineOppName} yurish qildi. Endi sizning navbatingiz!`,
               speak: false
             });
+            if (premove) setTimeout(() => tryExecutePremove(), 170);
           }
         }
       } else if (data.type === "resign") {
         gameEnded = true; stopClock(); sfx.end();
         const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 1, "online") : null;
         updatePlayerBars();
-        setCoach({ mood: "good", pill: "G'alaba", pillCls: "ok", title: "Onlayn partiya", text: `${onlineOppName} taslim bo'ldi — siz g'alaba qozondingiz!` });
+        setCoach({ mood: "good", pill: "G'alaba", pillCls: "ok", title: "Onlayn partiya", text: `${onlineOppName} taslim bo'ldi — siz g'alaba qozondingiz!`, voiceKey: "win_mate" });
         showGameOver("🏆 G'alaba!", `${onlineOppName} taslim bo'ldi!`, eloRes);
       } else if (data.type === "draw_offer") {
         if (confirm(`${onlineOppName} durang taklif qilmoqda. Rozimisiz?`)) {
@@ -3249,14 +4139,14 @@
           gameEnded = true; stopClock(); sfx.end();
           const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 0.5, "online") : null;
           updatePlayerBars();
-          setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: "Kelishuv asosida durang qayd etildi." });
+          setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: "Kelishuv asosida durang qayd etildi.", voiceKey: "draw" });
           showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
         } else sendOnline({ type: "draw_decline" });
       } else if (data.type === "draw_accept") {
         gameEnded = true; stopClock(); sfx.end();
         const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 0.5, "online") : null;
         updatePlayerBars();
-        setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: `${onlineOppName} durang taklifingizni qabul qildi.` });
+        setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: `${onlineOppName} durang taklifingizni qabul qildi.`, voiceKey: "draw" });
         showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
       } else if (data.type === "draw_decline") {
         showToast(`${onlineOppName} durangni rad etdi`);
@@ -3312,11 +4202,11 @@
       savePrefs();
       applyCoachVisibility();
       if (prefs.voice) {
-        if (!window.speechSynthesis) showToast("Qurilma ovozli o'qishni qo'llab-quvvatlamaydi");
-        else { showToast("Ovozli murabbiy yoqildi 🔊"); speakUzbek("Ovozli murabbiy yoqildi. O'yinni boshlaymiz!"); }
+        showToast("Ovozli murabbiy yoqildi 🔊");
+        coachVoice.play("welcome", "Assalomu alaykum! O'yinni boshlaymiz!", true);
       } else {
         showToast("Ovozli murabbiy o'chirildi");
-        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        coachVoice.stop();
       }
     }
 
@@ -3328,7 +4218,7 @@
       game = new ChessGame(START_FEN);
       flipped = prefs.aiColor === "b";
       selectedSq = null; legalTargets = []; viewPly = null;
-      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; riskSq = null;
+      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; premove = null; premoveSelected = null; riskSq = null;
       aiThinking = false; gameEnded = false; preMoveAnalysis = null; lastEloChange = null;
       wTime = prefs.timeMin * 60;
       bTime = prefs.timeMin * 60;
@@ -3368,6 +4258,11 @@
     document.getElementById("swCoachEnabled").addEventListener("click", toggleCoachEnabled);
     document.getElementById("btnVoiceToggle").addEventListener("click", toggleVoiceEnabled);
     document.getElementById("swVoiceEnabled").addEventListener("click", toggleVoiceEnabled);
+    document.getElementById("btnTestVoice").addEventListener("click", () => {
+      if (!prefs.voice) { prefs.voice = true; savePrefs(); applyCoachVisibility(); }
+      coachVoice.missing.clear();
+      coachVoice.play("welcome", "Assalomu alaykum! Men sizning shaxmat murabbiyingizman.", true);
+    });
     document.getElementById("swPieceFx").addEventListener("click", () => {
       prefs.pieceFx = !prefs.pieceFx;
       savePrefs();
@@ -3377,6 +4272,45 @@
       showToast(prefs.pieceFx ? "🔥 Hujumkor dona effektlari yoqildi" : "Dona effektlari o'chirildi");
     });
     document.getElementById("btnPreviewFx").addEventListener("click", runFxPreviewDemo);
+
+    document.querySelectorAll("#themeChips .theme-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        prefs.theme = btn.dataset.theme;
+        savePrefs();
+        applyThemeAndVisualPrefs();
+        haptic("impact", "light");
+        showToast("🎨 Mavzu: " + (THEME_META[prefs.theme] ? THEME_META[prefs.theme].name : prefs.theme));
+      });
+    });
+
+    document.querySelectorAll("#pieceStyleChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        prefs.pieceStyle = btn.dataset.val;
+        savePrefs();
+        applyThemeAndVisualPrefs();
+        haptic("impact", "light");
+      });
+    });
+
+    document.getElementById("swCoords").addEventListener("click", () => {
+      prefs.showCoords = prefs.showCoords === false ? true : false;
+      savePrefs();
+      applyThemeAndVisualPrefs();
+      haptic("impact", "light");
+    });
+
+    function toggleZenMode() {
+      prefs.zenMode = !prefs.zenMode;
+      savePrefs();
+      document.getElementById("settingsModal").classList.remove("open");
+      applyThemeAndVisualPrefs();
+      haptic("impact", "light");
+      showToast(prefs.zenMode ? "🧘 Zen rejimi yoqildi" : "Zen rejimi o'chirildi");
+    }
+    document.getElementById("swZenMode").addEventListener("click", toggleZenMode);
+    document.getElementById("btnZenTop").addEventListener("click", toggleZenMode);
+    document.getElementById("btnExitZen").addEventListener("click", toggleZenMode);
+    document.getElementById("btnShareResultCard").addEventListener("click", generateAndShareResultCard);
     document.getElementById("btnAskCoach").addEventListener("click", askCoachNow);
 
     document.getElementById("btnFlip").addEventListener("click", () => { flipped = !flipped; haptic("impact", "light"); renderBoard(); });
@@ -3399,7 +4333,7 @@
         if (!uci) return;
         cachedHint = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
         hintStage = hintStage < 2 ? 2 : 3;
-        setCoach({ mood: "good", pill: "Yordam", pillCls: "ok", title: `Masala #${pzIdx + 1}`, text: hintStage === 2 ? pz.hint : `${cachedHint.from} dan ${cachedHint.to} katagiga yuring!` });
+        setCoach({ mood: "good", pill: "Yordam", pillCls: "ok", title: `Masala #${pzIdx + 1}`, text: hintStage === 2 ? pz.hint : `${cachedHint.from} dan ${cachedHint.to} katagiga yuring!`, voiceKey: hintStage === 2 ? "hint_piece" : "hint_exact" });
         renderBoard();
         return;
       }
@@ -3424,11 +4358,11 @@
       }
 
       if (hintStage === 1) {
-        setCoach({ mood: "info", pill: "1/3 G'oya", title: "Grossmeyster Murabbiy", text: `${pName} bilan faolroq katakni egallash haqida o'ylab ko'ring.` });
+        setCoach({ mood: "info", pill: "1/3 G'oya", title: "Grossmeyster Murabbiy", text: `${pName} bilan faolroq katakni egallash haqida o'ylab ko'ring.`, voiceKey: "hint_idea" });
       } else if (hintStage === 2) {
-        setCoach({ mood: "good", pill: "2/3 Dona", pillCls: "ok", title: "Grossmeyster Murabbiy", text: `${cachedHint.from} katagidagi ${pName.toLowerCase()}ni yuritish eng kuchli reja!` });
+        setCoach({ mood: "good", pill: "2/3 Dona", pillCls: "ok", title: "Grossmeyster Murabbiy", text: `${cachedHint.from} katagidagi ${pName.toLowerCase()}ni yuritish eng kuchli reja!`, voiceKey: "hint_piece" });
       } else {
-        setCoach({ mood: "good", pill: "3/3 Reja", pillCls: "ok", title: "Grossmeyster Murabbiy", text: `Aniq yurish: ${pName}ni ${cachedHint.from} → ${cachedHint.to} katagiga olib boring!` });
+        setCoach({ mood: "good", pill: "3/3 Reja", pillCls: "ok", title: "Grossmeyster Murabbiy", text: `Aniq yurish: ${pName}ni ${cachedHint.from} → ${cachedHint.to} katagiga olib boring!`, voiceKey: "hint_exact" });
       }
       renderBoard();
     });
@@ -3453,7 +4387,7 @@
     document.getElementById("btnUndo").addEventListener("click", () => {
       if (appMode === "puzzle") { loadPuzzle(pzIdx); return; }
       if (appMode !== "ai" || aiThinking || game.history.length === 0) return;
-      viewPly = null; gameEnded = false; hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; riskSq = null;
+      viewPly = null; gameEnded = false; hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; premove = null; premoveSelected = null; riskSq = null;
       game.undo();
       if (game.turn !== prefs.aiColor && game.history.length > 0) game.undo();
       updateEvalBar(game.evaluate());
@@ -3535,6 +4469,7 @@
       document.querySelectorAll("#diffChips .chip").forEach(c => c.classList.toggle("active", Number(c.dataset.val) === prefs.aiDiff));
       document.querySelectorAll("#aiColorChips .chip").forEach(c => c.classList.toggle("active", c.dataset.val === prefs.aiColor));
       document.querySelectorAll("#timeChips .chip").forEach(c => c.classList.toggle("active", Number(c.dataset.min) === prefs.timeMin && Number(c.dataset.inc) === prefs.timeInc));
+      applyThemeAndVisualPrefs();
       applyCoachVisibility();
       document.getElementById("settingsModal").classList.add("open");
     }
@@ -3562,6 +4497,7 @@
     syncViewportLayout();
     setTimeout(syncViewportLayout, 180);
     setTimeout(syncViewportLayout, 550);
+    applyThemeAndVisualPrefs();
     applyCoachVisibility();
 
     if (startRoomFromLink) {
