@@ -45,32 +45,36 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100dvh;
+      height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      overflow: hidden;
+      overscroll-behavior: none;
     }
 
     .app {
       max-width: 460px;
       margin: 0 auto;
-      min-height: 100dvh;
+      height: var(--app-h, 100dvh);
+      max-height: var(--app-h, 100dvh);
+      padding-top: var(--safe-top, 0px);
       display: flex;
       flex-direction: column;
       background: var(--bg);
+      overflow: hidden;
     }
 
     /* Chess.com Authentic Top Bar */
     .topbar {
       background: var(--bar);
-      padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
     }
 
     .brand {
@@ -144,7 +148,7 @@
     .top-ico:active { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
 
     /* Mode Segmented Switcher */
-    .mode-wrap { padding: 8px 10px 4px; }
+    .mode-wrap { padding: 5px 10px 3px; flex-shrink: 0; }
 
     .mode-bar {
       display: grid;
@@ -188,7 +192,8 @@
 
     /* Classic Original Dark Coach Card (Clean & Minimalist — No Magnus Cartoon) */
     .coach-wrap {
-      padding: 4px 10px 6px;
+      padding: 3px 10px 4px;
+      flex-shrink: 0;
     }
     .coach-wrap.hidden { display: none; }
 
@@ -197,10 +202,10 @@
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--blue);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 7px 11px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       transition: border-left-color 0.2s ease;
     }
     .coach-card.mood-good { border-left-color: var(--green); }
@@ -302,6 +307,7 @@
     /* Online Status Strip */
     .online-strip {
       display: none;
+      flex-shrink: 0;
       margin: 0 10px 4px;
       padding: 7px 10px;
       background: var(--bar);
@@ -329,7 +335,8 @@
 
     /* Chess.com Exact Player Rows */
     .player-row {
-      padding: 5px 10px;
+      padding: 4px 10px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -378,7 +385,45 @@
       max-width: 165px;
     }
 
-    .p-elo { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .p-elo { font-size: 12px; font-weight: 700; color: #b8b5ae; font-variant-numeric: tabular-nums; }
+    .elo-delta {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      display: none;
+    }
+    .elo-delta.pos { display: inline-block; background: rgba(129, 182, 76, 0.22); color: #a7df6e; }
+    .elo-delta.neg { display: inline-block; background: rgba(202, 52, 49, 0.24); color: #f69a98; }
+    .elo-delta.eq  { display: inline-block; background: rgba(255, 255, 255, 0.1); color: #d6d4ce; }
+    .go-elo-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .go-elo-card.show { display: flex; }
+    .go-elo-num { font-size: 24px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+    .go-elo-rank { font-size: 12px; font-weight: 700; color: var(--gold); }
+    .elo-banner-card {
+      background: linear-gradient(135deg, rgba(129, 182, 76, 0.18), rgba(38, 36, 33, 0.95));
+      border: 1px solid rgba(129, 182, 76, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .elo-banner-val { font-size: 26px; font-weight: 900; color: #ffffff; line-height: 1; font-variant-numeric: tabular-nums; }
+    .elo-banner-rank { font-size: 12px; font-weight: 700; color: #bce68e; margin-top: 3px; }
+    .elo-banner-sub { font-size: 11px; color: var(--muted); text-align: right; line-height: 1.4; }
 
     .p-cap {
       font-size: 11.5px;
@@ -407,7 +452,8 @@
 
     /* Sleek Chess.com Horizontal Eval Strip */
     .eval-strip {
-      padding: 0 10px 4px;
+      padding: 0 10px 3px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 7px;
@@ -416,14 +462,25 @@
     .eval-fill { height: 100%; width: 50%; background: #f0efe9; transition: width 0.35s ease; }
     .eval-score { font-size: 10.5px; font-weight: 800; color: var(--muted); min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
 
-    /* Edge-to-Edge Chess.com Board */
+    /* Edge-to-Edge Adaptive Chess.com Board Stage */
+    .board-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
     .board-shell {
       width: 100%;
+      max-width: 100%;
       aspect-ratio: 1 / 1;
       position: relative;
       overflow: hidden;
       background: var(--sq-dark);
       touch-action: manipulation;
+      flex-shrink: 0;
     }
 
     .board-grid {
@@ -622,7 +679,7 @@
     .arrow-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 
     /* Puzzle HUD */
-    .puzzle-hud { display: none; flex-direction: column; gap: 6px; padding: 10px 12px 6px; }
+    .puzzle-hud { display: none; flex-direction: column; gap: 5px; padding: 6px 12px 4px; flex-shrink: 0; }
     .puzzle-hud.show { display: flex; }
     .pz-top { display: flex; align-items: center; justify-content: space-between; }
     .pz-rating { font-size: 22px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 7px; }
@@ -634,38 +691,20 @@
     .pz-streak { background: #61482c; border: 1px solid #967247; color: #fde4b4; border-radius: 7px; padding: 2px 8px; font-size: 12px; font-weight: 900; }
 
     /* Online Quick Reactions */
-    .react-row { display: none; gap: 6px; overflow-x: auto; padding: 6px 10px 2px; }
+    .react-row { display: none; gap: 6px; overflow-x: auto; padding: 4px 10px 2px; flex-shrink: 0; }
     .react-row.show { display: flex; }
     .react-row::-webkit-scrollbar { display: none; }
     .react-chip { border: 1px solid var(--border-strong); background: var(--bar); color: var(--text); font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
 
-    /* Invite Online Friend Button */
-    .invite-wrap { padding: 6px 10px 6px; }
-    .invite-btn {
-      width: 100%;
-      border: 1px solid rgba(229, 184, 75, 0.45);
-      background: linear-gradient(180deg, #3c3831 0%, #2d2a25 100%);
-      color: #f6df9d;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 10px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-    .invite-btn:active { transform: scale(0.99); background: #464138; }
-
-    /* Bottom Navigation Bar */
+    /* Bottom Navigation Bar (Always Visible on Android & iOS) */
     .bottom-bar {
-      margin-top: auto;
+      flex-shrink: 0;
       background: var(--bar);
-      border-top: 1px solid rgba(0, 0, 0, 0.3);
-      padding: 6px 4px max(8px, env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 7px 4px calc(10px + var(--safe-bottom, 0px));
       display: grid;
       grid-template-columns: repeat(5, 1fr);
+      z-index: 20;
     }
 
     .cc-tool {
@@ -902,7 +941,10 @@
         <span id="onlineStatusDot">🟡</span>
         <span id="onlineStatusTxt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Onlayn xona ochilmagan</span>
       </div>
-      <button class="room-pill" id="btnOnlineRoomChip">👥 Xona</button>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+        <button class="room-pill" id="btnQuickShareOnline" style="display:none;background:rgba(42,171,238,0.22);border-color:rgba(42,171,238,0.5);color:#7fd4ff">📨 Taklif</button>
+        <button class="room-pill" id="btnOnlineRoomChip">👥 Xona</button>
+      </div>
     </div>
 
     <!-- TOP PLAYER ROW -->
@@ -912,7 +954,7 @@
         <div class="p-meta">
           <div class="p-name-line">
             <span class="p-name" id="topName">Kompyuter</span>
-            <span class="p-elo" id="topElo">(1400)</span>
+            <span class="p-elo" id="topElo">(1400)</span><span class="elo-delta" id="topDelta"></span>
           </div>
           <div class="p-cap" id="topCap"></div>
         </div>
@@ -926,10 +968,12 @@
       <span class="eval-score" id="evalTxt">0.0</span>
     </div>
 
-    <!-- EDGE-TO-EDGE CHESS.COM BOARD -->
-    <div class="board-shell" id="boardShell">
-      <div class="board-grid" id="boardGrid"></div>
-      <svg class="arrow-layer" id="arrowLayer" viewBox="0 0 800 800"></svg>
+    <!-- EDGE-TO-EDGE ADAPTIVE CHESS.COM BOARD -->
+    <div class="board-stage" id="boardStage">
+      <div class="board-shell" id="boardShell">
+        <div class="board-grid" id="boardGrid"></div>
+        <svg class="arrow-layer" id="arrowLayer" viewBox="0 0 800 800"></svg>
+      </div>
     </div>
 
     <!-- BOTTOM PLAYER ROW -->
@@ -939,7 +983,7 @@
         <div class="p-meta">
           <div class="p-name-line">
             <span class="p-name" id="botName">O'yinchi</span>
-            <span class="p-elo" id="botElo">(Siz)</span>
+            <span class="p-elo" id="botElo">(1000)</span><span class="elo-delta" id="botDelta"></span>
           </div>
           <div class="p-cap" id="botCap"></div>
         </div>
@@ -968,14 +1012,6 @@
       <button class="react-chip" data-msg="👏 Zo'r yurish!">👏 Zo'r yurish!</button>
       <button class="react-chip" data-msg="🤔 Biroz o'ylab ko'ray...">🤔 O'ylayapman</button>
       <button class="react-chip" data-msg="🤝 Durang taklif qilaman" data-draw="1">🤝 Durang?</button>
-    </div>
-
-    <!-- INVITE ONLINE FRIEND BUTTON -->
-    <div class="invite-wrap">
-      <button class="invite-btn" id="btnInviteCta">
-        <span>👥+</span>
-        <span id="inviteCtaText">Do'stni onlayn o'yinga taklif qilish</span>
-      </button>
     </div>
 
     <!-- CHESS.COM BOTTOM BAR -->
@@ -1114,6 +1150,19 @@
         </div>
       </div>
 
+      <div class="elo-banner-card">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Real reytingingiz (Elo)</div>
+          <div class="elo-banner-val" id="stEloVal">1000</div>
+          <div class="elo-banner-rank" id="stEloRank">🏅 Havaskor</div>
+        </div>
+        <div class="elo-banner-sub">
+          <div>Rekord: <strong style="color:#fff" id="stPeakElo">1000</strong></div>
+          <div>O'yinlar: <strong style="color:#fff" id="stTotalGames">0</strong></div>
+          <div>Durang / Mag'l.: <strong style="color:#fff" id="stWDL">0 / 0</strong></div>
+        </div>
+      </div>
+
       <div class="stat-grid">
         <div class="stat-box"><strong id="stAiWins">0</strong><span>AI ustidan g'alaba</span></div>
         <div class="stat-box"><strong id="stOnlWins">0</strong><span>Onlayn g'alabalar</span></div>
@@ -1140,6 +1189,11 @@
     <div class="sheet">
       <div class="handle"></div>
       <h3 id="goTitle">O'yin yakunlandi</h3>
+      <div class="go-elo-card" id="goEloCard">
+        <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Reyting o'zgarishi</div>
+        <div class="go-elo-num"><span id="goEloVal">1000</span><span class="elo-delta" id="goEloDelta"></span></div>
+        <div class="go-elo-rank" id="goEloRank">🏅 Havaskor</div>
+      </div>
       <div style="text-align:center;font-size:14px;color:var(--muted);line-height:1.45" id="goDesc"></div>
       <button class="btn-green" id="btnGoPrimary">🔄 Qayta o'ynash</button>
       <button class="btn-dark" id="btnGoClose">Taxtani tahlil qilish</button>
@@ -1155,34 +1209,114 @@
     let playerName = "O'yinchi";
     let startRoomFromLink = null;
 
+    function syncViewportLayout() {
+      const root = document.documentElement;
+      const vh = (tg && tg.viewportStableHeight && tg.viewportStableHeight > 220)
+        ? tg.viewportStableHeight
+        : window.innerHeight;
+      root.style.setProperty("--app-h", vh + "px");
+
+      let topInset = 0;
+      let botInset = 0;
+      if (tg) {
+        const sTop = (tg.safeAreaInset && tg.safeAreaInset.top) || 0;
+        const cTop = (tg.contentSafeAreaInset && tg.contentSafeAreaInset.top) || 0;
+        const sBot = (tg.safeAreaInset && tg.safeAreaInset.bottom) || 0;
+        const cBot = (tg.contentSafeAreaInset && tg.contentSafeAreaInset.bottom) || 0;
+        topInset = tg.isFullscreen ? (sTop + cTop) : cTop;
+        botInset = Math.max(sBot, cBot);
+      }
+      root.style.setProperty("--safe-top", topInset + "px");
+      root.style.setProperty("--safe-bottom", botInset + "px");
+      if (typeof fitBoardSize === "function") fitBoardSize();
+    }
+
     if (tg) {
       try {
         tg.ready();
         tg.expand();
+        if (typeof tg.requestFullscreen === "function") {
+          try { tg.requestFullscreen(); } catch (e) {}
+        }
         if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
         if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#262421");
         if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#302e2b");
+        if (typeof tg.setBottomBarColor === "function") tg.setBottomBarColor("#262421");
         if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
           const u = tg.initDataUnsafe.user;
           playerName = [u.first_name, u.last_name].filter(Boolean).join(" ").trim() || "O'yinchi";
         }
         const sp = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
         if (sp && /^room_(\d{4,6})$/i.test(sp)) startRoomFromLink = sp.replace(/^room_/i, "");
+        if (typeof tg.onEvent === "function") {
+          ["viewportChanged", "safeAreaChanged", "contentSafeAreaChanged", "fullscreenChanged"].forEach(ev => {
+            try { tg.onEvent(ev, () => setTimeout(syncViewportLayout, 40)); } catch (e) {}
+          });
+        }
       } catch (e) {}
     }
+    window.addEventListener("resize", () => syncViewportLayout());
 
     try {
       const qRoom = new URLSearchParams(window.location.search).get("room");
       if (qRoom && /^\d{4,6}$/.test(qRoom)) startRoomFromLink = qRoom;
     } catch (e) {}
 
-    let stats = { aiWins: 0, onlineWins: 0, pzSolved: 0, pzRating: 400, pzIndex: 0, pzStreak: 0 };
+    let stats = {
+      elo: 1000, peakElo: 1000, games: 0, draws: 0, losses: 0,
+      aiWins: 0, onlineWins: 0, pzSolved: 0, pzRating: 400, pzIndex: 0, pzStreak: 0
+    };
     try {
       const saved = JSON.parse(localStorage.getItem("shaxmat_ai_stats_v3") || localStorage.getItem("shaxmat_magnus_stats_v2") || "null");
       if (saved) stats = { ...stats, ...saved };
     } catch (e) {}
+    if (!Number.isFinite(stats.elo) || stats.elo < 100) stats.elo = 1000;
+    if (!Number.isFinite(stats.peakElo) || stats.peakElo < stats.elo) stats.peakElo = stats.elo;
+
     function saveStats() {
       try { localStorage.setItem("shaxmat_ai_stats_v3", JSON.stringify(stats)); } catch (e) {}
+    }
+
+    const AI_ELOS = { 1: 800, 2: 1400, 3: 1900, 4: 2300 };
+
+    function getRankTitle(elo) {
+      if (elo >= 2300) return "👑 Grossmeyster";
+      if (elo >= 2000) return "🏆 FIDE ustasi";
+      if (elo >= 1700) return "🥇 Ustazoda (KMS)";
+      if (elo >= 1400) return "🥈 1-razryad";
+      if (elo >= 1100) return "🥉 Klub o'yinchisi";
+      if (elo >= 800)  return "♟️ Havaskor";
+      return "🌱 Yangi boshlovchi";
+    }
+
+    let lastEloChange = null; // { oldElo, newElo, delta }
+
+    function applyEloResult(oppElo, score, modeName) {
+      const rA = stats.elo;
+      const rB = Number.isFinite(oppElo) ? oppElo : 1000;
+      const k = stats.games < 15 ? 32 : 24;
+      const expected = 1 / (1 + Math.pow(10, (rB - rA) / 400));
+      let delta = Math.round(k * (score - expected));
+      if (score === 1 && delta < 1) delta = 1;
+      if (score === 0 && delta > -1) delta = -1;
+
+      const nextElo = Math.max(100, rA + delta);
+      const actualDelta = nextElo - rA;
+
+      stats.elo = nextElo;
+      if (nextElo > stats.peakElo) stats.peakElo = nextElo;
+      stats.games = (stats.games || 0) + 1;
+      if (score === 1) {
+        if (modeName === "ai") stats.aiWins++;
+        else if (modeName === "online") stats.onlineWins++;
+      } else if (score === 0.5) {
+        stats.draws = (stats.draws || 0) + 1;
+      } else {
+        stats.losses = (stats.losses || 0) + 1;
+      }
+      saveStats();
+      lastEloChange = { oldElo: rA, newElo: nextElo, delta: actualDelta };
+      return lastEloChange;
     }
 
     let prefs = { sound: true, voice: false, coachEnabled: true, pieceFx: true, aiDiff: 2, aiColor: "w", timeMin: 5, timeInc: 0 };
@@ -1500,6 +1634,7 @@
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
       }
       if (typeof renderBoard === "function" && game) renderBoard();
+      requestAnimationFrame(fitBoardSize);
     }
 
     function setCoach({ mood = "info", pill = "Tayyor", pillCls = "", title = "Grossmeyster Murabbiy", text = "", actions = [], speak = true }) {
@@ -1528,6 +1663,7 @@
         actWrap.classList.remove("show");
       }
       if (speak) speakUzbek(text);
+      requestAnimationFrame(fitBoardSize);
     }
 
     // =========================================================================
@@ -2055,6 +2191,7 @@
     let onlineRoomCode = null;
     let onlineMyColor = "w";
     let onlineOppName = "Raqib";
+    let onlineOppElo = 1000;
     let onlineConnected = false;
     let onlineCfg = { color: "w", timeMin: 5, timeInc: 0 };
     let onlinePingInt = null;
@@ -2144,6 +2281,18 @@
       }, 3200);
     }
 
+    function fitBoardSize() {
+      const stage = document.getElementById("boardStage");
+      const shell = document.getElementById("boardShell");
+      if (!stage || !shell) return;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      const sz = Math.max(210, Math.floor(Math.min(w, h)));
+      shell.style.width = sz + "px";
+      shell.style.height = sz + "px";
+    }
+
     function getDisplayedGame() {
       if (viewPly === null) return game;
       const startFen = appMode === "puzzle" ? PUZZLES[pzIdx].fen : START_FEN;
@@ -2202,19 +2351,32 @@
 
       const topIsWhite = flipped;
       const botIsWhite = !flipped;
-      const diffElos = { 1: "800", 2: "1400", 3: "1900", 4: "2300" };
       const myColor = appMode === "online" ? onlineMyColor : prefs.aiColor;
       const oppName = appMode === "online" ? (onlineConnected ? onlineOppName : "Do'st kutilmoqda") : "Kompyuter";
-      const oppElo = appMode === "online" ? (onlineConnected ? "(Onlayn)" : "") : `(${diffElos[prefs.aiDiff]})`;
+      const oppEloStr = appMode === "online"
+        ? (onlineConnected ? `(${onlineOppElo})` : "")
+        : `(${AI_ELOS[prefs.aiDiff]})`;
+      const myEloStr = `(${stats.elo})`;
 
       const topIsMe = topIsWhite === (myColor === "w");
       document.getElementById("topName").textContent = topIsMe ? playerName : oppName;
-      document.getElementById("topElo").textContent = topIsMe ? "(Siz)" : oppElo;
+      document.getElementById("topElo").textContent = topIsMe ? myEloStr : oppEloStr;
       document.getElementById("topAvatar").textContent = topIsMe ? getInitials(playerName) : (appMode === "online" ? getInitials(oppName) : "🤖");
 
       document.getElementById("botName").textContent = !topIsMe ? playerName : oppName;
-      document.getElementById("botElo").textContent = !topIsMe ? "(Siz)" : oppElo;
+      document.getElementById("botElo").textContent = !topIsMe ? myEloStr : oppEloStr;
       document.getElementById("botAvatar").textContent = !topIsMe ? getInitials(playerName) : (appMode === "online" ? getInitials(oppName) : "🤖");
+
+      const topD = document.getElementById("topDelta");
+      const botD = document.getElementById("botDelta");
+      topD.className = "elo-delta"; topD.textContent = "";
+      botD.className = "elo-delta"; botD.textContent = "";
+      if (gameEnded && lastEloChange) {
+        const dEl = topIsMe ? topD : botD;
+        const d = lastEloChange.delta;
+        dEl.textContent = d > 0 ? `+${d}` : String(d);
+        dEl.className = "elo-delta " + (d > 0 ? "pos" : d < 0 ? "neg" : "eq");
+      }
 
       const hasClock = (appMode === "online" ? onlineCfg.timeMin : prefs.timeMin) > 0;
       const topC = document.getElementById("topClock");
@@ -2378,11 +2540,9 @@
       const winner = opp(loserColor);
       const myColor = appMode === "online" ? onlineMyColor : prefs.aiColor;
       const iWon = winner === myColor;
-      if (iWon) {
-        if (appMode === "ai") stats.aiWins++;
-        else if (appMode === "online") stats.onlineWins++;
-        saveStats();
-      }
+      const oppElo = appMode === "online" ? onlineOppElo : AI_ELOS[prefs.aiDiff];
+      const eloRes = applyEloResult(oppElo, iWon ? 1 : 0, appMode);
+      updatePlayerBars();
       setCoach({
         mood: iWon ? "good" : "bad",
         pill: "Vaqt tugadi",
@@ -2390,7 +2550,7 @@
         title: "Grossmeyster Murabbiy",
         text: iWon ? "Raqibning vaqti tugadi — siz g'alaba qozondingiz!" : "Afsus, vaqtingiz tugadi. Yana urinib ko'ring!"
       });
-      showGameOver("Vaqt tugadi!", iWon ? "Tabriklaymiz, siz g'alaba qozondingiz! 🏆" : "Vaqtingiz tugadi.");
+      showGameOver("Vaqt tugadi!", iWon ? "Tabriklaymiz, siz g'alaba qozondingiz! 🏆" : "Vaqtingiz tugadi.", eloRes);
     }
 
     // =========================================================================
@@ -2747,13 +2907,12 @@
       haptic("notify", "success");
 
       const myColor = appMode === "online" ? onlineMyColor : prefs.aiColor;
+      const oppElo = appMode === "online" ? onlineOppElo : AI_ELOS[prefs.aiDiff];
+
       if (st.type === "checkmate") {
         const iWon = st.winner === myColor;
-        if (iWon) {
-          if (appMode === "ai") stats.aiWins++;
-          else if (appMode === "online") stats.onlineWins++;
-          saveStats();
-        }
+        const eloRes = applyEloResult(oppElo, iWon ? 1 : 0, appMode);
+        updatePlayerBars();
         setCoach({
           mood: iWon ? "good" : "bad",
           pill: "MOT",
@@ -2761,18 +2920,32 @@
           title: "Grossmeyster Murabbiy",
           text: iWon ? "Qoyil! Chiroyli mot bilan g'alaba qozondingiz!" : "Mot bo'ldi. Orqaga tugmasi bilan xatolarni ko'rib chiqing!"
         });
-        showGameOver(iWon ? "🏆 G'alaba — Mot!" : "Mot bo'ldi", iWon ? "Ajoyib o'yin ko'rsatdingiz!" : "Keyingi partiyada albatta yutasiz!");
+        showGameOver(iWon ? "🏆 G'alaba — Mot!" : "Mot bo'ldi", iWon ? "Ajoyib o'yin ko'rsatdingiz!" : "Keyingi partiyada albatta yutasiz!", eloRes);
       } else {
+        const eloRes = applyEloResult(oppElo, 0.5, appMode);
+        updatePlayerBars();
         const reasons = { stalemate: "Pat — yurish qolmadi", fifty: "50 yurish qoidasi", repetition: "3 marta takrorlanish", insufficient: "Donalar yetarli emas" };
         setCoach({ mood: "info", pill: "Durang", title: "Grossmeyster Murabbiy", text: `Partiya durang bilan tugadi (${reasons[st.type] || ""}).` });
-        showGameOver("🤝 Durang!", reasons[st.type] || "Kuchlar teng keldi.");
+        showGameOver("🤝 Durang!", reasons[st.type] || "Kuchlar teng keldi.", eloRes);
       }
       return true;
     }
 
-    function showGameOver(title, desc) {
+    function showGameOver(title, desc, eloRes = null) {
       document.getElementById("goTitle").textContent = title;
       document.getElementById("goDesc").textContent = desc;
+      const card = document.getElementById("goEloCard");
+      if (eloRes) {
+        document.getElementById("goEloVal").textContent = eloRes.newElo;
+        const dEl = document.getElementById("goEloDelta");
+        const d = eloRes.delta;
+        dEl.textContent = d > 0 ? `+${d}` : String(d);
+        dEl.className = "elo-delta " + (d > 0 ? "pos" : d < 0 ? "neg" : "eq");
+        document.getElementById("goEloRank").textContent = getRankTitle(eloRes.newElo);
+        card.classList.add("show");
+      } else {
+        card.classList.remove("show");
+      }
       document.getElementById("btnGoPrimary").textContent = appMode === "online" ? "🔄 Revansh so'rash" : "🔄 Yangi o'yin";
       document.getElementById("gameOverModal").classList.add("open");
     }
@@ -2912,6 +3085,8 @@
       document.getElementById("onlineStatusDot").textContent = dot;
       document.getElementById("onlineStatusTxt").textContent = txt;
       if (chipTxt) document.getElementById("btnOnlineRoomChip").textContent = chipTxt;
+      const qShare = document.getElementById("btnQuickShareOnline");
+      if (qShare) qShare.style.display = (onlineRoomCode && !onlineConnected) ? "inline-block" : "none";
     }
 
     function sendOnline(payload) {
@@ -2984,10 +3159,10 @@
         if (onlineRole === "host") {
           const hostCol = onlineCfg.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : onlineCfg.color;
           onlineMyColor = hostCol;
-          sendOnline({ type: "start", hostName: playerName, guestColor: opp(hostCol), timeMin: onlineCfg.timeMin, timeInc: onlineCfg.timeInc });
+          sendOnline({ type: "start", hostName: playerName, hostElo: stats.elo, guestColor: opp(hostCol), timeMin: onlineCfg.timeMin, timeInc: onlineCfg.timeInc });
           startOnlineMatch();
         } else {
-          sendOnline({ type: "hello", guestName: playerName });
+          sendOnline({ type: "hello", guestName: playerName, guestElo: stats.elo });
         }
         clearInterval(onlinePingInt);
         onlinePingInt = setInterval(() => sendOnline({ type: "ping" }), 6000);
@@ -3009,7 +3184,7 @@
       game = new ChessGame(START_FEN);
       flipped = onlineMyColor === "b";
       selectedSq = null; legalTargets = []; viewPly = null;
-      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; riskSq = null; gameEnded = false;
+      hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; riskSq = null; gameEnded = false; lastEloChange = null;
       wTime = onlineCfg.timeMin * 60;
       bTime = onlineCfg.timeMin * 60;
 
@@ -3031,10 +3206,12 @@
       if (!data || !data.type || data.type === "ping") return;
       if (data.type === "hello" && onlineRole === "host") {
         onlineOppName = data.guestName || "Do'stingiz";
+        onlineOppElo = Number.isFinite(data.guestElo) ? data.guestElo : 1000;
         updateOnlineBar("🟢", `Onlayn: ${onlineOppName}`, `#${onlineRoomCode}`);
         updatePlayerBars();
       } else if (data.type === "start" && onlineRole === "guest") {
         onlineOppName = data.hostName || "Do'stingiz";
+        onlineOppElo = Number.isFinite(data.hostElo) ? data.hostElo : 1000;
         onlineMyColor = data.guestColor || "b";
         onlineCfg.timeMin = data.timeMin;
         onlineCfg.timeInc = data.timeInc;
@@ -3061,20 +3238,26 @@
           }
         }
       } else if (data.type === "resign") {
-        gameEnded = true; stopClock(); stats.onlineWins++; saveStats(); sfx.end();
+        gameEnded = true; stopClock(); sfx.end();
+        const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 1, "online") : null;
+        updatePlayerBars();
         setCoach({ mood: "good", pill: "G'alaba", pillCls: "ok", title: "Onlayn partiya", text: `${onlineOppName} taslim bo'ldi — siz g'alaba qozondingiz!` });
-        showGameOver("🏆 G'alaba!", `${onlineOppName} taslim bo'ldi!`);
+        showGameOver("🏆 G'alaba!", `${onlineOppName} taslim bo'ldi!`, eloRes);
       } else if (data.type === "draw_offer") {
         if (confirm(`${onlineOppName} durang taklif qilmoqda. Rozimisiz?`)) {
           sendOnline({ type: "draw_accept" });
           gameEnded = true; stopClock(); sfx.end();
+          const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 0.5, "online") : null;
+          updatePlayerBars();
           setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: "Kelishuv asosida durang qayd etildi." });
-          showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.");
+          showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
         } else sendOnline({ type: "draw_decline" });
       } else if (data.type === "draw_accept") {
         gameEnded = true; stopClock(); sfx.end();
+        const eloRes = game.history.length >= 2 ? applyEloResult(onlineOppElo, 0.5, "online") : null;
+        updatePlayerBars();
         setCoach({ mood: "info", pill: "Durang", title: "Onlayn partiya", text: `${onlineOppName} durang taklifingizni qabul qildi.` });
-        showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.");
+        showGameOver("🤝 Durang!", "Kelishuv bo'yicha durang.", eloRes);
       } else if (data.type === "draw_decline") {
         showToast(`${onlineOppName} durangni rad etdi`);
       } else if (data.type === "rematch") {
@@ -3105,10 +3288,10 @@
       document.getElementById("onlineStrip").classList.toggle("show", appMode === "online");
       document.getElementById("puzzleHud").classList.toggle("show", appMode === "puzzle");
       document.getElementById("reactRow").classList.toggle("show", appMode === "online" && onlineConnected);
-      document.getElementById("inviteCtaText").textContent = appMode === "online" && onlineRoomCode
-        ? `Xona #${onlineRoomCode} — Do'stga taklif yuborish`
-        : "Do'stni onlayn o'yinga taklif qilish";
+      const qShare = document.getElementById("btnQuickShareOnline");
+      if (qShare) qShare.style.display = (appMode === "online" && onlineRoomCode && !onlineConnected) ? "inline-block" : "none";
       applyCoachVisibility();
+      requestAnimationFrame(fitBoardSize);
     }
 
     function toggleCoachEnabled() {
@@ -3146,7 +3329,7 @@
       flipped = prefs.aiColor === "b";
       selectedSq = null; legalTargets = []; viewPly = null;
       hintStage = 0; cachedHint = null; coachArrow = null; lastMoveBadge = null; activePieceFx = null; riskSq = null;
-      aiThinking = false; gameEnded = false; preMoveAnalysis = null;
+      aiThinking = false; gameEnded = false; preMoveAnalysis = null; lastEloChange = null;
       wTime = prefs.timeMin * 60;
       bTime = prefs.timeMin * 60;
       updateEvalBar(0);
@@ -3289,15 +3472,15 @@
       if (!confirm("Partiyadan taslim bo'lasizmi?")) return;
       gameEnded = true; stopClock(); sfx.end();
       if (appMode === "online" && onlineConnected) sendOnline({ type: "resign" });
+      const oppElo = appMode === "online" ? onlineOppElo : AI_ELOS[prefs.aiDiff];
+      const eloRes = game.history.length >= 2 ? applyEloResult(oppElo, 0, appMode) : null;
+      updatePlayerBars();
       setCoach({ mood: "bad", pill: "Taslim", pillCls: "bad", title: "Grossmeyster Murabbiy", text: "Hechqisi yo'q, har bir partiya sizni kuchliroq qiladi!" });
-      showGameOver("Partiya tugadi", "Siz taslim bo'ldingiz.");
+      showGameOver("Partiya tugadi", eloRes ? "Siz taslim bo'ldingiz." : "Siz taslim bo'ldingiz (erta yakunlangani uchun reyting o'zgarmadi).", eloRes);
     });
 
     // Online Modal Controls
-    document.getElementById("btnInviteCta").addEventListener("click", () => {
-      if (appMode === "online" && onlineRoomCode && !onlineConnected) shareOnlineInviteTelegram();
-      else document.getElementById("onlineModal").classList.add("open");
-    });
+    document.getElementById("btnQuickShareOnline").addEventListener("click", () => shareOnlineInviteTelegram());
     document.getElementById("btnOnlineRoomChip").addEventListener("click", () => document.getElementById("onlineModal").classList.add("open"));
     document.getElementById("btnCloseOnlineModal").addEventListener("click", () => document.getElementById("onlineModal").classList.remove("open"));
     document.getElementById("onlTabCreate").addEventListener("click", () => {
@@ -3340,6 +3523,11 @@
 
     // Settings Modal
     function openSettingsModal() {
+      document.getElementById("stEloVal").textContent = stats.elo;
+      document.getElementById("stEloRank").textContent = getRankTitle(stats.elo);
+      document.getElementById("stPeakElo").textContent = stats.peakElo;
+      document.getElementById("stTotalGames").textContent = stats.games || 0;
+      document.getElementById("stWDL").textContent = `${stats.draws || 0} / ${stats.losses || 0}`;
       document.getElementById("stAiWins").textContent = stats.aiWins;
       document.getElementById("stOnlWins").textContent = stats.onlineWins;
       document.getElementById("stPzSolved").textContent = stats.pzSolved;
@@ -3371,6 +3559,9 @@
 
     // Boot
     document.getElementById("btnSoundToggle").textContent = prefs.sound ? "🔊" : "🔇";
+    syncViewportLayout();
+    setTimeout(syncViewportLayout, 180);
+    setTimeout(syncViewportLayout, 550);
     applyCoachVisibility();
 
     if (startRoomFromLink) {
